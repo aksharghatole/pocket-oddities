@@ -1,0 +1,13 @@
+/* Salt Cellar — hold to fill each tiny jar to its marked recipe line. */
+(()=>{'use strict';window.PocketOddities.register(
+['Salt Cellar','weird','🧂','Measure careful pinches for a tiny kitchen of picky recipes.','Press and hold the jar to pour salt. Release when the fill reaches the gold recipe line. Fill five jars; two spills end your shift. The POUR button adds a small pinch for assistive play.'],
+api=>{const{base,R,O,L,T}=api.art;const targets=[.42,.68,.54,.82,.35];function begin(){const s=api.state;if(!s.ended)s.pouring=true;}
+function release(){const s=api.state;if(!s.pouring||s.ended)return;s.pouring=false;const delta=Math.abs(s.fill-s.target);if(delta<=.09){s.perfect++;s.note='Perfect pinch · '+s.perfect+' recipes';api.addScore(20);api.beep(620);}else if(delta<=.18){s.note='Close enough · recipe saved';api.addScore(8);api.beep(430);}else{s.spills++;s.note='Spill! '+s.spills+'/2 · slow the pour';api.beep(160);if(s.spills>=2){api.finish(false,'Too much salt for this kitchen. Reset the cellar and try again.');return;}}s.index++;s.fill=0;if(s.index>=targets.length){api.finish(true,'Five recipes seasoned with a careful hand!');return;}s.target=targets[s.index];}
+return{init(){const s=api.state;s.t=50;s.index=0;s.target=targets[0];s.fill=0;s.pouring=false;s.spills=0;s.perfect=0;s.note='Hold the jar · release at the gold line';api.controls([['POUR','pinch',true]]);},
+down(x,y){if(x>85&&x<275&&y>130&&y<390)begin();},
+up(){release();},
+action(n){const s=api.state;if(n==='pinch'&&!s.ended){s.fill=Math.min(1,s.fill+.07);if(s.fill>=1)release();}},
+update(dt){const s=api.state;if(s.pouring){s.fill+=dt*.48;if(s.fill>=1){s.fill=1;release();}}},
+tap(x,y){if(x>85&&x<275&&y>130&&y<390){if(!api.state.pouring)begin();}},
+timeout(){if(!api.state.ended)api.finish(false,'The kitchen closed before all five recipes were ready.');},
+draw(){const s=api.state;base('#30251e');T('SALT CELLAR',180,30,23,'#ffe7be');T('RECIPE '+(s.index+1)+'/5',180,59,13,'#f0c98b');T('SPILLS '+s.spills+'/2',180,80,11,'#eeb4a0');R(28,99,304,321,'#49382d',18);R(103,142,154,225,'#17191d',18);R(112,151,136,207,'#d8c7a2',13);R(119,158,122,193,'#6a5140',10);const inner=180*s.fill;R(120,351-inner,120,inner,'#f2eee0',9);const line=351-180*s.target;L(98,line,262,line,'#ffd778',3);O(262,line,4,'#ffd778');T('RECIPE LINE',180,123,10,'#ffe7be');T(s.pouring?'POURING…':'PRESS AND HOLD',180,395,13,s.pouring?'#fff2a4':'#ffffff');T(s.note,180,440,11,'#ffffff');}};});})();

@@ -24,6 +24,69 @@ let fastestClears=storeGet('oddities-fastest-clears',{});
 if(!fastestClears||typeof fastestClears!=='object'||Array.isArray(fastestClears))fastestClears={};
 if(!Array.isArray(recentlyPlayed))recentlyPlayed=[];if(!Array.isArray(favorites))favorites=[];
 let libraryView='discover';
+let activeWorld=null;
+// Stable game titles are the bridge to the existing arcade saves and Cabinet.
+const WORLDS=[{id:'everything-is-wrong',title:'Everything Is Wrong',
+  intro:'A faulty arcade terminal has locked you inside. Six tests stand between you and the exit. Trust nothing, especially the instructions.',
+  ending:'RELIC FOUND · The Unreliable Key. The terminal was testing itself all along.',
+  chapters:[
+    ['Wrong Answers Only','01 · The Entrance Exam','The terminal insists that every correct answer is a mistake.'],
+    ['The Game Is Lying','02 · False Evidence','Its next diagnostic cannot tell the truth.'],
+    ['The Button Has Feelings','03 · Emotional Hardware','The door has feelings. Keep its temper in check.'],
+    ['One Room, 100 Rules','04 · The Compliance Room','The rules change faster than the terminal can print them.'],
+    ['The Clock Is Hungry','05 · Borrowed Time','The building is eating its own seconds. Feed the clock before it stops.'],
+    ['The Other Cursor','06 · Your Replacement','Something has copied your movements. Escape your own echo.']
+  ]}];
+function worldChapterIndex(world,chapter){return info.findIndex(row=>row[0]===world.chapters[chapter]?.[0])}
+function worldCleared(world,chapter){const i=worldChapterIndex(world,chapter);return i>=0&&Boolean(beaten[progressKey(i)])}
+function worldUnlocked(world,chapter){return world.chapters.slice(0,chapter).every((_,i)=>worldCleared(world,i))}
+function launchWorld(world,chapter){
+  const i=worldChapterIndex(world,chapter);
+  if(i<0||!worldUnlocked(world,chapter))return;
+  openGame(i,{id:world.id,chapter});
+}
+function renderWorlds(grid){
+  for(const world of WORLDS){
+    const card=document.createElement('article');card.className='world-card';
+    const cleared=world.chapters.filter((_,i)=>worldCleared(world,i)).length;
+    const title=document.createElement('h3');title.textContent=world.title;
+    const intro=document.createElement('p');intro.textContent=world.intro;
+    const status=document.createElement('p');status.className='world-status';
+    status.textContent=cleared+' / '+world.chapters.length+' chapters cleared';
+    const progress=document.createElement('progress');progress.max=world.chapters.length;progress.value=cleared;progress.setAttribute('aria-label',world.title+' progress');
+    const list=document.createElement('ol');list.className='world-chapters';
+    world.chapters.forEach(([name,label,story],i)=>{
+      const item=document.createElement('li');
+      const button=document.createElement('button');button.type='button';button.className='world-chapter';
+      button.disabled=worldChapterIndex(world,i)<0||!worldUnlocked(world,i);
+      button.setAttribute('aria-label','Play chapter '+(i+1)+': '+name);
+      const heading=document.createElement('strong');heading.textContent=label+' — '+name;
+      const desc=document.createElement('span');desc.textContent=story;
+      const state=document.createElement('small');state.textContent=worldCleared(world,i)?'Cleared · Replay':button.disabled?'Locked · Clear previous chapters':'Play chapter →';
+      button.append(heading,desc,state);button.onclick=()=>launchWorld(world,i);
+      item.appendChild(button);list.appendChild(item);
+    });
+    card.append(title,intro,status,progress,list);
+    if(cleared===world.chapters.length){const ending=document.createElement('p');ending.className='world-ending';ending.textContent=world.ending;card.appendChild(ending)}
+    grid.appendChild(card);
+  }
+}
+function updateWorldOutcome(win){
+  if(!activeWorld||!win)return;
+  const world=WORLDS.find(w=>w.id===activeWorld.id);
+  if(!world)return;
+  const next=$('world-next');
+  next.textContent=activeWorld.chapter+1<world.chapters.length?'Continue story →':'Return to world →';
+  next.classList.remove('hidden');
+  if(activeWorld.chapter+1===world.chapters.length&&world.chapters.every((_,i)=>worldCleared(world,i))){
+    $('overlay-message').textContent+=' '+world.ending;
+  }
+}
+$('world-next').onclick=()=>{
+  if(!activeWorld||!m?.ended||!m.win)return;
+  const world=WORLDS.find(w=>w.id===activeWorld.id),next=activeWorld.chapter+1;
+  if(world&&next<world.chapters.length)launchWorld(world,next);else showHome();
+};
 const QUICK_PLAY_NAMES=new Set(['The Button Has Feelings','You Are the Notification',"Don't Wake the Planet",'One Finger Orchestra','Wrong Answers Only','One Minute Villain']);
 let dailyRecords=storeGet('oddities-daily-records',{});
 if(!dailyRecords||typeof dailyRecords!=='object'||Array.isArray(dailyRecords))dailyRecords={};
@@ -88,7 +151,7 @@ function renderDailyRush(grid){
 }
 function onDailyGameFinish(event){
   const detail=event.detail||{},run=activeDailyRun;
-  if(!run||run.date!==todayUTC()||detail.index!==run.route[run.position])return;
+  if(activeWorld||!run||run.date!==todayUTC()||detail.index!==run.route[run.position])return;
   run.seconds+=Math.max(0,Number(detail.elapsed)||0);run.score+=Math.max(0,Number(detail.score)||0);
   if(!detail.won){$('overlay-title').textContent='Round over · Daily Rush';$('overlay-message').textContent='Retry this game to continue the challenge. Your failed attempt counts toward your time.';return}
   run.splits.push({name:info[detail.index]?.[0]||'Game '+(run.position+1),seconds:Math.max(0,Number(detail.elapsed)||0)});
@@ -193,11 +256,11 @@ window.PocketOddities=Object.freeze({
   get count(){return info.length},
   get catalog(){return info.map(([name,category],index)=>({name,category,progressKey:progressKey(index)}));}
 });
-function finish(win,message=''){if(!m||m.ended)return;m.ended=true;m.win=win;if(win){beaten[progressKey(idx)]=true;storeSet('oddities-wins',beaten);beep(750);vibrate(HAPTIC_FEEDBACK.win);const title=info[idx]?.[0],seconds=Number(m.elapsed)||0,previous=fastestClears[title];if(title&&seconds>0&&(!previous||!Number.isFinite(Number(previous.seconds))||seconds<Number(previous.seconds))){fastestClears[title]={seconds:Number(seconds.toFixed(3)),score:m.score,date:new Date().toISOString().slice(0,10)};storeSet('oddities-fastest-clears',fastestClears)}}else{beep(170);vibrate(HAPTIC_FEEDBACK.loss)}if(m.score>(highs[progressKey(idx)]||0)){highs[progressKey(idx)]=m.score;storeSet('oddities-highs',highs)}$('overlay-icon').textContent=win?'✦':'☄';$('overlay-title').textContent=win?'You did it!':'Round over';$('overlay-message').textContent=message|| (win?'Another strange victory for your collection.':'Try again — every oddity takes practice.');$('game-overlay').classList.remove('hidden');refreshHud();renderHome();window.dispatchEvent(new CustomEvent('oddities:game-finish',{detail:{name:info[idx]?.[0],category:info[idx]?.[1],index:idx,won:!!win,score:m.score,elapsed:m.elapsed}}))}
+function finish(win,message=''){if(!m||m.ended)return;m.ended=true;m.win=win;if(win){beaten[progressKey(idx)]=true;storeSet('oddities-wins',beaten);beep(750);vibrate(HAPTIC_FEEDBACK.win);const title=info[idx]?.[0],seconds=Number(m.elapsed)||0,previous=fastestClears[title];if(title&&seconds>0&&(!previous||!Number.isFinite(Number(previous.seconds))||seconds<Number(previous.seconds))){fastestClears[title]={seconds:Number(seconds.toFixed(3)),score:m.score,date:new Date().toISOString().slice(0,10)};storeSet('oddities-fastest-clears',fastestClears)}}else{beep(170);vibrate(HAPTIC_FEEDBACK.loss)}if(m.score>(highs[progressKey(idx)]||0)){highs[progressKey(idx)]=m.score;storeSet('oddities-highs',highs)}$('overlay-icon').textContent=win?'✦':'☄';$('overlay-title').textContent=win?'You did it!':'Round over';$('overlay-message').textContent=message|| (win?'Another strange victory for your collection.':'Try again — every oddity takes practice.');$('game-overlay').classList.remove('hidden');refreshHud();renderHome();updateWorldOutcome(win);window.dispatchEvent(new CustomEvent('oddities:game-finish',{detail:{name:info[idx]?.[0],category:info[idx]?.[1],index:idx,won:!!win,score:m.score,elapsed:m.elapsed}}))}
 function addScore(n=1){m.score+=n;beep(480+Math.min(400,m.score*25))}
 function refreshHud(){$('score').textContent=m?m.score:0;$('clock').textContent=m&&m.t!=null?Math.max(0,Math.ceil(m.t))+'s':'—';$('best').textContent=highs[progressKey(idx)]||0;$('level-pill').textContent='ROUND '+String(m?.level||1).padStart(2,'0')}
-function openGame(i){cancelDailyAdvance();$('rush-next').classList.add('hidden');$('restart-btn').hidden=false;idx=i;game=games[i];recentlyPlayed=[info[i][0],...recentlyPlayed.filter(name=>name!==info[i][0])].slice(0,12);storeSet('oddities-recent',recentlyPlayed);m={score:0,t:null,level:1,ended:false,elapsed:0};$('home-screen').classList.add('hidden');$('play-screen').classList.remove('hidden');$('game-overlay').classList.add('hidden');$('game-title').textContent=info[i][0];$('game-category').textContent=info[i][1].toUpperCase()+' · MINI GAME '+String(i+1).padStart(2,'0');$('game-description').textContent=info[i][3];$('instruction').textContent=info[i][4];controls([]);game.init();refreshHud();window.scrollTo({top:0,behavior:'instant'});window.dispatchEvent(new CustomEvent('oddities:game-start',{detail:{name:info[i][0],category:info[i][1],index:i}}))}
-function showHome(){cancelDailyAdvance();game=null;m=null;idx=-1;$('play-screen').classList.add('hidden');$('home-screen').classList.remove('hidden');renderHome();window.scrollTo({top:0,behavior:'instant'})}
+function openGame(i,world=null){activeWorld=world;$('world-next').classList.add('hidden');$('next-btn').hidden=Boolean(world);cancelDailyAdvance();$('rush-next').classList.add('hidden');$('restart-btn').hidden=false;idx=i;game=games[i];recentlyPlayed=[info[i][0],...recentlyPlayed.filter(name=>name!==info[i][0])].slice(0,12);storeSet('oddities-recent',recentlyPlayed);m={score:0,t:null,level:1,ended:false,elapsed:0};$('home-screen').classList.add('hidden');$('play-screen').classList.remove('hidden');$('game-overlay').classList.add('hidden');$('game-title').textContent=info[i][0];$('game-category').textContent=world?WORLDS.find(w=>w.id===world.id).title.toUpperCase()+' · CHAPTER '+(world.chapter+1):info[i][1].toUpperCase()+' · MINI GAME '+String(i+1).padStart(2,'0');$('game-description').textContent=info[i][3];$('instruction').textContent=info[i][4];controls([]);game.init();refreshHud();window.scrollTo({top:0,behavior:'instant'});window.dispatchEvent(new CustomEvent('oddities:game-start',{detail:{name:info[i][0],category:info[i][1],index:i}}))}
+function showHome(){activeWorld=null;cancelDailyAdvance();game=null;m=null;idx=-1;$('play-screen').classList.add('hidden');$('home-screen').classList.remove('hidden');renderHome();window.scrollTo({top:0,behavior:'instant'})}
 function act(action){if(!m||m.ended)return;game.action?.(action)}
 function point(e){const b=C.getBoundingClientRect();return{x:(e.clientX-b.left)*W/b.width,y:(e.clientY-b.top)*H/b.height}}
 C.addEventListener('pointerdown',e=>{if(!m||m.ended)return;e.preventDefault();C.setPointerCapture?.(e.pointerId);const p=point(e);game.down?.(p.x,p.y);game.tap?.(p.x,p.y)});
@@ -228,7 +291,9 @@ function renderHome(filter='all'){
   if(selected!=='all')catalog=catalog.filter(item=>item.category===selected);
   if(term)catalog=catalog.filter(item=>(`${item.name} ${item.category} ${item.desc}`).toLowerCase().includes(term));
   grid.replaceChildren();
-  if(libraryView==='daily')renderDailyRush(grid);
+  $('filter-row').hidden=libraryView==='worlds';$('game-search').hidden=libraryView==='worlds';document.querySelector('.search-label').hidden=libraryView==='worlds';
+  if(libraryView==='worlds')renderWorlds(grid);
+  else if(libraryView==='daily')renderDailyRush(grid);
   else catalog.forEach(({name,category,emoji,desc,index:i})=>{
     const card=document.createElement('article');card.className='game-card';
     const launch=document.createElement('button');launch.type='button';launch.className='game-launch';launch.setAttribute('aria-label','Play '+name);
@@ -244,7 +309,7 @@ function renderHome(filter='all'){
   $('completion').textContent=libraryView==='speedrun'?Object.keys(fastestClears).filter(name=>Number(fastestClears[name]?.seconds)>0).length+' personal bests':libraryView==='completed'?catalog.length+' completed games':libraryView==='unfinished'?catalog.length+' games to discover':info.filter((_,index)=>beaten[progressKey(index)]).length+' / '+info.length+' beaten';
   $('game-count-tagline').textContent=info.length+' tiny strange worlds';$('hero-count').textContent=info.length;
   $('hero-game-count').textContent='✦ '+info.length+' playable games';$('all-filter').textContent='All '+info.length;
-  const heading=libraryView==='quick'?'Quick Play':libraryView==='speedrun'?'Speedruns':libraryView==='completed'?'Completed':libraryView==='unfinished'?'Unfinished':libraryView==='recent'?'Recently Played':libraryView==='favorites'?'Favorites':libraryView==='daily'?'Daily Rush':'The collection';
+  const heading=libraryView==='worlds'?'Story Worlds':libraryView==='quick'?'Quick Play':libraryView==='speedrun'?'Speedruns':libraryView==='completed'?'Completed':libraryView==='unfinished'?'Unfinished':libraryView==='recent'?'Recently Played':libraryView==='favorites'?'Favorites':libraryView==='daily'?'Daily Rush':'The collection';
   document.querySelector('.section-heading h2').textContent=heading;
   document.title='Pocket Oddities · '+info.length+' Mini-Games';
   if(!grid.children.length){const p=document.createElement('p');p.className='no-results';p.textContent=libraryView==='recent'?'Games you play will appear here.':libraryView==='favorites'?'Tap ☆ on a game to save it here.':libraryView==='completed'?'Beat a game and it will be saved here.':libraryView==='unfinished'?'You have cleared every game in the collection!':'No games match your search. Try another name or category.';grid.appendChild(p)}
@@ -266,7 +331,7 @@ $('collection-tabs').addEventListener('click',event=>{
   renderHome();
 });
 $('filter-row').addEventListener('click',event=>{const button=event.target.closest('[data-filter]');if(!button)return;document.querySelectorAll('.filter').forEach(item=>item.classList.toggle('active',item===button));renderHome(button.dataset.filter)});
-$('back-btn').onclick=$('overlay-home').onclick=showHome;$('restart-btn').onclick=()=>openGame(idx);$('next-btn').onclick=()=>openGame((idx+1)%games.length);
+$('back-btn').onclick=$('overlay-home').onclick=showHome;$('restart-btn').onclick=()=>openGame(idx,activeWorld);$('next-btn').onclick=()=>openGame((idx+1)%games.length);
 
 // 01 — Emotional survival. The button gets upset if tapped too much or ignored.
 define({init(){m.t=25;m.mood=52;m.calmCD=0;m.taps=0;controls([['💬 COMPLIMENT (3s COOLDOWN)','calm',true]])},action(a){if(a==='calm'&&m.calmCD<=0){m.mood=clamp(m.mood-20,0,100);m.calmCD=3;addScore(1)}},tap(x,y){if(dist(x,y,180,230)<73){m.mood=clamp(m.mood+15,0,110);m.taps++;addScore(1)}},update(dt){m.mood-=dt*1.6;m.calmCD=Math.max(0,m.calmCD-dt);if(m.mood<=0||m.mood>=100)finish(false,m.mood<=0?'You ignored the button for too long.':'The button got overwhelmed!')},timeout(){finish(true,'You managed 25 seconds of emotional diplomacy.')},draw(){base('#20203b');O(180,230,102,'#ffffff0d');const color=m.mood>75?U.red:m.mood<30?U.blue:U.pink;O(180,230,72,color);S(180,230,79,'#ffffff24',5);T(m.mood>75?'ಠ益ಠ':m.mood<30?'ಥ_ಥ':'◕‿◕',180,229,37,'#242038');T('THE BUTTON',180,67,13,U.muted);T('Keep its mood in the safe zone',180,97,15);meter('EMOTIONAL STABILITY',m.mood,100,57,360,color,246);R(57,376,246,14,'#141c33',7);R(131,376,99,14,'#91dfbf',7);T('COMPLIMENT READY: '+(m.calmCD<=0?'YES':Math.ceil(m.calmCD)+'s'),180,418,12,U.muted)}});

@@ -9,6 +9,10 @@ Pocket Oddities is a collection of original mini-games for quick breaks. Pick a 
 - Scores and progress stay on your device.
 - Install it from your browser and play offline after the first visit.
 
+### Story Worlds
+
+Try **Everything Is Wrong**, a six-chapter campaign with sequential unlocks, a strange narrative and a completion relic. Your existing arcade wins count toward its progress. All original games remain available in Discover.
+
 ### Want to help or try the Android build?
 
 See [how to add a game](docs/ADDING-GAMES.md) and the [roadmap](docs/ROADMAP.md). A test-only Android APK is available from [GitHub Actions](https://github.com/aksharghatole/pocket-oddities/actions).

@@ -1,0 +1,16 @@
+/* Comet Curl — sling a frozen comet stone as close as possible to the beacon. */
+(()=>{'use strict';window.PocketOddities.register(
+['Comet Curl','strategy','☄️','Slide comet stones across the ice and finish each round nearest the golden beacon.','Drag from the stone toward the beacon to choose direction and power, then release. Or tap THROW for a steady shot. Score by stopping near the beacon across five rounds; aim for seven points.'],
+api=>{const{base,R,O,S,L,T}=api.art,targets=[92,268,132,236,180];function resetStone(s){s.x=180;s.y=376;s.vx=0;s.vy=0;s.moving=false;s.drag=null;s.targetX=targets[s.round%targets.length];s.targetY=145;}
+function resolve(s){const d=Math.hypot(s.x-s.targetX,s.y-s.targetY);let pts=d<36?3:d<68?2:d<100?1:0;s.points+=pts;s.last='+'+pts+' · '+Math.round(d)+' px from beacon';s.shots++;s.round++;if(s.shots>=5){if(s.points>=7)api.finish(true,'Comet Curl champion · '+s.points+' points!');else api.finish(false,'The beacon won this round. Score seven points to claim the rink.');return;}resetStone(s);}
+function launch(s,dx,dy,len){if(s.ended||s.moving||s.shots>=5)return;const n=Math.hypot(dx,dy);if(n<1)return;const power=Math.min(118,Math.max(35,len));const speed=power*1.25;s.vx=dx/n*speed;s.vy=dy/n*speed;s.moving=true;s.drag=null;api.beep(300+Math.floor(power*2));}
+function preset(s){const dx=s.targetX-s.x,dy=s.targetY-s.y;launch(s,dx,dy,84);}
+return{init(){const s=api.state;s.t=70;s.round=0;s.shots=0;s.points=0;s.last='Drag from your stone toward the beacon';resetStone(s);api.controls([['THROW','throw',true]]);},
+down(x,y){const s=api.state;if(!s.moving&&Math.hypot(x-s.x,y-s.y)<32)s.drag={x,y,lastX:x,lastY:y};},
+move(x,y){const d=api.state.drag;if(d){d.lastX=x;d.lastY=y;}},
+up(){const s=api.state,d=s.drag;if(!d)return;launch(s,d.lastX-d.x,d.lastY-d.y,Math.hypot(d.lastX-d.x,d.lastY-d.y));},
+action(n){if(n==='throw')preset(api.state);},
+tap(x,y){const s=api.state;if(!s.moving&&Math.hypot(x-s.x,y-s.y)<36)s.drag={x,y,lastX:x,lastY:y};},
+update(dt){const s=api.state;if(!s.moving||s.ended)return;s.x+=s.vx*dt;s.y+=s.vy*dt;const friction=Math.exp(-.72*dt);s.vx*=friction;s.vy*=friction;if(s.x<39||s.x>321){s.vx*=-.68;s.x=Math.max(39,Math.min(321,s.x));}if(s.y<112){s.vy*=-.6;s.y=112;}if(s.y>406){resolve(s);return;}if(Math.hypot(s.vx,s.vy)<12)resolve(s);},
+timeout(){if(!api.state.ended)api.finish(false,'The rink closed before the five stones were played.');},
+draw(){const s=api.state;base('#142c3c');T('COMET CURL',180,29,23,'#e8f3fa');T('SHOT '+Math.min(5,s.shots+1)+'/5  ·  SCORE '+s.points,180,57,13,'#d1e7ec');R(27,80,306,340,'#254755',18);R(37,92,286,314,'#b5dadd',12);L(38,249,322,249,'#8cc1c8',2);L(180,93,180,405,'#8cc1c8',1);for(const r of [23,42,65])S(s.targetX,s.targetY,r,'#fff3ba',2);O(s.targetX,s.targetY,6,'#e9b954');T('BEACON',s.targetX,s.targetY-78,9,'#4c7580');if(s.drag)L(s.x,s.y,s.drag.lastX,s.drag.lastY,'#557e8a',2);O(s.x,s.y,14,'#425e75');O(s.x,s.y,9,'#dce6e8');O(s.x-3,s.y-3,2,'#ffffff');T(s.last,180,439,11,'#ffffff');}};});})();

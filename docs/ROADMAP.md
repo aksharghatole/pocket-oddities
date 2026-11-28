@@ -53,6 +53,12 @@ This is a growing arcade, one app containing many original mini-games. Each new 
 - [ ] Per-game tuning profiles and difficulty settings
 - [ ] In-app feedback and game popularity signals, privacy-conscious
 
+## Story Worlds — consolidation
+- [x] First narrative chapter shelf: Everything Is Wrong, using six existing games, sequential unlocks and a completion relic.
+- [ ] Add game-specific mastery, branching narrative, and persistent cross-world artifacts.
+- [ ] Develop Museum After Midnight, Pocket Cosmos, The Impossible Garden and The Dark Below.
+- [ ] Curate classic arcade titles without deleting or renumbering games.
+
 ## v2 — store-ready arcade
 - [ ] Signed Android AAB, permanently defined package ID and Play Console submission
 - [ ] Signed iOS archive, permanently defined bundle ID and App Store submission

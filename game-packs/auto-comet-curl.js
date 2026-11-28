@@ -4,7 +4,7 @@
 api=>{const{base,R,O,S,L,T}=api.art,targets=[92,268,132,236,180];function resetStone(s){s.x=180;s.y=376;s.vx=0;s.vy=0;s.moving=false;s.drag=null;s.targetX=targets[s.round%targets.length];s.targetY=145;}
 function resolve(s){const d=Math.hypot(s.x-s.targetX,s.y-s.targetY);let pts=d<36?3:d<68?2:d<100?1:0;s.points+=pts;s.last='+'+pts+' · '+Math.round(d)+' px from beacon';s.shots++;s.round++;if(s.shots>=5){if(s.points>=7)api.finish(true,'Comet Curl champion · '+s.points+' points!');else api.finish(false,'The beacon won this round. Score seven points to claim the rink.');return;}resetStone(s);}
 function launch(s,dx,dy,len){if(s.ended||s.moving||s.shots>=5)return;const n=Math.hypot(dx,dy);if(n<1)return;const power=Math.min(118,Math.max(35,len));const speed=power*1.25;s.vx=dx/n*speed;s.vy=dy/n*speed;s.moving=true;s.drag=null;api.beep(300+Math.floor(power*2));}
-function preset(s){const dx=s.targetX-s.x,dy=s.targetY-s.y;launch(s,dx,dy,84);}
+function preset(s){const dx=s.targetX-s.x,dy=s.targetY-s.y;launch(s,dx,dy,Math.hypot(dx,dy)*.58);}
 return{init(){const s=api.state;s.t=70;s.round=0;s.shots=0;s.points=0;s.last='Drag from your stone toward the beacon';resetStone(s);api.controls([['THROW','throw',true]]);},
 down(x,y){const s=api.state;if(!s.moving&&Math.hypot(x-s.x,y-s.y)<32)s.drag={x,y,lastX:x,lastY:y};},
 move(x,y){const d=api.state.drag;if(d){d.lastX=x;d.lastY=y;}},

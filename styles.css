@@ -153,3 +153,19 @@ html[data-reduced-motion="true"] *,html[data-reduced-motion="true"] *::before,ht
 .cabinet-player-avatar-choice[aria-pressed="true"]{border-color:var(--mint);box-shadow:0 0 0 2px #75f0cd55}
 .cabinet-player-note{margin:0;color:var(--muted);font-size:11px}
 @media(max-width:420px){.cabinet-player-profile{padding:13px}.cabinet-player-avatar-choice{width:42px}}
+
+/* Story Worlds: same game engine, a new narrative chapter shelf. */
+.world-card{grid-column:1/-1;min-width:0;padding:clamp(15px,4vw,27px);border:1px solid #7766a4;border-radius:22px;background:linear-gradient(145deg,#29233f,#171d35);color:#f6f2ff}
+.world-card h3{margin:0 0 10px;font-size:clamp(22px,5vw,32px);line-height:1.15}
+.world-card p{line-height:1.5;color:#c9c0df}
+.world-card .world-status{font-weight:800;color:#e6d6ff;margin-bottom:5px}
+.world-card progress{display:block;width:100%;height:12px;accent-color:#c4a0ff;margin-bottom:20px}
+.world-chapters{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.world-chapter{display:grid;gap:6px;text-align:left;width:100%;min-height:76px;border:1px solid #76689d;border-radius:13px;background:#302a49;color:#fff;padding:12px 14px;font:inherit;cursor:pointer;overflow-wrap:anywhere}
+.world-chapter span{font-size:13px;color:#d7cee7;line-height:1.4}
+.world-chapter small{font-size:12px;font-weight:800;color:#bdebd5}
+.world-chapter:disabled{opacity:.64;cursor:default}
+.world-chapter:disabled small{color:#d7cee7}
+.world-chapter:focus-visible{outline:3px solid #ffe18d;outline-offset:2px}
+.world-card .world-ending{padding:14px;border:1px solid #c5a45d;border-radius:12px;color:#ffe18d;background:#44364b}
+#filter-row[hidden],#game-search[hidden],.search-label[hidden],#next-btn[hidden]{display:none!important}

@@ -2,7 +2,7 @@
 (()=>{'use strict';window.PocketOddities.register(
 ['Pocket Pulse','reflex','🌗','A lantern-lit rhythm run. Read the glowing lane, then tap in time as each pulse reaches the center.','Watch the glowing SUN or MOON lane. Tap its matching button when the pulse reaches the center ring. Hit all six beats in sequence; three missed or mistimed beats end the run.'],
 api=>{
- const{base,R,O,L,T}=api.art;
+ const{base,R,O,S,L,T}=api.art;
  const notes=[0,1,1,0,1,0];
  const firstBeat=1.1,interval=1.5,windowSize=.56;
  function beatTime(step){return firstBeat+step*interval;}

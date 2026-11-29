@@ -7,7 +7,7 @@ test('Bubble Sculptor catches all five target sizes with touch controls',async({
  await page.getByRole('button',{name:'Play Bubble Sculptor'}).tap();
  await expect(page.locator('#game-title')).toHaveText('Bubble Sculptor');
  const arena=page.locator('#arena'),box=await arena.boundingBox();
- const tapAt=(x,y)=>page.touchscreen.tap(box.x+x*box.width/360,box.y+y*box.height/450);
+ const tapAt=(x,y)=>arena.tap({position:{x:x*box.width/360,y:y*box.height/450}});
  const turns=[4,-4,5,4,2];
  for(const amount of turns){
    for(let i=0;i<Math.abs(amount);i++)await tapAt(amount>0?283:77,382);

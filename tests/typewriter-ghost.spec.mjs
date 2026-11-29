@@ -13,7 +13,7 @@ test('Typewriter Ghost accepts touchscreen typing and finishes the messages',asy
   const keyAt=async(letter)=>{
     const row=rows.find(item=>item.letters.includes(letter));
     const col=row.letters.indexOf(letter);
-    await page.touchscreen.tap(box.x+(row.x+col*31+14)*box.width/360,box.y+row.y*box.height/450);
+    await arena.tap({position:{x:(row.x+col*31+14)*box.width/360,y:row.y*box.height/450}});
   };
   for(const word of ['MINT','STAR','BIRD','COVE','LAMP']){
     for(const letter of word)await keyAt(letter);

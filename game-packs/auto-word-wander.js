@@ -3,7 +3,7 @@
 ['Word Wander','puzzle','🧭','Follow a finger trail across each letter map to uncover three small words.','Trace the glowing word through neighboring squares. Drag through letters in order; each next square must touch the previous one, including diagonals. Release to submit. Find three words before making three wrong trails.'],
 api=>{
  const{base,R,O,L,T}=api.art;
- const gx=38,gy=148,step=72,size=64;
+ const gx=38,gy=136,step=72,size=64;
  const maps=[
   {word:'STAR',letters:['STAR','MOON','WIND','MIST'],path:[0,1,2,3],color:'#f3d079'},
   {word:'BIRD',letters:['XXBX','XXIX','XXRX','XXDX'],path:[2,6,10,14],color:'#9ed9c1'},
@@ -57,8 +57,8 @@ api=>{
     T(m.letters[r][c],x+size/2,y+size/2,24,selected?'#172634':'#f5efdd');
     if(selected&&s.path.indexOf(i)>0){const prev=s.path[s.path.indexOf(i)-1];L(gx+(prev%4)*step+size/2,gy+Math.floor(prev/4)*step+size/2,x+size/2,y+size/2,'#fff2c7',4);}
    }
-   T('Keep your finger down; release to submit.',180,458,10,'#d1dfdf');
-   T(s.note,180,428,10,'#fff1cf');
+   T('Keep your finger down; release to submit.',180,444,10,'#d1dfdf');
+   T(s.note,180,424,10,'#fff1cf');
   }
  };
 });})();

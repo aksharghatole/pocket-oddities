@@ -11,7 +11,7 @@ async function traceTouch(page,points){
  await canvas.scrollIntoViewIfNeeded();
  const box=await canvas.boundingBox();expect(box).not.toBeNull();
  const session=await page.context().newCDPSession(page);
- const toScreen=([r,c])=>({x:box.x+box.width*(38+c*72+32)/360,y:box.y+box.height*(148+r*72+32)/450,id:1});
+ const toScreen=([r,c])=>({x:box.x+box.width*(38+c*72+32)/360,y:box.y+box.height*(136+r*72+32)/450,id:1});
  await session.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[toScreen(points[0])]});
  for(const point of points.slice(1))await session.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[toScreen(point)]});
  await session.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});

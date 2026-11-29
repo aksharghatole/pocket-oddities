@@ -44,7 +44,12 @@
           const s=api.state;
           s.level=1;s.t=80;s.misses=0;
           next(s);
-          api.controls([]);
+          api.controls([['↺','turn-left',true],['MEND','mend',true],['↻','turn-right',true]]);
+        },
+        action(name){
+          if(name==='turn-left')turn(-1);
+          if(name==='turn-right')turn(1);
+          if(name==='mend')mend();
         },
         tap(x,y){
           if(y<340)return;

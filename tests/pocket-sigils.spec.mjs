@@ -15,11 +15,14 @@ async function launch(page){
  return errors;
 }
 async function fillPicture(page,rows){
- const canvas=page.locator('#arena'),box=await canvas.boundingBox();
+ const canvas=page.locator('#arena');
+ await canvas.scrollIntoViewIfNeeded();
+ const box=await canvas.boundingBox();
  expect(box).not.toBeNull();
  for(let r=0;r<5;r++)for(let c=0;c<5;c++)if(rows[r][c]==='1'){
   const x=95+c*42+19,y=150+r*42+19;
   await page.touchscreen.tap(box.x+box.width*x/360,box.y+box.height*y/450);
+  await page.waitForTimeout(35);
  }
  await page.getByRole('button',{name:'CHECK SIGIL'}).tap();
 }
@@ -37,7 +40,9 @@ test('Pocket Sigils allows undo and ends after three incorrect checks',async({pa
  test.setTimeout(20000);
  await launch(page);
  await page.getByRole('button',{name:'X'}).tap();
- const canvas=page.locator('#arena'),box=await canvas.boundingBox();
+ const canvas=page.locator('#arena');
+ await canvas.scrollIntoViewIfNeeded();
+ const box=await canvas.boundingBox();
  expect(box).not.toBeNull();
  const x=box.x+box.width*(95+19)/360,y=box.y+box.height*(150+19)/450;
  await page.touchscreen.tap(x,y);

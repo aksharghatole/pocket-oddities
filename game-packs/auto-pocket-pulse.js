@@ -5,7 +5,6 @@ api=>{
  const{base,R,O,L,T}=api.art;
  const notes=[0,1,1,0,1,0];
  const firstBeat=1.1,interval=1.5,windowSize=.56;
- const names=['SUN','MOON'];
  function beatTime(step){return firstBeat+step*interval;}
  function markMiss(s,message){
   s.misses++;s.chain=0;s.note=message;
@@ -53,7 +52,10 @@ api=>{
    T('FOLLOW THE GLOW',180,108,10,'#a9c2ce');
    const lane=notes[Math.min(s.step,notes.length-1)]||0;
    const pulseX=lane===0?111:249;
-   const phase=s.elapsed%interval,breath=.5+.5*Math.sin(phase*Math.PI*2/interval);
+   const targetTime=beatTime(s.step);
+   const phase=s.elapsed-targetTime,breath=.5+.5*Math.cos(phase*Math.PI*2/interval);
+   const approach=Math.max(0,Math.min(1,(s.elapsed-(targetTime-.8))/.8));
+   const markerX=pulseX+(180-pulseX)*approach;
    const glow=lane===0?'#ffd37a':'#a9c5ff';
    O(pulseX,184,31+breath*10,glow+'26');
    O(pulseX,184,22+breath*5,glow);
@@ -61,8 +63,9 @@ api=>{
    S(180,184,39,'#eaf0dc');
    O(180,184,7,'#fff3c3');
    L(pulseX,184,180,184,'#eef0dc');
+   O(markerX,184,8,'#f7fbff');
    R(49,225,262,9,'#0c1520',5);
-   const progress=Math.max(0,Math.min(1,(s.elapsed-(beatTime(s.step)-.8))/1.6));
+   const progress=approach;
    R(52,227,progress*256,5,glow,3);
    R(34,284,140,86,'#493d2e',17);
    O(104,318,20,'#ffd37a');T('SUN',104,354,14,'#fff0c0');

@@ -7,10 +7,14 @@ test('Pocket Pulse completes a six beat pattern with mobile touch',async({page})
  await page.getByRole('searchbox',{name:'Search games'}).fill('Pocket Pulse');
  await page.getByRole('button',{name:'Play Pocket Pulse'}).tap();
  await expect(page.locator('#game-title')).toHaveText('Pocket Pulse');
- const lanes=['SUN LANE','MOON LANE','MOON LANE','SUN LANE','MOON LANE','SUN LANE'];
- await page.waitForTimeout(850);
+ const canvas=page.locator('#arena');
+ const box=await canvas.boundingBox();
+ expect(box).not.toBeNull();
+ const lanes=[0,1,1,0,1,0];
+ await page.waitForTimeout(1000);
  for(let i=0;i<lanes.length;i++){
-  await page.getByRole('button',{name:lanes[i]}).tap();
+  const x=lanes[i]===0?104:256;
+  await page.touchscreen.tap(box.x+box.width*x/360,box.y+box.height*318/450);
   if(i<lanes.length-1)await page.waitForTimeout(1500);
  }
  await expect(page.locator('#overlay-title')).toHaveText('You did it!');
@@ -24,6 +28,6 @@ test('Pocket Pulse ends after three missed pulses',async({page})=>{
  await page.getByRole('searchbox',{name:'Search games'}).fill('Pocket Pulse');
  await page.getByRole('button',{name:'Play Pocket Pulse'}).tap();
  await page.waitForTimeout(6200);
- await expect(page.locator('#overlay-title')).toHaveText('Game over');
+ await expect(page.locator('#overlay-title')).toHaveText('Round over');
  await expect(page.locator('#overlay-message')).toContainText('Three pulses');
 });

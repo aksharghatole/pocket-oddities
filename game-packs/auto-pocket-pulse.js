@@ -37,7 +37,6 @@ api=>{
   },
   update(dt){
    const s=api.state;if(s.ended)return;
-   s.elapsed+=dt;
    while(s.step<notes.length&&s.elapsed>beatTime(s.step)+windowSize){
     markMiss(s,'The pulse passed · follow the next glow.');
     s.step++;

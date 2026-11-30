@@ -17,7 +17,7 @@
    }
   }
   function reset(s){
-   s.lamps=Array(16).fill(true);
+   s.lamps=Array(16).fill(false);
    for(const i of boards[s.board].moves)flip(s.lamps,i);
    s.moves=0;s.note='Each switch flips a plus-shaped group of lamps.';
   }

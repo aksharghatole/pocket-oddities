@@ -8,6 +8,7 @@ test('Thimble Theatre follows all four cup shuffles with Android touch',async({p
  await page.getByRole('button',{name:'Play Thimble Theatre'}).tap();
  await expect(page.locator('#game-title')).toHaveText('Thimble Theatre');
  const canvas=page.locator('#arena');
+ await canvas.scrollIntoViewIfNeeded();
  const box=await canvas.boundingBox();expect(box).not.toBeNull();
  const plans=[
   {ball:0,swaps:[[0,1],[1,2],[0,1]]},

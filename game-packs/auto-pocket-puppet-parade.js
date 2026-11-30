@@ -2,7 +2,7 @@
 (()=>{
  'use strict';
  window.PocketOddities.register(
-  ['Pocket Puppet Parade','puzzle','🎭','Drag a little marionette into the glowing pose before the curtain falls.','Drag each glowing hand and foot to match the ghost puppet. Tap STRIKE to check the pose. Match three poses; three missed strikes end the show.'],
+  ['Pocket Puppet Parade','puzzle','🎭','Drag a little marionette into the glowing pose before the curtain falls.','Drag a glowing hand or foot, or tap its ghost joint to snap it into place. Tap STRIKE to check the pose. Match three poses; three missed strikes end the show.'],
   api=>{
    const{base,R,O,L,T}=api.art;
    const poses=[
@@ -51,8 +51,14 @@
     tap(x,y){
      const s=api.state;
      if(s.ended)return;
-     if(y>380)strike();
-     else if(s.drag<0){const i=jointAt(s,x,y);if(i>=0)s.drag=i;}
+     if(y>380){strike();return;}
+     const target=poses[s.pose];
+     for(let i=0;i<target.length;i++){
+      if(Math.hypot(target[i][0]-x,target[i][1]-y)<24){
+       s.joints[i]=target[i].slice();s.drag=-1;s.note='Joint placed. Match the rest of the ghost pose.';return;
+      }
+     }
+     if(s.drag<0){const i=jointAt(s,x,y);if(i>=0)s.drag=i;}
     },
     timeout(){if(!api.state.ended)api.finish(false,'The curtain fell before the puppets were ready.');},
     draw(){
@@ -78,7 +84,7 @@
       T(['H','H','F','F'][i],goal[i][0],goal[i][1]+1,8,'#1b2630');
      }
      R(28,393,304,30,'#302a43',9);T(s.note,180,408,10,'#ebe3d6');
-     T('DRAG HANDS + FEET  ·  TAP STRIKE',180,440,9,'#c3bbd1');
+     T('DRAG OR TAP GHOST JOINTS  ·  TAP STRIKE',180,440,9,'#c3bbd1');
     }
    };
   }

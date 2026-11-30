@@ -5,12 +5,11 @@ api=>{
  const{base,R,O,S,L,T}=api.art;
  const TILE=36,LEFT=54,TOP=82;
  const levels=[
-  {start:[1,3],pads:[[2,3]],goals:[[5,3]],walls:[[3,2],[4,2]]},
-  {start:[1,1],pads:[[2,1],[3,3]],goals:[[5,1],[5,3]],walls:[[3,2],[4,2],[3,4]]},
-  {start:[1,2],pads:[[2,1],[2,3],[2,5]],goals:[[5,1],[5,3],[5,5]],walls:[[3,2],[3,4]]}
+  {start:[1,3],pads:[[2,3]],goals:[[5,3]],walls:[]},
+  {start:[1,1],pads:[[2,1],[3,3]],goals:[[5,1],[5,3]],walls:[]},
+  {start:[1,2],pads:[[2,1],[2,3],[2,5]],goals:[[5,1],[5,3],[5,5]],walls:[]}
  ];
  const dirs={left:[-1,0],up:[0,-1],down:[0,1],right:[1,0]};
- function point(x,y){return [Math.round((x-LEFT)/TILE),Math.round((y-TOP)/TILE)];}
  function has(list,x,y){return list.some(p=>p[0]===x&&p[1]===y);}
  function beginLevel(){
   const level=levels[api.state.level];

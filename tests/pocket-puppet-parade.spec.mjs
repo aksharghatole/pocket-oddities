@@ -8,6 +8,7 @@ test('Pocket Puppet Parade places all poses with Android touchscreen taps',async
  await page.getByRole('button',{name:'Play Pocket Puppet Parade'}).tap();
  await expect(page.locator('#game-title')).toHaveText('Pocket Puppet Parade');
  const canvas=page.locator('#arena');
+ await canvas.scrollIntoViewIfNeeded();
  const poses=[
   [[112,205],[248,205],[146,348],[214,348]],
   [[108,170],[252,235],[116,352],[244,352]],

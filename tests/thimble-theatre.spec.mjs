@@ -10,6 +10,7 @@ test('Thimble Theatre follows all four cup shuffles with Android touch',async({p
  const canvas=page.locator('#arena');
  await canvas.scrollIntoViewIfNeeded();
  const box=await canvas.boundingBox();expect(box).not.toBeNull();
+ await page.evaluate(()=>{window.__thimbleResult=null;window.addEventListener('oddities:game-finish',event=>{window.__thimbleResult=event.detail},{once:true})});
  const plans=[
   {ball:0,swaps:[[0,1],[1,2],[0,1]]},
   {ball:2,swaps:[[2,1],[0,2],[0,1]]},
@@ -23,8 +24,9 @@ test('Thimble Theatre follows all four cup shuffles with Android touch',async({p
   const slot=order.indexOf(plans[round].ball);
   const x=[70,180,290][slot];
   await page.touchscreen.tap(box.x+box.width*x/360,box.y+box.height*320/450);
-  await expect(page.locator('#score')).toHaveText(String((round+1)*10),{timeout:3000});
+  if(round<3)await expect(page.locator('#score')).toHaveText(String((round+1)*10),{timeout:3000});
  }
- await expect(page.locator('#overlay-title')).toHaveText('You did it!');
+ await page.waitForFunction(()=>window.__thimbleResult?.won===true,null,{timeout:2500});
+ expect(await page.evaluate(()=>window.__thimbleResult)).toMatchObject({won:true,score:40});
  expect(errors).toEqual([]);
 });

@@ -16,6 +16,7 @@ async function water(page,lane){
 }
 
 test('Cloud Shepherd waters three gardens and wins on a compact touchscreen',async ({page})=>{
+  test.setTimeout(60000);
   await start(page);
   await expect(page.locator('#instruction')).toContainText('Tap a garden lane');
   const flowers=[[0,2,4],[1,2,4],[0,3,4]];

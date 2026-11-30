@@ -10,7 +10,7 @@ test('Lantern Lurker crosses three galleries with Android touch controls',async(
  await page.evaluate(()=>{window.__lurkerResult=null;window.addEventListener('oddities:game-finish',event=>{window.__lurkerResult=event.detail},{once:true})});
  const centers={left:42,up:98,down:154,right:210,wait:266,decoy:324};
  const move=async(name)=>arena.tap({position:{x:box.width*centers[name]/360,y:box.height*397/450}});
- const route=['up','up','right','right','right','right','down','down'];
+ const route=['up','up','right','right','right','right','right','down','down'];
  for(let room=0;room<3;room++)for(const step of route)await move(step);
  await page.waitForFunction(()=>window.__lurkerResult?.won===true,null,{timeout:3000});
  expect(await page.evaluate(()=>window.__lurkerResult)).toMatchObject({won:true,score:30});

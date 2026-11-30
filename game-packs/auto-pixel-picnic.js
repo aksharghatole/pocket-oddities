@@ -24,7 +24,8 @@
    const s=api.state;if(s.ended)return;
    const col=Math.floor((x-X)/C),row=Math.floor((y-Y)/C);
    if(col<0||col>=N||row<0||row>=N)return;
-   const i=row*N+col;s.marks[i]=(s.marks[i]+2)%3-1; // -1 → 1 → 0 → -1
+   const i=row*N+col;
+   s.marks[i]=s.marks[i]===-1?1:s.marks[i]===1?0:-1;
    s.moves++;api.beep(s.marks[i]===1?480:300);
    const p=pictures[s.picture],complete=s.marks.every((mark,index)=>mark===Number(p.rows[Math.floor(index/N)][index%N]));
    if(complete){

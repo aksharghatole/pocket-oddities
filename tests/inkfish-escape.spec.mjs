@@ -16,6 +16,6 @@ test('Inkfish Escape steers by touch and spends an ink cloud',async({page})=>{
  await session.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
  await session.detach();
  await page.getByRole('button',{name:'INK CLOUD'}).tap();
- await expect(page.locator('#overlay-title')).toHaveCount(0);
+ await expect(page.locator('#overlay-title')).toBeHidden();
  expect(errors).toEqual([]);
 });

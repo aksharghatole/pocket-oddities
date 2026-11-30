@@ -2,7 +2,7 @@
 (()=>{'use strict';window.PocketOddities.register(
  ['Seedling Shift','strategy','🌱','Keep a young sprout thriving through six days of changing greenhouse weather.','Each day choose WATER, OPEN the shade, or REST. Weather hits after your choice. Keep both meters healthy and grow the sprout to 72% before day six ends.'],
  api=>{
-  const{base,R,O,T}=api.art;
+  const{base,R,O,T,L}=api.art;
   const weather=[
    {name:'BRIGHT SUN',m:-12,l:16},
    {name:'RAIN SHOWER',m:18,l:-10},

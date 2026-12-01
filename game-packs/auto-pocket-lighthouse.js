@@ -9,7 +9,7 @@
   return{init(){const s=api.state;s.t=90;fresh(s);api.controls([['TURN LEFT','left'],['TURN RIGHT','right',true],['FLASH','flash']]);},
    action(a){if(a==='left')turn(-1);else if(a==='right')turn(1);else if(a==='flash')flash();else if(a==='restart')fresh(api.state);},
    timeout(){api.finish(false,'Dawn arrived before the last boat was guided home.');},
-   draw(){const s=api.state,beam=[{x:0,y:-1},{x:1,y:0},{x:0,y:1},{x:-1,y:0}][s.angle],target=targets[s.round],boat=[{x:180,y:104},{x:292,y:230},{x:180,y:350},{x:68,y:230}][target];base('#0e1c31');
+   draw(){const s=api.state,shown=Math.min(s.round,3),beam=[{x:0,y:-1},{x:1,y:0},{x:0,y:1},{x:-1,y:0}][s.angle],target=targets[shown],boat=[{x:180,y:104},{x:292,y:230},{x:180,y:350},{x:68,y:230}][target];base('#0e1c31');
     for(let i=0;i<26;i++)O((i*71+23)%360,(i*53+10)%450,1.2,'#ffffff35');
     T('POCKET LIGHTHOUSE',180,27,20,'#f1deb4');T('WATCH '+(s.round+1)+' / 4     MISSES '+s.misses+' / 3',180,55,12,'#c7d4df');
     O(180,230,76,'#15344a');S(180,230,76,'#62b5c4',2);R(157,188,46,84,'#ead7a7',8);R(165,166,30,26,'#f8d782',7);O(180,178,8,'#fff3bf');

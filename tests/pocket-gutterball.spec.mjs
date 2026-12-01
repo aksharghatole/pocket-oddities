@@ -1,7 +1,7 @@
 import {test,expect} from '@playwright/test';
 async function openGame(page){
   await page.goto('/');
-  await page.getByRole('searchbox',{name:'Find a game'}).fill('Pocket Gutterball');
+  await page.getByRole('searchbox',{name:'Search games'}).fill('Pocket Gutterball');
   await page.getByRole('button',{name:'Play Pocket Gutterball'}).tap();
   await expect(page.locator('#game-title')).toHaveText('Pocket Gutterball');
 }

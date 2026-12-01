@@ -58,7 +58,7 @@
           L(m.x-13,m.y,m.x+13,m.y,'#ffe6a0a0',2);L(m.x,m.y-13,m.x,m.y+13,'#ffe6a0a0',2);
           R(42,407,276,28,'#1c2940',12);
           T(m.hint,180,426,13,m.hint.includes('FOUND')||m.hint==='ROOM CLEARED!'?U.mint:m.hint==='BURNING HOT'?U.yellow:U.white);
-          T('DRAG THE BEAM · FOLLOW COLD → WARM → HOT',180,457,9,U.muted);
+          T('DRAG THE BEAM · FOLLOW COLD → WARM → HOT',180,444,9,U.muted);
         }
       };
     }

@@ -1,7 +1,7 @@
 (()=>{'use strict';window.PocketOddities.register(
  ['Pocket Lighthouse','puzzle','L','Guide four night boats by turning a lighthouse beam.','Tap TURN LEFT or TURN RIGHT until the beam matches the bearing. Tap FLASH to guide the boat. Three missed signals end the watch.'],
  api=>{
-  const{base,R,O,L,T}=api.art;
+  const{base,R,O,S,L,T}=api.art;
   const dirs=['NORTH','EAST','SOUTH','WEST'],targets=[0,2,1,3],starts=[1,3,0,2];
   function fresh(s){s.round=0;s.misses=0;s.angle=starts[0];s.note='Turn the lens toward the boat.';}
   function turn(d){const s=api.state;if(s.ended)return;s.angle=(s.angle+d+4)%4;s.note='Beam points '+dirs[s.angle]+'.';api.beep(390+s.angle*45);}

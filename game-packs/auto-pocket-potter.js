@@ -2,7 +2,7 @@
 (()=>{'use strict';window.PocketOddities.register(
  ['Pocket Potter','puzzle','🏺','Shape a tiny clay vessel by matching five bands to the pottery card.','Tap a band on the clay vessel to select it. Use WIDEN or NARROW to adjust its width, then tap FIRE to compare the profile. Finish three vessels; three mismatched firings end the workshop.'],
  api=>{
-  const{base,R,O,T}=api.art;
+  const{base,R,O,T,L}=api.art;
   const profiles=[[2,4,3,2,1],[1,3,4,2,3],[3,2,4,3,1]];
   const names=['MORNING CUP','RAIN JAR','MOON VASE'];
   function begin(s){s.widths=[1,1,1,1,1];s.selected=0;s.note='Shape the silhouette, then fire it.';}

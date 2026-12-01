@@ -54,7 +54,6 @@
           base('#14233a');
           T('POCKET EGGKEEPER',180,38,21,U.yellow);
           T(m.round>=rounds.length?'ROOKERY RESTORED':'READ THE GUSTS',180,66,13,U.mint);
-          T('EGG '+Math.min(m.round+1,3)+' / 3     ·     ♥ '.repeat(0),180,0,1,'#ffffff');
           T('EGG '+Math.min(m.round+1,3)+' / 3',107,91,12,U.white);
           T('MISSES LEFT',248,88,9,U.muted);
           T('♥ '.repeat(m.lives),251,105,13,U.pink);

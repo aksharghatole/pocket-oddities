@@ -11,31 +11,30 @@
         {equation:'9 + 3 = 6',repair:'9 - 3 = 6',remove:'sign',hint:'The plus sign loses its upright match and becomes minus.'}
       ];
       const labels={left:'LEFT NUMBER',sign:'SIGN',answer:'ANSWER'};
+      function remove(part){
+        const m=api.state,p=puzzles[m.round];
+        if(!p||!labels[part])return;
+        if(p.remove===part){
+          m.feedback=p.repair+'  ✓';
+          api.addScore(10);m.round++;
+          if(m.round===puzzles.length)api.finish(true,'Three equations repaired. The matchbox is proud of you!');
+        }else{
+          m.misses++;m.lives--;
+          m.feedback='Not that part. Try another match.';
+          api.beep(170);
+          if(m.lives<=0)api.finish(false,'Too many matches came loose. Inspect the equation and try again.');
+        }
+      }
       return {
         init(){
           const m=api.state;
           m.round=0;m.misses=0;m.lives=3;m.feedback='Choose the part that loses one match.';
           api.controls([['LEFT NUMBER','left'],['SIGN','sign'],['ANSWER','answer']]);
         },
-        action(part){
-          const m=api.state,p=puzzles[m.round];
-          if(!p||!labels[part])return;
-          if(p.remove===part){
-            m.feedback=p.repair+'  ✓';
-            api.addScore(10);m.round++;
-            if(m.round===puzzles.length)api.finish(true,'Three equations repaired. The matchbox is proud of you!');
-          }else{
-            m.misses++;m.lives--;
-            m.feedback='Not that part. Try another match.';
-            api.beep(170);
-            if(m.lives<=0)api.finish(false,'Too many matches came loose. Inspect the equation and try again.');
-          }
-        },
+        action(part){remove(part);},
         tap(x,y){
-          const m=api.state;
-          if(m.round>=puzzles.length||y<320)return;
-          const part=x<120?'left':x<240?'sign':'answer';
-          this.action(part);
+          if(y<320)return;
+          remove(x<120?'left':x<240?'sign':'answer');
         },
         draw(){
           const m=api.state,p=puzzles[Math.min(m.round,puzzles.length-1)];

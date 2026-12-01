@@ -16,7 +16,7 @@ test('Pocket Plate Spinners balances all three plates for twelve beats',async({p
 });
 test('Pocket Plate Spinners ends on a neglected plate and restarts',async({page})=>{
   await openGame(page);
-  for(let i=0;i<3;i++)await tapPlate(page,'LEFT PLATE');
+  for(let i=0;i<4;i++)await tapPlate(page,'LEFT PLATE');
   await expect(page.locator('#overlay-title')).toHaveText('Round over');
   await page.getByRole('button',{name:'Play again'}).tap();
   await expect(page.locator('#game-overlay')).toBeHidden();

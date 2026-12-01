@@ -18,8 +18,10 @@ test('Pocket Blackout finds three hidden objects with touch',async({page})=>{
   expect(errors).toEqual([]);
 });
 test('Pocket Blackout restarts the search with a fresh battery',async({page})=>{
-  await openGame(page);await beam(page,76,145);
-  await expect(page.locator('#score')).toHaveText('10');
+  await openGame(page);
+  for(const [x,y] of [[76,145],[275,224],[138,352]])await beam(page,x,y);
+  await expect(page.locator('#overlay-title')).toHaveText('You did it!');
+  await expect(page.locator('#score')).toHaveText('30');
   await page.getByRole('button',{name:'Play again'}).tap();
   await expect(page.locator('#game-overlay')).toBeHidden();
   await expect(page.locator('#score')).toHaveText('0');

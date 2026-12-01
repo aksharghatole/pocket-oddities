@@ -31,7 +31,7 @@
           T('POCKET WIND VANE',180,38,21,U.yellow);
           T('GUST '+Math.min(m.round+1,3)+' / 3   ·   MISSES '+m.misses,180,68,11,U.mint);
           R(32,94,296,280,'#2d374d',20);
-          T('WIND FROM '+names[(wind+4)%8],180,124,13,U.white);
+          T('WIND FROM '+names[wind],180,124,13,U.white);
           O(cx,cy,94,'#20283b');O(cx,cy,82,'#46546b');
           for(let i=0;i<8;i++){
             const a=(i*45-90)*Math.PI/180,x=cx+Math.cos(a)*66,y=cy+Math.sin(a)*66;

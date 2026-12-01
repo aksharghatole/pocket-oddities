@@ -24,28 +24,29 @@
         L(cx,cy+21,cx+legs[0],cy+21+legs[1],color,4);
         L(cx,cy+21,cx+legs[1][0],cy+21+legs[1][1],color,4);
       }
+      function act(name){
+        const m=api.state;if(m.round>=poses.length)return;
+        const index={left:0,right:1,legs:2}[name];
+        if(index!==undefined){m.pose[index]=(m.pose[index]+1)%4;m.note='Joint turned. Compare the silhouettes.';return;}
+        if(name!=='perform')return;
+        if(m.pose.every((v,i)=>v===poses[m.round][i])){
+          api.addScore(10);m.round++;m.pose=[0,0,0];m.note='Perfect pose! Next scene.';
+          if(m.round===poses.length)api.finish(true,'The marionette matched every shadow. Curtain call!');
+        }else{
+          m.misses--;m.note='The shadow does not match. Adjust a joint and try again.';
+          api.beep(165);
+          if(m.misses<=0)api.finish(false,'The audience lost patience. Study the shadow and try again.');
+        }
+      }
       return {
         init(){
           const m=api.state;m.round=0;m.pose=[0,0,0];m.misses=3;m.note='Turn the three joints to match the shadow.';
           api.controls([['LEFT ARM','left'],['RIGHT ARM','right'],['LEGS','legs'],['PERFORM POSE','perform',true]]);
         },
-        action(name){
-          const m=api.state;if(m.round>=poses.length)return;
-          const index={left:0,right:1,legs:2}[name];
-          if(index!==undefined){m.pose[index]=(m.pose[index]+1)%4;m.note='Joint turned. Compare the silhouettes.';return;}
-          if(name!=='perform')return;
-          if(m.pose.every((v,i)=>v===poses[m.round][i])){
-            api.addScore(10);m.round++;m.pose=[0,0,0];m.note='Perfect pose! Next scene.';
-            if(m.round===poses.length)api.finish(true,'The marionette matched every shadow. Curtain call!');
-          }else{
-            m.misses--;m.note='The shadow does not match. Adjust a joint and try again.';
-            api.beep(165);
-            if(m.misses<=0)api.finish(false,'The audience lost patience. Study the shadow and try again.');
-          }
-        },
+        action(name){act(name);},
         tap(x,y){
           if(y<270)return;
-          this.action(x<120?'left':x<240?'right':'legs');
+          act(x<120?'left':x<240?'right':'legs');
         },
         draw(){
           const m=api.state,target=poses[Math.min(m.round,poses.length-1)];

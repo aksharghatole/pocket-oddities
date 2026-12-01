@@ -6,7 +6,7 @@
     api => {
       const {base,R,O,L,T}=api.art,U=api.colors;
       const gates=[[82,296],[278,213],[112,126]];
-      function touch(m,x,y){
+      function touch(m,x,y,penalize=true){
         if(m.ended)return;
         const g=gates[m.gate];
         m.x=Math.max(22,Math.min(338,x));m.y=Math.max(55,Math.min(392,y));
@@ -14,7 +14,7 @@
           m.gate++;m.note=m.gate===gates.length?'A clean catch! The kite is home.':'Ribbon caught! Follow the next gust.';
           api.addScore(10);
           if(m.gate===gates.length)api.finish(true,'Three ribbons caught. Your kite dances above the town!');
-        }else{
+        }else if(penalize){
           m.tangles++;m.note='The wind slipped away. Aim for the glowing ring.';
           api.beep(130);
           if(m.tangles>=3)api.finish(false,'The string tangled. Try following the wind more gently.');
@@ -30,8 +30,8 @@
       return {
         init(){const m=api.state;m.gate=0;m.tangles=0;m.x=180;m.y=374;m.note='Touch the first ring to catch its ribbon.';m.dragging=false;api.controls([]);},
         tap(x,y){touch(api.state,x,y);},
-        down(x,y){api.state.dragging=true;touch(api.state,x,y);},
-        move(x,y){if(api.state.dragging)touch(api.state,x,y);},
+        down(x,y){const m=api.state;m.dragging=true;m.x=x;m.y=y;},
+        move(x,y){if(api.state.dragging)touch(api.state,x,y,false);},
         up(){api.state.dragging=false;},
         draw(){
           const m=api.state;base('#182a43');

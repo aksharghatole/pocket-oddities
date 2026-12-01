@@ -22,7 +22,6 @@
         }
       }
       function color(m){
-        const rgb=m.lights.map((on,i)=>on?[255,0,0][i]+(i===1?0:0):0);
         const r=m.lights[0]?255:0,g=m.lights[1]?255:0,b=m.lights[2]?255:0;
         return 'rgb('+r+','+g+','+b+')';
       }

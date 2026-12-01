@@ -22,11 +22,12 @@ test('Pocket Eggkeeper reads gusts and catches all three eggs with touch',async(
 test('Pocket Eggkeeper counts a missed catch and can recover',async({page})=>{
   await openGame(page);
   await chooseNest(page,2);await catchEgg(page);
-  await expect(page.locator('#instruction')).toContainText('Missed!');
+  await expect(page.locator('#score')).toHaveText('0');
   await chooseNest(page,4);await catchEgg(page);
   await chooseNest(page,0);await catchEgg(page);
   await chooseNest(page,2);await catchEgg(page);
   await expect(page.locator('#overlay-title')).toHaveText('You did it!');
+  await expect(page.locator('#score')).toHaveText('30');
   await page.getByRole('button',{name:'Play again'}).tap();
   await expect(page.locator('#game-overlay')).toBeHidden();
   await expect(page.locator('#score')).toHaveText('0');

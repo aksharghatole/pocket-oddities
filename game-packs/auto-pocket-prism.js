@@ -19,10 +19,10 @@
     R(32,84,296,270,'#192b40',12);
     for(let x=0;x<6;x++)for(let y=0;y<6;y++){R(48+x*44,104+y*44,40,40,'#213b52',5);}
     O(48,104+room.row*44+20,9,'#f6d67d');T('LIGHT',48,104+room.row*44+37,8,'#e5d4ac');
-    O(48+5*44+20,104+(room.goal==='top'?0:5)*44+20,10,'#f2c86e');T('GOAL',48+5*44+20,104+(room.goal==='top'?0:5)*44+38,8,'#f4d58e');
+    O(mx,room.goal==='top'?92:370,10,'#f2c86e');T('GOAL',mx,room.goal==='top'?78:390,8,'#f4d58e');
     L(58,104+room.row*44+20,mx,my,'#f3d778',3);
     if(exit==='top')L(mx,my, mx,93,'#f3d778',3);else L(mx,my,mx,369,'#f3d778',3);
-    L(mx-13,my+10,mx+13,my-10,s.mirror==='/'?'#ffb5cf':'#80e6d0',5);
+    if(s.mirror==='/')L(mx-13,my+10,mx+13,my-10,'#ffb5cf',5);else L(mx-13,my-10,mx+13,my+10,'#80e6d0',5);
     T('TAP MIRROR TO TURN',180,390,11,'#d5dbea');T(s.note,180,424,11,'#f1e9d8');
    }
   };

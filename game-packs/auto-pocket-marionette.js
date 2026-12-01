@@ -6,23 +6,24 @@
     api => {
       const {base,R,O,S,L,T}=api.art,U=api.colors;
       const poses=[[1,2,3],[3,1,2],[2,3,1]];
-      function limb(cx,cy,direction,part){
-        const vectors=part===2?[[-12,20],[13,19],[-17,-13],[17,-13]]:[
-          [[-24,-18],[-24,15],[4,-25],[4,25]][direction]||[-24,-18],
-          [[24,-18],[24,15],[-4,-25],[-4,25]][direction]||[24,-18]
-        ];
-        return vectors;
-      }
+      const armDirections=[[-21,-18],[-25,0],[-21,18],[0,24]];
+      const legDirections=[
+        [[-12,20],[12,20]],
+        [[-17,12],[14,22]],
+        [[-12,22],[17,12]],
+        [[-17,18],[17,18]]
+      ];
       function puppet(cx,cy,pose,color){
         O(cx,cy-31,13,color);
         O(cx-4,cy-34,2,'#263248');
         O(cx+4,cy-34,2,'#263248');
         L(cx,cy-18,cx,cy+21,color,5);
-        const left=limb(cx,cy,pose[0],0),right=limb(cx,cy,pose[1],1),legs=limb(cx,cy,pose[2],2);
-        L(cx,cy-11,cx+left[0],cy-11+left[1],color,4);
-        L(cx,cy-11,cx+right[0],cy-11+right[1],color,4);
-        L(cx,cy+21,cx+legs[0],cy+21+legs[1],color,4);
-        L(cx,cy+21,cx+legs[1][0],cy+21+legs[1][1],color,4);
+        const left=armDirections[pose[0]],right=armDirections[pose[1]];
+        const [leftLeg,rightLeg]=legDirections[pose[2]];
+        L(cx-2,cy-11,cx-2+left[0],cy-11+left[1],color,4);
+        L(cx+2,cy-11,cx+2+right[0],cy-11+right[1],color,4);
+        L(cx,cy+21,cx+leftLeg[0],cy+21+leftLeg[1],color,4);
+        L(cx,cy+21,cx+rightLeg[0],cy+21+rightLeg[1],color,4);
       }
       function act(name){
         const m=api.state;if(m.round>=poses.length)return;

@@ -18,7 +18,7 @@
         init(){
           const m=api.state;
           m.round=0;m.nest=2;m.lives=3;m.note='Follow the gusts, then tap a nest.';
-          m.flash=0;
+          m.flash=0;m.feedback='PLACE YOUR NEST IN THE LANDING LANE.';
           api.controls([['CATCH EGG','catch',true]]);
         },
         tap(x,y){
@@ -33,7 +33,7 @@
           const target=landing(rounds[m.round]);
           if(m.nest===target){
             api.addScore(10);
-            m.note=rounds[m.round].egg+' is safe in the nest!';
+            m.note=rounds[m.round].egg+' is safe in the nest!';m.feedback='SAFE! NEXT EGG';
             m.round++;
             m.flash=.45;
             if(m.round===rounds.length){
@@ -41,7 +41,7 @@
             }
           }else{
             m.lives--;
-            m.note='Missed! The egg lands in lane '+(target+1)+'. Move the nest and try again.';
+            m.note='Missed! The egg lands in lane '+(target+1)+'. Move the nest and try again.';m.feedback='MISSED — SHIFT NEST AND TRY AGAIN';
             m.flash=.3;
             api.beep(180);
             if(m.lives<=0)api.finish(false,'The rookery lost all three eggs. Read the gust trail and try again.');
@@ -77,7 +77,7 @@
             R(43+i*94,264,76,21,'#314968',8);
             T('GUST '+(i+1)+'  '+label,81+i*94,278,10,U.white);
           });
-          T('The dotted trail shows where the egg will drift.',180,316,10,U.muted);
+          T(m.feedback,180,316,10,m.flash>0?(m.feedback.startsWith('SAFE')?U.mint:U.pink):U.muted);
 
           L(40,351,320,351,'#8b7251',4);
           for(let i=0;i<5;i++){
@@ -88,7 +88,6 @@
             T(''+(i+1),x,405,11,selected?U.yellow:U.muted);
           }
           T('TAP A NEST TO POSITION IT  ·  THEN CATCH',180,433,10,U.white);
-          if(m.flash>0)T(m.nest===target?'SAFE!':'OOPS',180,449,10,m.nest===target?U.mint:U.pink);
         }
       };
     }

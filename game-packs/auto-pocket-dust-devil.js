@@ -8,7 +8,7 @@
       const gusts=['right','down','left','up','left','right'];
       const words={right:'EAST',down:'SOUTH',left:'WEST',up:'NORTH'};
       const arrows={right:'→',down:'↓',left:'←',up:'↑'};
-      let origin=null;
+      let origin=null,endpoint=null;
       function blow(dir){
         const m=api.state;if(m.ended)return;
         if(dir===gusts[m.pile]){
@@ -24,16 +24,16 @@
       return {
         init(){
           const m=api.state;m.pile=0;m.misses=0;m.message='Swipe in the arrow direction to sweep the leaves.';
-          origin=null;
+          origin=null;endpoint=null;
           api.controls([['NORTH WIND','north'],['EAST WIND','east'],['SOUTH WIND','south'],['WEST WIND','west']]);
         },
-        action(name){if(name.endsWith('-wind'))blow(name.slice(0,-5));},
-        down(x,y){origin={x,y};},
-        move(){},
+        action(name){const dir={north:'up',east:'right',south:'down',west:'left'}[name];if(dir)blow(dir);},
+        down(x,y){origin={x,y};endpoint={x,y};},
+        move(x,y){if(origin)endpoint={x,y};},
         up(){
           if(!origin)return;
-          const end=api.state.pointer||origin;
-          const dx=end.x-origin.x,dy=end.y-origin.y;origin=null;
+          const end=endpoint||origin;
+          const dx=end.x-origin.x,dy=end.y-origin.y;origin=null;endpoint=null;
           if(Math.max(Math.abs(dx),Math.abs(dy))<34){blow('');return;}
           blow(Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up'));
         },

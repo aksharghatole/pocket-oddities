@@ -9,7 +9,7 @@ async function press(page,label){await page.getByRole('button',{name:label,exact
 test('cook each moon order in its requested sequence',async({page})=>{
   const errors=[];page.on('pageerror',error=>errors.push(error.message));
   await start(page);
-  for(const ingredient of ['CLOUD','ROOT','STAR','STAR','STAR','CLOUD','ROOT','CLOUD','ROOT','STAR','CLOUD','STAR','ROOT'])await press(page,ingredient);
+  for(const ingredient of ['CLOUD','ROOT','STAR','STAR','STAR','CLOUD','ROOT','CLOUD','ROOT','STAR','ROOT','CLOUD','CLOUD','STAR','ROOT'])await press(page,ingredient);
   await expect(page.locator('#overlay-title')).toHaveText('You did it!');
   await expect(page.locator('#best')).toHaveText('15');
   expect(errors).toEqual([]);

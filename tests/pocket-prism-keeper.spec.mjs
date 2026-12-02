@@ -29,8 +29,8 @@ test('route all six beams by touch and relight the lighthouse',async({page})=>{
 
 test('three misplaced beams end the shift and restart cleanly',async({page})=>{
   await start(page);
-  await press(page,'SEND LIGHT');
   await press(page,'TURN MIRROR');
+  await press(page,'SEND LIGHT');
   await press(page,'SEND LIGHT');
   await press(page,'SEND LIGHT');
   await expect(page.locator('#overlay-title')).toHaveText('Round over');

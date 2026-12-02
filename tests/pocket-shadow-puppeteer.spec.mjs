@@ -21,8 +21,8 @@ test('rotate and cast all six moon poses with mobile touch controls',async({page
   await rotate(page,'left',2);await cast(page);
   await rotate(page,'right',1);await cast(page);
   await rotate(page,'left',2);await cast(page);
-  await rotate(page,'right',1);await cast(page);
-  await rotate(page,'left',2);await cast(page);
+  await rotate(page,'left',1);await cast(page);
+  await rotate(page,'right',2);await cast(page);
   await expect(page.locator('#overlay-title')).toHaveText('You did it!');
   await expect(page.locator('#best')).toHaveText('6');
   expect(errors).toEqual([]);

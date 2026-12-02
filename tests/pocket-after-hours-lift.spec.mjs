@@ -8,7 +8,7 @@ async function openGame(page){
 test('Pocket After-Hours Lift delivers five passengers with touch',async({page})=>{
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await openGame(page);
-  const route=['UP','UP','DOWN','DOWN','UP','UP','DOWN'];
+  const route=['UP','UP','DOWN','DOWN','UP','UP','DOWN','DOWN'];
   for(const direction of route)await page.getByRole('button',{name:direction,exact:true}).tap();
   await expect(page.locator('#overlay-title')).toHaveText('You did it!');
   await expect(page.locator('#score')).toHaveText('40');

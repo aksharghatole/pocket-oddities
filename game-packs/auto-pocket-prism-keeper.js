@@ -102,7 +102,6 @@
         },
         tap(x,y){
           if(x>px(2)-30&&x<px(2)+30&&y>py(2)-30&&y<py(2)+30)rotate();
-          else if(y>y0-25&&y<y0+cell*5+25&&x>x0-25&&x<x0+cell*5+25)rotate();
         },
         draw(){
           const m=api.state,stage=activeStage(),ray=trace(stage,m.mode);

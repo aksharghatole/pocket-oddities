@@ -35,7 +35,7 @@
           for(let i=0;i<6;i++){
             const col=i%3,row=Math.floor(i/3),x=24+col*104,y=136+row*92;
             R(x,y,94,74,'#39354f',14);
-            if(i===odd){T(glyphs[m.round],x+47,y+48,31,'#f2c96d');O(x+47,y+38,24,'#f2c96d',0);}
+            if(i===odd){T(glyphs[m.round],x+47,y+48,31,'#f2c96d');}
             else{O(x+47,y+38,20,'#d7cfec');O(x+47,y+38,9,'#716b8b');}
             T('CASE '+(i+1),x+47,y+68,8,U.white);
           }

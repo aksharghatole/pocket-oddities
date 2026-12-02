@@ -8,7 +8,7 @@
       const charts=[
         {start:[3,1,0],goal:[1,1,2],route:['left','left','right','right']},
         {start:[0,3,1],goal:[2,1,1],route:['left','left']},
-        {start:[1,0,3],goal:[1,2,1],route:['right','right']}
+        {start:[1,2,1],goal:[1,0,3],route:['right','right']}
       ];
       function act(side){
         const m=api.state;if(m.ended)return;

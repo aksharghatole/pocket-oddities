@@ -85,7 +85,10 @@
           api.finish(false,'Three beams lost in the dark. Tune the mirror and try again.');
           return;
         }
-        m.message+=' Next source: '+directions[stages[m.round].entry].label+'.';
+        if(m.round>=stages.length){
+          api.finish(false,'The shift is over with '+m.hits+' of 6 windows lit. Try a cleaner route.');
+          return;
+        }
       }
 
       function activeStage(){return stages[Math.min(api.state.round,stages.length-1)];}

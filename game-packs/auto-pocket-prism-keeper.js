@@ -67,6 +67,7 @@
         const ray=trace(stage,m.mode);
         if(ray.exit===stage.target){
           m.hits++;
+          m.round++;
           api.addScore(8);
           m.message='A clean line! The receiver drinks the light.';
           api.beep(820);
@@ -76,17 +77,12 @@
           }
         }else{
           m.misses++;
-          m.message='The beam escaped '+(exits[ray.exit]||'the edge')+'. Find the golden window.';
+          m.message='The beam escaped '+(exits[ray.exit]||'the edge')+'. Turn it and try this window again.';
           api.beep(180);
         }
-        m.round++;
         m.mode=0;
         if(m.misses>=3){
           api.finish(false,'Three beams lost in the dark. Tune the mirror and try again.');
-          return;
-        }
-        if(m.round>=stages.length){
-          api.finish(false,'The shift is over with '+m.hits+' of 6 windows lit. Try a cleaner route.');
           return;
         }
       }

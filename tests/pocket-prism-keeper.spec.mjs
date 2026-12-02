@@ -16,8 +16,13 @@ test('route all six beams by touch and relight the lighthouse',async({page})=>{
   await start(page);
 
   // The receiver sequence is slash, backslash, backslash, slash, backslash, slash.
+  // A wrong orientation costs a miss but leaves this receiver available to retry.
+  await press(page,'TURN MIRROR');
+  await press(page,'SEND LIGHT');
+  await press(page,'SEND LIGHT');
+
   // Flip the mirror with touch controls where a backslash is required.
-  for(const mode of [0,1,1,0,1,0]){
+  for(const mode of [1,1,0,1,0]){
     if(mode===1)await press(page,'TURN MIRROR');
     await press(page,'SEND LIGHT');
   }

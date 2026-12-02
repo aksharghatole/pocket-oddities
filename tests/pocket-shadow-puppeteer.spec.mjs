@@ -37,9 +37,9 @@ test('three missed casts end the puppet show, then restart touch play',async({pa
   await expect(page.locator('#score')).toHaveText('0');
 });
 
-test('canvas zones accept a finger turn followed by a cast',async({page})=>{
+test('touch turn and cast controls work on a compact screen',async({page})=>{
   await start(page);
-  await page.locator('#arena').tap({position:{x:278,y:392}});
-  await page.locator('#arena').tap({position:{x:180,y:392}});
+  await press(page,'TURN RIGHT ↷');
+  await cast(page);
   await expect(page.locator('#score')).toHaveText('1');
 });

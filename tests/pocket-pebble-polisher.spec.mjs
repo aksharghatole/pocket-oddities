@@ -15,7 +15,7 @@ test('thumb rubs all nine stones smooth',async({page})=>{
   await start(page);
   for(const i of [0,1,1,2,3,3,4,5,5,6,7,7,8])await tapStone(page,i);
   await expect(page.locator('#overlay-title')).toHaveText('You did it!');
-  await expect(page.locator('#score')).toHaveText('39');
+  await expect(page.locator('#best')).toHaveText('39');
   expect(errors).toEqual([]);
 });
 test('over-rubbing three smooth stones ends the polishing session',async({page})=>{

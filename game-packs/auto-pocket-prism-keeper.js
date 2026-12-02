@@ -7,12 +7,12 @@
     api => {
       const {base,R,O,S,L,T}=api.art,U=api.colors;
       const stages=[
-        {entry:'left',mode:0},
-        {entry:'left',mode:1},
-        {entry:'top',mode:1},
-        {entry:'right',mode:0},
-        {entry:'bottom',mode:1},
-        {entry:'top',mode:0}
+        {entry:'left',mode:0,target:'top'},
+        {entry:'left',mode:1,target:'bottom'},
+        {entry:'top',mode:1,target:'right'},
+        {entry:'right',mode:0,target:'bottom'},
+        {entry:'bottom',mode:1,target:'left'},
+        {entry:'top',mode:0,target:'left'}
       ];
       const directions={
         left:{x:0,y:2,dx:1,dy:0,label:'WEST'},

@@ -8,7 +8,7 @@ async function openGame(page){
 test('Pocket Tidepool Keeper balances three habitats by touch',async({page})=>{
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await openGame(page);
-  const route=['LEFT VALVE','LEFT VALVE','RIGHT VALVE','RIGHT VALVE','LEFT VALVE','LEFT VALVE','RIGHT VALVE','RIGHT VALVE'];
+  const route=['LEFT VALVE','LEFT VALVE','RIGHT VALVE','RIGHT VALVE','RIGHT VALVE','RIGHT VALVE','RIGHT VALVE','RIGHT VALVE'];
   for(const valve of route)await page.getByRole('button',{name:valve,exact:true}).tap();
   await expect(page.locator('#overlay-title')).toHaveText('You did it!');
   await expect(page.locator('#score')).toHaveText('45');

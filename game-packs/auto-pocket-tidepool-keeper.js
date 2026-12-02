@@ -7,7 +7,7 @@
       const {base,R,O,T,L}=api.art,U=api.colors;
       const charts=[
         {start:[3,1,0],goal:[1,1,2],route:['left','left','right','right']},
-        {start:[0,3,1],goal:[2,1,1],route:['left','left']},
+        {start:[0,3,1],goal:[0,1,3],route:['right','right']},
         {start:[1,2,1],goal:[1,0,3],route:['right','right']}
       ];
       function act(side){

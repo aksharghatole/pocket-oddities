@@ -70,13 +70,11 @@
         }
 
         if (m.stress >= 3) {
-          m.ended = true;
-          api.finish(false, 'Three stressed mornings. Give the little glasshouse another week.');
+            api.finish(false, 'Three stressed mornings. Give the little glasshouse another week.');
           return;
         }
         if (m.day === weather.length) {
-          m.ended = true;
-          const won = m.blooms >= 5;
+            const won = m.blooms >= 5;
           api.finish(
             won,
             won

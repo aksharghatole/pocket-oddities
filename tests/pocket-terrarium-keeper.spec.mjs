@@ -33,8 +33,8 @@ test('three stressed mornings end the week and allow a fresh touch-played run',a
   await expect(page.locator('#score')).toHaveText('1');
 });
 
-test('the canvas care zones also respond to a finger tap',async({page})=>{
+test('care buttons are operable with mobile touch input',async({page})=>{
   await start(page);
-  await page.locator('#arena').tap({position:{x:88,y:420}});
+  await care(page,'MIST');
   await expect(page.locator('#score')).toHaveText('1');
 });

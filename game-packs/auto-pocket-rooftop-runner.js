@@ -57,7 +57,7 @@
           }
           O(105,214,16,'#f0c27a');R(91,227,28,25,'#84b7a7',6);
           T(stage.hazard,180,314,14,U.white);
-          T('SAFE MOVE: '+labels[stage.move],180,340,11,U.yellow);
+          T('READ THE ROOF AHEAD',180,340,11,U.yellow);
           T(m.message,180,382,9,U.mint);
           T('RUN      JUMP      SLIDE',180,423,11,U.white);
         }

@@ -10,12 +10,12 @@
       const hasRock=(x,y)=>rocks.some(([rx,ry])=>rx===x&&ry===y);
       function tilt(dir){
         const m=api.state;if(m.ended)return;
-        const [dx,dy]=delta[dir];let [x,y]=m.pebble;m.tilts++;
+        const [dx,dy]=delta[dir];let [x,y]=m.pebble;const [x0,y0]=m.pebble;m.tilts++;
         while(x+dx>=0&&x+dx<5&&y+dy>=0&&y+dy<5&&!hasRock(x+dx,y+dy)){x+=dx;y+=dy;}
         m.pebble=[x,y];
         if(x===goal[0]&&y===goal[1]){api.addScore(10+Math.max(0,6-m.tilts));api.finish(true,'The pebble found its marker. A perfect little roll!');}
         else if(m.tilts>=6)api.finish(false,'Six tilts passed. Reset the garden and try a new route.');
-        else m.note=x===api.state.pebble[0]&&y===api.state.pebble[1]?'The pebble settled against a stop.':'The pebble slides across the stones.';
+        else m.note=x===x0&&y===y0?'The pebble settled against a stop.':'The pebble slides across the stones.';
       }
       return {
         init(){const m=api.state;m.pebble=[0,0];m.tilts=0;m.note='Find a route to the golden marker.';api.controls([['UP','up'],['LEFT','left'],['RIGHT','right'],['DOWN','down']]);},
@@ -33,8 +33,8 @@
             if(x===goal[0]&&y===goal[1]){O(px+25,py+25,18,'#f2cf6a');O(px+25,py+25,7,'#fff5cc');}
           }
           const [bx,by]=m.pebble;O(55+bx*58,138+by*58,13,'#c8c5bd');O(51+bx*58,134+by*58,4,'#f3eee2');
-          T(m.note,180,435,10,m.note.startsWith('The pebble slides')?U.mint:U.white);
-          T('SLIDE TO A STOP · THEN CHOOSE AGAIN',180,459,9,U.yellow);
+          T(m.note,180,425,10,m.note.startsWith('The pebble slides')?U.mint:U.white);
+          T('SLIDE TO A STOP · THEN CHOOSE AGAIN',180,446,9,U.yellow);
         }
       };
     }

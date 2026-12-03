@@ -63,6 +63,15 @@ const WORLDS=[{id:'everything-is-wrong',title:'Everything Is Wrong',
       ['Cloud Shepherd','02 · A Drink for the Roots','Bring rain to the new flower beds while keeping the mushrooms dry.'],
       ['Circuit Garden','03 · Light Under Glass','Reconnect the greenhouse circuits so the flowers have enough light to open.'],
       ['Pocket Pollen Courier','04 · The Last Delivery','Guide a bee to the open blooms so the garden can seed itself.']
+    ]},
+  {id:'the-dark-below',title:'The Dark Below',
+    intro:'The lights go out as the floor gives way beneath you. Gather your gear and find a route back to daylight.',
+    ending:'RELIC FOUND · The First Light. Carry this lantern for the next traveler who loses their way.',
+    chapters:[
+      ['Pocket Blackout','01 · The Lights Go Out','Sweep the room with your flashlight and find the gear you dropped.'],
+      ['Lantern Logic','02 · The Signal Lamps','Light the old lanterns to reveal the entrance to the tunnels.'],
+      ['Invisible Maze','03 · The Vanishing Passage','Memorize the walls and find a way through the shifting passage.'],
+      ['Cave Listener','04 · An Echo of Daylight','Use the cavern echoes to find the last path to the surface.']
     ]}];
 function worldChapterIndex(world,chapter){return info.findIndex(row=>row[0]===world.chapters[chapter]?.[0])}
 function worldCleared(world,chapter){const i=worldChapterIndex(world,chapter);return i>=0&&Boolean(beaten[progressKey(i)])}

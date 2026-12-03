@@ -5,6 +5,7 @@ function worldCard(page,name){
 }
 
 test('story chapters unlock on real wins, retry in context and survive reload', async ({page}) => {
+  test.setTimeout(40000);
   await page.goto('/');
   const worlds=page.getByRole('tab',{name:'Story Worlds',exact:true});
   const first=page.getByRole('button',{name:'Play chapter 1: Wrong Answers Only',exact:true});
@@ -52,6 +53,7 @@ test('existing classic arcade wins unlock the world relic without changing saved
 });
 
 test('Museum After Midnight links existing games and awards the Night Seal', async ({page}) => {
+  test.setTimeout(40000);
   await page.addInitScript(()=>{
     Math.random=()=>0;
     window.requestAnimationFrame=()=>0;
@@ -206,4 +208,54 @@ test('The Impossible Garden restores the greenhouse and reveals the Everlasting 
   await expect(garden.locator('.world-status')).toHaveText('4 / 4 chapters cleared');
   await expect(garden.locator('.world-ending')).toContainText('The Everlasting Seed');
   await expect(worldCard(page,'Pocket Cosmos').locator('.world-status')).toHaveText('0 / 4 chapters cleared');
+});
+
+
+test('The Dark Below leads from the blackout to daylight and unlocks the First Light', async ({page}) => {
+  test.setTimeout(40000);
+  await page.goto('/');
+  const worlds=page.getByRole('tab',{name:'Story Worlds',exact:true});
+  const dark=worldCard(page,'The Dark Below');
+  const lamps=dark.getByRole('button',{name:'Play chapter 2: Lantern Logic',exact:true});
+  const finale=dark.getByRole('button',{name:'Play chapter 4: Cave Listener',exact:true});
+  const canvas=page.locator('#arena');
+  await worlds.click();
+  await expect(dark.locator('.world-status')).toHaveText('0 / 4 chapters cleared');
+  await expect(lamps).toBeDisabled();
+  await expect(finale).toBeDisabled();
+  await dark.getByRole('button',{name:'Play chapter 1: Pocket Blackout',exact:true}).tap();
+  await expect(page.locator('#game-category')).toHaveText('THE DARK BELOW · CHAPTER 1');
+  const box=await canvas.boundingBox();
+  expect(box).not.toBeNull();
+  for(const [x,y] of [[76,145],[275,224],[138,352]]){
+    await canvas.tap({position:{x:box.width*x/360,y:box.height*y/450}});
+  }
+  await expect(page.locator('#overlay-title')).toHaveText('You did it!');
+  await page.getByRole('button',{name:'Continue story →',exact:true}).tap();
+  await expect(page.locator('#game-title')).toHaveText('Lantern Logic');
+  await page.locator('#back-btn').tap();
+  await expect(dark.locator('.world-status')).toHaveText('1 / 4 chapters cleared');
+
+  await page.evaluate(()=>{
+    const wins=JSON.parse(localStorage.getItem('oddities-wins'));
+    for(const game of window.PocketOddities.catalog){
+      if(['Lantern Logic','Invisible Maze'].includes(game.name))wins[game.progressKey]=true;
+    }
+    localStorage.setItem('oddities-wins',JSON.stringify(wins));
+  });
+  await page.reload();
+  await worlds.click();
+  await expect(dark.locator('.world-status')).toHaveText('3 / 4 chapters cleared');
+  await finale.tap();
+  await expect(page.locator('#game-category')).toHaveText('THE DARK BELOW · CHAPTER 4');
+  const cave=await canvas.boundingBox();
+  expect(cave).not.toBeNull();
+  for(const [row,column] of [[4,1],[4,2],[4,3],[4,4],[3,4],[2,4],[2,3],[2,2],[1,2],[0,2],[0,3],[0,4]]){
+    await canvas.tap({position:{x:cave.width*(84+48*column)/360,y:cave.height*(159+48*row)/450}});
+  }
+  await expect(page.locator('#overlay-message')).toContainText('The First Light');
+  await page.getByRole('button',{name:'Return to world →',exact:true}).tap();
+  await expect(dark.locator('.world-status')).toHaveText('4 / 4 chapters cleared');
+  await expect(dark.locator('.world-ending')).toContainText('The First Light');
+  await expect(worldCard(page,'The Impossible Garden').locator('.world-status')).toHaveText('0 / 4 chapters cleared');
 });

@@ -11,7 +11,7 @@ Pocket Oddities is a collection of original mini-games for quick breaks. Pick a 
 
 ### Story Worlds
 
-Try **Everything Is Wrong**, a six-chapter campaign with sequential unlocks, a strange narrative and a completion relic. Your existing arcade wins count toward its progress. All original games remain available in Discover.
+Play six chapters in **Everything Is Wrong**, or follow four connected games in **Museum After Midnight**. Chapters unlock in order, and existing arcade wins count toward each world’s completion relic. The individual games are also available in Discover.
 
 ### Want to help or try the Android build?
 

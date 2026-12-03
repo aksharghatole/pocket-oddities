@@ -1,0 +1,40 @@
+import {test,expect} from '@playwright/test';
+
+async function start(page){
+ await page.goto('/');
+ await page.getByRole('searchbox',{name:'Search games'}).fill('Pocket Fourfold');
+ await page.getByRole('button',{name:'Play Pocket Fourfold'}).tap();
+ await expect(page.locator('#game-title')).toHaveText('Pocket Fourfold');
+}
+async function tapGrid(page,x,y){
+ const canvas=page.locator('canvas');
+ const box=await canvas.boundingBox();
+ await canvas.tap({position:{x:x/360*box.width,y:y/450*box.height}});
+}
+async function fill(page,index,value){
+ const col=index%4,row=Math.floor(index/4);
+ await tapGrid(page,40+(col+.5)*70,145+(row+.5)*70);
+ await page.getByRole('button',{name:String(value),exact:true}).tap();
+}
+
+test('touch through three compact Sudoku grids',async({page})=>{
+ await start(page);
+ const rounds=[
+  [[0,1],[5,4],[10,4],[15,1]],
+  [[1,3],[4,4],[11,4],[14,3]],
+  [[2,1],[7,4],[8,4],[13,1]]
+ ];
+ for(const round of rounds) for(const [index,value] of round) await fill(page,index,value);
+ await expect(page.locator('#overlay-title')).toHaveText('You did it!');
+});
+
+test('three wrong entries end the game and restart clears the board',async({page})=>{
+ await start(page);
+ await fill(page,0,2);
+ await page.getByRole('button',{name:'2',exact:true}).tap();
+ await page.getByRole('button',{name:'2',exact:true}).tap();
+ await expect(page.locator('#overlay-title')).toHaveText('Round over');
+ await page.locator('#restart-btn').tap();
+ await expect(page.locator('#game-overlay')).toBeHidden();
+ await expect(page.locator('#score')).toHaveText('0');
+});

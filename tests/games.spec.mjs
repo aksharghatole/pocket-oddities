@@ -212,6 +212,39 @@ test('Daily Rush offers a stable five-game route and records a completed local r
   expect(saved[Object.keys(saved)[0]].splits).toHaveLength(5);
   expect(errors).toEqual([]);
 });
+test('Classics shows the original games with their saved progress and numbers',async ({page})=>{
+  test.setTimeout(35000);
+  await page.addInitScript(()=>{
+    localStorage.setItem('oddities-wins',JSON.stringify({'0':true,'pack:pocket-pollen-courier':true}));
+    localStorage.setItem('oddities-highs',JSON.stringify({'0':42}));
+  });
+  await ready(page);
+  const classics=page.getByRole('tab',{name:'Classics',exact:true});
+  const search=page.getByRole('searchbox',{name:'Search games'});
+  const cards=page.locator('#game-grid .game-card');
+  await classics.click();
+  await expect(classics).toHaveAttribute('aria-selected','true');
+  await expect(page.getByRole('heading',{name:'Classics',exact:true})).toBeVisible();
+  await expect(cards.locator('h3')).toHaveText(builtIn);
+  await expect(cards.locator('.card-number')).toHaveText(builtIn.map((_,i)=>String(i+1).padStart(2,'0')));
+  await expect(page.locator('#completion')).toHaveText('1 / '+builtIn.length+' beaten');
+  await expect(page.locator('#all-filter')).toHaveText('All '+builtIn.length);
+
+  await search.fill(builtIn[0]);
+  await expect(cards).toHaveCount(1);
+  await expect(cards.first()).toContainText('BEATEN');
+  await page.getByRole('button',{name:'Play '+builtIn[0],exact:true}).click();
+  await expect(page.locator('#best')).toHaveText('42');
+  await page.locator('#back-btn').click();
+
+  await search.fill('Pocket Pollen Courier');
+  await expect(cards).toHaveCount(0);
+  await page.getByRole('tab',{name:'Discover',exact:true}).click();
+  await expect(cards.locator('h3')).toHaveText(['Pocket Pollen Courier']);
+  await expect(cards.first()).toContainText('BEATEN');
+  await expect(page.locator('#all-filter')).toHaveText('All '+titles.length);
+});
+
 test('Quick Play, recent games, and favorites are easy to reach and persist',async ({page})=>{
   const errors=collectErrors(page);
   await ready(page);

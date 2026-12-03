@@ -7,6 +7,7 @@ Pocket Oddities is a collection of original mini-games for quick breaks. Pick a 
 - Made for phones, and works on desktop too.
 - Play with touch, mouse, or keyboard, depending on the game.
 - Scores and progress stay on your device.
+- Open **Classics** for the original 20 games, or **Discover** for the full library.
 - Install it from your browser and play offline after the first visit.
 
 ### Story Worlds

@@ -27,6 +27,11 @@ footer a{display:inline-block;margin-left:12px;color:var(--mint);text-decoration
 .cabinet-section-head{margin:24px 0 13px}
 .cabinet-section-head h3{font-size:20px;letter-spacing:-.4px;margin:0 0 3px}
 .cabinet-section-head p{margin:0;color:var(--muted);font-size:12px}
+.cabinet-world-relic-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:8px}
+.cabinet-world-relic{display:grid;gap:3px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel);font-size:13px}
+.cabinet-world-relic span{color:var(--muted);font-size:12px}
+.cabinet-world-relic.collected{border-color:var(--yellow)}
+.cabinet-world-relic.collected span{color:var(--yellow)}
 .cabinet-medals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
 .cabinet-medal{display:flex;align-items:center;gap:12px;background:#232b48;border:1px solid #47516d;border-radius:14px;padding:12px 11px;min-height:73px}
 .cabinet-medal.locked{opacity:.58;filter:saturate(.65)}

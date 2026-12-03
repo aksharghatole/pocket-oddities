@@ -278,6 +278,20 @@
     if(text!==undefined)node.textContent=text;
     return node;
   }
+  function drawWorldRelics(){
+    const section=$('cabinet-world-relics'),relics=api.worldRelics;
+    if(!section||!relics?.length)return;
+    section.hidden=false;
+    const count=relics.filter(world=>world.relic).length;
+    $('cabinet-world-relic-count').textContent=count+' / '+relics.length+' collected';
+    const list=$('cabinet-world-relic-list');
+    list.replaceChildren();
+    for(const {title,relic} of relics){
+      const item=el('li','cabinet-world-relic'+(relic?' collected':''));
+      item.append(el('strong',null,title),el('span',null,relic??'Clear all chapters to unlock'));
+      list.append(item);
+    }
+  }
   function draw(c){
     const count=medals.filter(m=>data.earned[m.id]).length;
     $('cabinet-count').textContent=count+'/'+medals.length;
@@ -326,6 +340,7 @@
       passport.append(stamp);
     });
     $('cabinet-passport-count').textContent=passportCount+' / '+c.catalog.length+' stamps collected';
+    drawWorldRelics();
     const badges=$('cabinet-medals');
     badges.replaceChildren();
     for(const medal of medals){

@@ -72,8 +72,7 @@
             ['1', 'digit1', true],
             ['2', 'digit2', true],
             ['3', 'digit3', true],
-            ['4', 'digit4', true],
-            ['CLEAR', 'clear', true]
+            ['4', 'digit4', true]
           ]);
         },
         action(name) {

@@ -13,6 +13,8 @@ Pocket Oddities is a collection of original mini-games for quick breaks. Pick a 
 
 Escape a faulty terminal in **Everything Is Wrong**, investigate a gallery in **Museum After Midnight**, guide a rescue flight in **Pocket Cosmos**, revive a greenhouse in **The Impossible Garden**, or find daylight in **The Dark Below**. Chapters unlock in order, and existing arcade wins count toward each world’s completion relic. The individual games are also available in Discover.
 
+Pocket Cosmos also has optional mastery times for each chapter. Personal bests from the arcade count toward them.
+
 ### Want to help or try the Android build?
 
 See [how to add a game](docs/ADDING-GAMES.md) and the [roadmap](docs/ROADMAP.md). A test-only Android APK is available from [GitHub Actions](https://github.com/aksharghatole/pocket-oddities/actions).

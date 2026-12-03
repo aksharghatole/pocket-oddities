@@ -57,7 +57,8 @@ This is a growing arcade, one app containing many original mini-games. Each new 
 - [x] First narrative chapter shelf: Everything Is Wrong, using six existing games, sequential unlocks and a completion relic.
 - [ ] Add game-specific mastery, branching narrative, and persistent cross-world artifacts.
 - [x] Museum After Midnight links four existing museum games into one story.
-- [ ] Develop Pocket Cosmos, The Impossible Garden and The Dark Below.
+- [x] Pocket Cosmos links four existing space games into a rescue flight.
+- [ ] Develop The Impossible Garden and The Dark Below.
 - [ ] Curate classic arcade titles without deleting or renumbering games.
 
 ## v2 — store-ready arcade

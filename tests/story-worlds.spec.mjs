@@ -51,7 +51,6 @@ test('existing classic arcade wins unlock the world relic without changing saved
   await expect(worldCard(page,'Everything Is Wrong').locator('.world-chapter:enabled')).toHaveCount(6);
 });
 
-
 test('Museum After Midnight links existing games and awards the Night Seal', async ({page}) => {
   await page.addInitScript(()=>{
     Math.random=()=>0;
@@ -104,4 +103,63 @@ test('Museum After Midnight links existing games and awards the Night Seal', asy
   await expect(museum.locator('.world-status')).toHaveText('4 / 4 chapters cleared');
   await expect(museum.locator('.world-ending')).toContainText('The Night Seal');
   await expect(worldCard(page,'Everything Is Wrong').locator('.world-status')).toHaveText('0 / 6 chapters cleared');
+});
+
+
+test('Pocket Cosmos unlocks the rescue route and awards the Homeward Chart', async ({page}) => {
+  test.setTimeout(45000);
+  await page.goto('/');
+  const worlds=page.getByRole('tab',{name:'Story Worlds',exact:true});
+  const cosmos=worldCard(page,'Pocket Cosmos');
+  const launch=cosmos.getByRole('button',{name:'Play chapter 1: Airlock Attendant',exact:true});
+  const salvage=cosmos.getByRole('button',{name:'Play chapter 2: Orbit Salvage',exact:true});
+  const finale=cosmos.getByRole('button',{name:'Play chapter 4: Star Cartographer',exact:true});
+  await worlds.click();
+  await expect(cosmos.locator('.world-status')).toHaveText('0 / 4 chapters cleared');
+  await expect(salvage).toBeDisabled();
+  await expect(finale).toBeDisabled();
+  await launch.tap();
+  await expect(page.locator('#game-category')).toHaveText('POCKET COSMOS · CHAPTER 1');
+  const press=page.getByRole('button',{name:'PRESSURIZE',exact:true});
+  const seal=page.getByRole('button',{name:'SEAL',exact:true});
+  for(const pressure of [3,1,4,2,3]){
+    for(let i=0;i<pressure;i++)await press.tap();
+    await seal.tap();
+  }
+  await expect(page.locator('#overlay-title')).toHaveText('You did it!');
+  await page.getByRole('button',{name:'Continue story →',exact:true}).tap();
+  await expect(page.locator('#game-title')).toHaveText('Orbit Salvage');
+  await page.locator('#back-btn').tap();
+  await expect(cosmos.locator('.world-status')).toHaveText('1 / 4 chapters cleared');
+
+  await page.evaluate(()=>{
+    const wins=JSON.parse(localStorage.getItem('oddities-wins'));
+    for(const game of window.PocketOddities.catalog){
+      if(['Orbit Salvage','Orbit Locksmith'].includes(game.name))wins[game.progressKey]=true;
+    }
+    localStorage.setItem('oddities-wins',JSON.stringify(wins));
+  });
+  await page.reload();
+  await worlds.click();
+  await expect(cosmos.locator('.world-status')).toHaveText('3 / 4 chapters cleared');
+  await finale.tap();
+  await expect(page.locator('#game-category')).toHaveText('POCKET COSMOS · CHAPTER 4');
+  const canvas=page.locator('#arena');
+  const box=await canvas.boundingBox();
+  expect(box).not.toBeNull();
+  const maps=[
+    [[76,164],[176,113],[284,170],[243,289],[106,314]],
+    [[83,123],[247,119],[295,216],[201,312],[75,279],[157,208]],
+    [[64,157],[155,103],[273,136],[293,253],[198,329],[91,317],[180,215]]
+  ];
+  for(const points of maps){
+    for(const [x,y] of points){
+      await canvas.tap({position:{x:box.width*x/360,y:box.height*y/450}});
+    }
+  }
+  await expect(page.locator('#overlay-message')).toContainText('The Homeward Chart');
+  await page.getByRole('button',{name:'Return to world →',exact:true}).tap();
+  await expect(cosmos.locator('.world-status')).toHaveText('4 / 4 chapters cleared');
+  await expect(cosmos.locator('.world-ending')).toContainText('The Homeward Chart');
+  await expect(worldCard(page,'Museum After Midnight').locator('.world-status')).toHaveText('0 / 4 chapters cleared');
 });

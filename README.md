@@ -11,7 +11,7 @@ Pocket Oddities is a collection of original mini-games for quick breaks. Pick a 
 
 ### Story Worlds
 
-Play six chapters in **Everything Is Wrong**, or follow four connected games in **Museum After Midnight**. Chapters unlock in order, and existing arcade wins count toward each world’s completion relic. The individual games are also available in Discover.
+Escape a faulty terminal in **Everything Is Wrong**, investigate a gallery in **Museum After Midnight**, or guide a rescue flight in **Pocket Cosmos**. Chapters unlock in order, and existing arcade wins count toward each world’s completion relic. The individual games are also available in Discover.
 
 ### Want to help or try the Android build?
 

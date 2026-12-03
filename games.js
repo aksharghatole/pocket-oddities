@@ -45,6 +45,15 @@ const WORLDS=[{id:'everything-is-wrong',title:'Everything Is Wrong',
       ['Museum Restoration','02 · The Buried Mark','Brush the mosaics clean to uncover the mark that links the displays.'],
       ['Gallery Night Shift','03 · The Empty Frames','Put the paintings back to reveal which gallery the visitors entered.'],
       ['Ghost Gallery','04 · The Midnight Portraits','Photograph the ghosts and find out what they brought back.']
+    ]},
+  {id:'pocket-cosmos',title:'Pocket Cosmos',
+    intro:'An observatory has gone dark, and its crew has lost the star map home. Launch a rescue flight and rebuild their route.',
+    ending:'RELIC FOUND · The Homeward Chart. The observatory lights a path back to the crew.',
+    chapters:[
+      ['Airlock Attendant','01 · Departure Check','Seal the five hatches so the rescue ship can leave safely.'],
+      ['Orbit Salvage','02 · The Debris Field','Recover the loose parts needed to power the observatory.'],
+      ['Orbit Locksmith','03 · The Observatory Gate','Align the rings to open the gate and bring the telescope back online.'],
+      ['Star Cartographer','04 · A Route Home','Trace the constellations that will guide the crew back.']
     ]}];
 function worldChapterIndex(world,chapter){return info.findIndex(row=>row[0]===world.chapters[chapter]?.[0])}
 function worldCleared(world,chapter){const i=worldChapterIndex(world,chapter);return i>=0&&Boolean(beaten[progressKey(i)])}

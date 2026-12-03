@@ -1,0 +1,5 @@
+import {test,expect} from '@playwright/test';
+async function start(page){await page.goto('/');await page.getByRole('searchbox',{name:'Search games'}).fill('Pocket Record Archive');await page.getByRole('button',{name:'Play Pocket Record Archive'}).tap();await expect(page.locator('#game-title')).toHaveText('Pocket Record Archive');}
+async function move(page,from,to){await page.getByRole('button',{name:from+' TO '+to,exact:true}).tap();}
+test('reshelve all four records with touch buttons',async({page})=>{await start(page);for(const [a,b] of [['A','B'],['A','C'],['B','C'],['A','B'],['C','A'],['C','B'],['A','B'],['A','C'],['B','C'],['B','A'],['C','A'],['B','C'],['A','B'],['A','C'],['B','C']])await move(page,a,b);await expect(page.locator('#overlay-title')).toHaveText('You did it!');});
+test('three illegal placements end the shift and restart',async({page})=>{await start(page);await move(page,'A','C');for(let i=0;i<3;i++)await move(page,'A','C');await expect(page.locator('#overlay-title')).toHaveText('Round over');await page.locator('#restart-btn').tap();await expect(page.locator('#game-overlay')).toBeHidden();await expect(page.locator('#score')).toHaveText('0');});

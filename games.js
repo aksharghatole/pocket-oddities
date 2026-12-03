@@ -54,6 +54,15 @@ const WORLDS=[{id:'everything-is-wrong',title:'Everything Is Wrong',
       ['Orbit Salvage','02 · The Debris Field','Recover the loose parts needed to power the observatory.'],
       ['Orbit Locksmith','03 · The Observatory Gate','Align the rings to open the gate and bring the telescope back online.'],
       ['Star Cartographer','04 · A Route Home','Trace the constellations that will guide the crew back.']
+    ]},
+  {id:'the-impossible-garden',title:'The Impossible Garden',
+    intro:'A single sprout has appeared in an abandoned greenhouse. Help it take root and bring the garden back into bloom.',
+    ending:'RELIC FOUND · The Everlasting Seed. The last flower leaves a seed for the next gardener.',
+    chapters:[
+      ['Seedling Shift','01 · The First Sprout','Keep the seedling healthy through six days of changing weather.'],
+      ['Cloud Shepherd','02 · A Drink for the Roots','Bring rain to the new flower beds while keeping the mushrooms dry.'],
+      ['Circuit Garden','03 · Light Under Glass','Reconnect the greenhouse circuits so the flowers have enough light to open.'],
+      ['Pocket Pollen Courier','04 · The Last Delivery','Guide a bee to the open blooms so the garden can seed itself.']
     ]}];
 function worldChapterIndex(world,chapter){return info.findIndex(row=>row[0]===world.chapters[chapter]?.[0])}
 function worldCleared(world,chapter){const i=worldChapterIndex(world,chapter);return i>=0&&Boolean(beaten[progressKey(i)])}

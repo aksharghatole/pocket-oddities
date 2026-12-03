@@ -58,7 +58,8 @@ This is a growing arcade, one app containing many original mini-games. Each new 
 - [ ] Add game-specific mastery, branching narrative, and persistent cross-world artifacts.
 - [x] Museum After Midnight links four existing museum games into one story.
 - [x] Pocket Cosmos links four existing space games into a rescue flight.
-- [ ] Develop The Impossible Garden and The Dark Below.
+- [x] The Impossible Garden links four existing games into a greenhouse restoration story.
+- [ ] Develop The Dark Below.
 - [ ] Curate classic arcade titles without deleting or renumbering games.
 
 ## v2 — store-ready arcade

@@ -163,3 +163,47 @@ test('Pocket Cosmos unlocks the rescue route and awards the Homeward Chart', asy
   await expect(cosmos.locator('.world-ending')).toContainText('The Homeward Chart');
   await expect(worldCard(page,'Museum After Midnight').locator('.world-status')).toHaveText('0 / 4 chapters cleared');
 });
+
+
+test('The Impossible Garden restores the greenhouse and reveals the Everlasting Seed', async ({page}) => {
+  test.setTimeout(40000);
+  await page.goto('/');
+  const worlds=page.getByRole('tab',{name:'Story Worlds',exact:true});
+  const garden=worldCard(page,'The Impossible Garden');
+  const rainfall=garden.getByRole('button',{name:'Play chapter 2: Cloud Shepherd',exact:true});
+  const finale=garden.getByRole('button',{name:'Play chapter 4: Pocket Pollen Courier',exact:true});
+  await worlds.click();
+  await expect(garden.locator('.world-status')).toHaveText('0 / 4 chapters cleared');
+  await expect(rainfall).toBeDisabled();
+  await expect(finale).toBeDisabled();
+  await garden.getByRole('button',{name:'Play chapter 1: Seedling Shift',exact:true}).tap();
+  await expect(page.locator('#game-category')).toHaveText('THE IMPOSSIBLE GARDEN · CHAPTER 1');
+  const rest=page.getByRole('button',{name:'🌙 REST',exact:true});
+  for(let day=0;day<6;day++)await rest.tap();
+  await expect(page.locator('#overlay-title')).toHaveText('You did it!');
+  await page.getByRole('button',{name:'Continue story →',exact:true}).tap();
+  await expect(page.locator('#game-title')).toHaveText('Cloud Shepherd');
+  await page.locator('#back-btn').tap();
+  await expect(garden.locator('.world-status')).toHaveText('1 / 4 chapters cleared');
+
+  await page.evaluate(()=>{
+    const wins=JSON.parse(localStorage.getItem('oddities-wins'));
+    for(const game of window.PocketOddities.catalog){
+      if(['Cloud Shepherd','Circuit Garden'].includes(game.name))wins[game.progressKey]=true;
+    }
+    localStorage.setItem('oddities-wins',JSON.stringify(wins));
+  });
+  await page.reload();
+  await worlds.click();
+  await expect(garden.locator('.world-status')).toHaveText('3 / 4 chapters cleared');
+  await finale.tap();
+  await expect(page.locator('#game-category')).toHaveText('THE IMPOSSIBLE GARDEN · CHAPTER 4');
+  for(const bed of ['BED TWO','BED THREE','BED ONE','BED FOUR','BED TWO']){
+    await page.getByRole('button',{name:bed,exact:true}).tap();
+  }
+  await expect(page.locator('#overlay-message')).toContainText('The Everlasting Seed');
+  await page.getByRole('button',{name:'Return to world →',exact:true}).tap();
+  await expect(garden.locator('.world-status')).toHaveText('4 / 4 chapters cleared');
+  await expect(garden.locator('.world-ending')).toContainText('The Everlasting Seed');
+  await expect(worldCard(page,'Pocket Cosmos').locator('.world-status')).toHaveText('0 / 4 chapters cleared');
+});

@@ -28,7 +28,8 @@ let activeWorld=null;
 // Stable game titles are the bridge to the existing arcade saves and Cabinet.
 const WORLDS=[{id:'everything-is-wrong',title:'Everything Is Wrong',
   intro:'A faulty arcade terminal has locked you inside. Six tests stand between you and the exit. Trust nothing, especially the instructions.',
-  ending:'RELIC FOUND · The Unreliable Key. The terminal was testing itself all along.',
+  relic:'The Unreliable Key',
+    ending:'The terminal was testing itself all along.',
   chapters:[
     ['Wrong Answers Only','01 · The Entrance Exam','The terminal insists that every correct answer is a mistake.'],
     ['The Game Is Lying','02 · False Evidence','Its next diagnostic cannot tell the truth.'],
@@ -39,7 +40,8 @@ const WORLDS=[{id:'everything-is-wrong',title:'Everything Is Wrong',
   ]},
   {id:'museum-after-midnight',title:'Museum After Midnight',
     intro:'The night guard has found a thumbprint inside a locked display case. Follow the trail through four galleries before the museum opens.',
-    ending:'RELIC FOUND · The Night Seal. The ghosts were returning a missing piece to the collection.',
+    relic:'The Night Seal',
+    ending:'The ghosts were returning a missing piece to the collection.',
     chapters:[
       ['Pocket Museum of Misfits','01 · The Wrong Case','Find the objects the night visitors have moved.'],
       ['Museum Restoration','02 · The Buried Mark','Brush the mosaics clean to uncover the mark that links the displays.'],
@@ -48,7 +50,8 @@ const WORLDS=[{id:'everything-is-wrong',title:'Everything Is Wrong',
     ]},
   {id:'pocket-cosmos',title:'Pocket Cosmos',
     intro:'An observatory has gone dark, and its crew has lost the star map home. Launch a rescue flight and rebuild their route.',
-    ending:'RELIC FOUND · The Homeward Chart. The observatory lights a path back to the crew.',
+    relic:'The Homeward Chart',
+    ending:'The observatory lights a path back to the crew.',
     chapters:[
       ['Airlock Attendant','01 · Departure Check','Seal the five hatches so the rescue ship can leave safely.'],
       ['Orbit Salvage','02 · The Debris Field','Recover the loose parts needed to power the observatory.'],
@@ -57,7 +60,8 @@ const WORLDS=[{id:'everything-is-wrong',title:'Everything Is Wrong',
     ]},
   {id:'the-impossible-garden',title:'The Impossible Garden',
     intro:'A single sprout has appeared in an abandoned greenhouse. Help it take root and bring the garden back into bloom.',
-    ending:'RELIC FOUND · The Everlasting Seed. The last flower leaves a seed for the next gardener.',
+    relic:'The Everlasting Seed',
+    ending:'The last flower leaves a seed for the next gardener.',
     chapters:[
       ['Seedling Shift','01 · The First Sprout','Keep the seedling healthy through six days of changing weather.'],
       ['Cloud Shepherd','02 · A Drink for the Roots','Bring rain to the new flower beds while keeping the mushrooms dry.'],
@@ -66,7 +70,8 @@ const WORLDS=[{id:'everything-is-wrong',title:'Everything Is Wrong',
     ]},
   {id:'the-dark-below',title:'The Dark Below',
     intro:'The lights go out as the floor gives way beneath you. Gather your gear and find a route back to daylight.',
-    ending:'RELIC FOUND · The First Light. Carry this lantern for the next traveler who loses their way.',
+    relic:'The First Light',
+    ending:'Carry this lantern for the next traveler who loses their way.',
     chapters:[
       ['Pocket Blackout','01 · The Lights Go Out','Sweep the room with your flashlight and find the gear you dropped.'],
       ['Lantern Logic','02 · The Signal Lamps','Light the old lanterns to reveal the entrance to the tunnels.'],
@@ -76,6 +81,7 @@ const WORLDS=[{id:'everything-is-wrong',title:'Everything Is Wrong',
 function worldChapterIndex(world,chapter){return info.findIndex(row=>row[0]===world.chapters[chapter]?.[0])}
 function worldCleared(world,chapter){const i=worldChapterIndex(world,chapter);return i>=0&&Boolean(beaten[progressKey(i)])}
 function worldUnlocked(world,chapter){return world.chapters.slice(0,chapter).every((_,i)=>worldCleared(world,i))}
+function worldEnding(world){return 'RELIC FOUND · '+world.relic+'. '+world.ending}
 function launchWorld(world,chapter){
   const i=worldChapterIndex(world,chapter);
   if(i<0||!worldUnlocked(world,chapter))return;
@@ -103,7 +109,7 @@ function renderWorlds(grid){
       item.appendChild(button);list.appendChild(item);
     });
     card.append(title,intro,status,progress,list);
-    if(cleared===world.chapters.length){const ending=document.createElement('p');ending.className='world-ending';ending.textContent=world.ending;card.appendChild(ending)}
+    if(cleared===world.chapters.length){const ending=document.createElement('p');ending.className='world-ending';ending.textContent=worldEnding(world);card.appendChild(ending)}
     grid.appendChild(card);
   }
 }
@@ -114,8 +120,8 @@ function updateWorldOutcome(win){
   const next=$('world-next');
   next.textContent=activeWorld.chapter+1<world.chapters.length?'Continue story →':'Return to world →';
   next.classList.remove('hidden');
-  if(activeWorld.chapter+1===world.chapters.length&&world.chapters.every((_,i)=>worldCleared(world,i))){
-    $('overlay-message').textContent+=' '+world.ending;
+  if(activeWorld.chapter+1===world.chapters.length&&worldUnlocked(world,world.chapters.length)){
+    $('overlay-message').textContent+=' '+worldEnding(world);
   }
 }
 $('world-next').onclick=()=>{
@@ -290,6 +296,12 @@ window.PocketOddities=Object.freeze({
     window.dispatchEvent(new CustomEvent('oddities:catalog'));
   },
   get count(){return info.length},
+  get worldRelics(){
+    return WORLDS.map(world=>({
+      title:world.title,
+      relic:worldUnlocked(world,world.chapters.length)?world.relic:null
+    }));
+  },
   get catalog(){return info.map(([name,category],index)=>({name,category,progressKey:progressKey(index)}));}
 });
 function finish(win,message=''){if(!m||m.ended)return;m.ended=true;m.win=win;if(win){beaten[progressKey(idx)]=true;storeSet('oddities-wins',beaten);beep(750);vibrate(HAPTIC_FEEDBACK.win);const title=info[idx]?.[0],seconds=Number(m.elapsed)||0,previous=fastestClears[title];if(title&&seconds>0&&(!previous||!Number.isFinite(Number(previous.seconds))||seconds<Number(previous.seconds))){fastestClears[title]={seconds:Number(seconds.toFixed(3)),score:m.score,date:new Date().toISOString().slice(0,10)};storeSet('oddities-fastest-clears',fastestClears)}}else{beep(170);vibrate(HAPTIC_FEEDBACK.loss)}if(m.score>(highs[progressKey(idx)]||0)){highs[progressKey(idx)]=m.score;storeSet('oddities-highs',highs)}$('overlay-icon').textContent=win?'✦':'☄';$('overlay-title').textContent=win?'You did it!':'Round over';$('overlay-message').textContent=message|| (win?'Another strange victory for your collection.':'Try again — every oddity takes practice.');$('game-overlay').classList.remove('hidden');refreshHud();renderHome();updateWorldOutcome(win);window.dispatchEvent(new CustomEvent('oddities:game-finish',{detail:{name:info[idx]?.[0],category:info[idx]?.[1],index:idx,won:!!win,score:m.score,elapsed:m.elapsed}}))}

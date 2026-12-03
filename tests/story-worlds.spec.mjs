@@ -257,5 +257,45 @@ test('The Dark Below leads from the blackout to daylight and unlocks the First L
   await page.getByRole('button',{name:'Return to world →',exact:true}).tap();
   await expect(dark.locator('.world-status')).toHaveText('4 / 4 chapters cleared');
   await expect(dark.locator('.world-ending')).toContainText('The First Light');
+  await page.getByRole('button',{name:'◈ Cabinet',exact:true}).tap();
+  const relics=page.getByRole('region',{name:'World relics',exact:true});
+  await expect(relics.getByText('1 / 5 collected',{exact:true})).toBeVisible();
+  await expect(relics.getByText('The First Light',{exact:true})).toBeVisible();
   await expect(worldCard(page,'The Impossible Garden').locator('.world-status')).toHaveText('0 / 4 chapters cleared');
+});
+
+
+test('the Cabinet restores World relics from legacy saves and merged backups', async ({page}) => {
+  test.setTimeout(40000);
+  await page.addInitScript(()=>{
+    if(localStorage.getItem('oddities-wins'))return;
+    localStorage.setItem('oddities-wins',JSON.stringify({'11':true,'2':true,'0':true,'3':true,'15':true,'17':true}));
+  });
+  await page.goto('/');
+  const cabinet=page.getByRole('button',{name:'◈ Cabinet',exact:true});
+  const relics=page.getByRole('region',{name:'World relics',exact:true});
+  await cabinet.tap();
+  await expect(relics.getByText('1 / 5 collected',{exact:true})).toBeVisible();
+  await expect(relics.getByText('The Unreliable Key',{exact:true})).toBeVisible();
+  await expect(relics.getByText('The Night Seal',{exact:true})).toHaveCount(0);
+
+  const museumWins=await page.evaluate(()=>{
+    const museum=['Pocket Museum of Misfits','Museum Restoration','Gallery Night Shift','Ghost Gallery'];
+    return Object.fromEntries(window.PocketOddities.catalog
+      .filter(game=>museum.includes(game.name)).map(game=>[game.progressKey,true]));
+  });
+  expect(Object.keys(museumWins)).toHaveLength(4);
+  expect(Object.keys(museumWins).some(key=>key.startsWith('pack:'))).toBe(true);
+  const backup={format:'pocket-oddities-progress',version:1,data:{'oddities-wins':museumWins}};
+  const reloaded=page.waitForNavigation({waitUntil:'load'});
+  await page.locator('#progress-import-file').setInputFiles({
+    name:'progress.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(backup))
+  });
+  await reloaded;
+
+  await cabinet.tap();
+  await expect(relics.getByText('2 / 5 collected',{exact:true})).toBeVisible();
+  await expect(relics.getByText('The Night Seal',{exact:true})).toBeVisible();
+  await expect(relics.getByText('The Unreliable Key',{exact:true})).toBeVisible();
+  await expect(relics.getByText('Clear all chapters to unlock',{exact:true})).toHaveCount(3);
 });

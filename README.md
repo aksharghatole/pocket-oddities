@@ -11,7 +11,7 @@ Pocket Oddities is a collection of original mini-games for quick breaks. Pick a 
 
 ### Story Worlds
 
-Escape a faulty terminal in **Everything Is Wrong**, investigate a gallery in **Museum After Midnight**, guide a rescue flight in **Pocket Cosmos**, revive a greenhouse in **The Impossible Garden**, or find daylight in **The Dark Below**. Chapters unlock in order, and existing arcade wins count toward each world’s completion relic. The individual games are also available in Discover.
+Escape a faulty terminal in **Everything Is Wrong**, investigate a gallery in **Museum After Midnight**, guide a rescue flight in **Pocket Cosmos**, revive a greenhouse in **The Impossible Garden**, or find daylight in **The Dark Below**. Chapters unlock in order, and existing arcade wins count toward each world’s completion relic. View your earned relics in the Cabinet. The individual games are also available in Discover.
 
 ### Want to help or try the Android build?
 

@@ -167,6 +167,53 @@ test('Pocket Cosmos unlocks the rescue route and awards the Homeward Chart', asy
 });
 
 
+test('Pocket Cosmos mastery uses eligible personal bests and stays optional', async ({page}) => {
+  test.setTimeout(40000);
+  await page.goto('/');
+  const games=['Airlock Attendant','Orbit Salvage','Orbit Locksmith','Star Cartographer'];
+  const wins=await page.evaluate(names=>Object.fromEntries(window.PocketOddities.catalog
+    .filter(game=>names.includes(game.name)).map(game=>[game.progressKey,true])),games);
+  expect(Object.keys(wins)).toHaveLength(4);
+  await page.evaluate(wins=>{
+    localStorage.setItem('oddities-wins',JSON.stringify(wins));
+    localStorage.setItem('oddities-fastest-clears',JSON.stringify({
+      'Airlock Attendant':{seconds:11.25,score:75},
+      'Orbit Salvage':{seconds:34,score:240},
+      'Orbit Locksmith':{seconds:0,score:0},
+      'Star Cartographer':{seconds:16,score:775}
+    }));
+  },wins);
+  await page.reload();
+
+  const worlds=page.getByRole('tab',{name:'Story Worlds',exact:true});
+  const cosmos=worldCard(page,'Pocket Cosmos');
+  await worlds.click();
+  await expect(cosmos.locator('.world-status')).toHaveText('4 / 4 chapters cleared');
+  await expect(cosmos.locator('.world-ending')).toContainText('The Homeward Chart');
+  await expect(cosmos.locator('.world-mastery-status')).toHaveText('2 / 4 mastery targets met');
+  await expect(cosmos.locator('.world-mastery-target')).toHaveText([
+    'Mastery: clear in 12s or less · Best: 11.25s · Met',
+    'Mastery: clear in 30s or less · Best: 34s',
+    'Mastery: clear in 40s or less',
+    'Mastery: clear in 16s or less · Best: 16s · Met'
+  ]);
+  await expect(worldCard(page,'Museum After Midnight').locator('.world-mastery-status')).toHaveCount(0);
+
+  const cabinet=page.locator('#cabinet-trigger');
+  await cabinet.tap();
+  const backup={format:'pocket-oddities-progress',version:1,data:{
+    'oddities-fastest-clears':{'Orbit Salvage':{seconds:29,score:240}}
+  }};
+  const reloaded=page.waitForNavigation({waitUntil:'load'});
+  await page.locator('#progress-import-file').setInputFiles({
+    name:'progress.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(backup))
+  });
+  await reloaded;
+  await worlds.click();
+  await expect(cosmos.locator('.world-mastery-status')).toHaveText('3 / 4 mastery targets met');
+  await expect(cosmos.getByText('Mastery: clear in 30s or less · Best: 29s · Met',{exact:true})).toBeVisible();
+});
+
 test('The Impossible Garden restores the greenhouse and reveals the Everlasting Seed', async ({page}) => {
   test.setTimeout(40000);
   await page.goto('/');

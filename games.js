@@ -53,10 +53,10 @@ const WORLDS=[{id:'everything-is-wrong',title:'Everything Is Wrong',
     relic:'The Homeward Chart',
     ending:'The observatory lights a path back to the crew.',
     chapters:[
-      ['Airlock Attendant','01 · Departure Check','Seal the five hatches so the rescue ship can leave safely.'],
-      ['Orbit Salvage','02 · The Debris Field','Recover the loose parts needed to power the observatory.'],
-      ['Orbit Locksmith','03 · The Observatory Gate','Align the rings to open the gate and bring the telescope back online.'],
-      ['Star Cartographer','04 · A Route Home','Trace the constellations that will guide the crew back.']
+      ['Airlock Attendant','01 · Departure Check','Seal the five hatches so the rescue ship can leave safely.',12],
+      ['Orbit Salvage','02 · The Debris Field','Recover the loose parts needed to power the observatory.',30],
+      ['Orbit Locksmith','03 · The Observatory Gate','Align the rings to open the gate and bring the telescope back online.',40],
+      ['Star Cartographer','04 · A Route Home','Trace the constellations that will guide the crew back.',16]
     ]},
   {id:'the-impossible-garden',title:'The Impossible Garden',
     intro:'A single sprout has appeared in an abandoned greenhouse. Help it take root and bring the garden back into bloom.',
@@ -97,7 +97,8 @@ function renderWorlds(grid){
     status.textContent=cleared+' / '+world.chapters.length+' chapters cleared';
     const progress=document.createElement('progress');progress.max=world.chapters.length;progress.value=cleared;progress.setAttribute('aria-label',world.title+' progress');
     const list=document.createElement('ol');list.className='world-chapters';
-    world.chapters.forEach(([name,label,story],i)=>{
+    let masteryTargets=0,mastered=0;
+    world.chapters.forEach(([name,label,story,targetSeconds],i)=>{
       const item=document.createElement('li');
       const button=document.createElement('button');button.type='button';button.className='world-chapter';
       button.disabled=worldChapterIndex(world,i)<0||!worldUnlocked(world,i);
@@ -105,12 +106,29 @@ function renderWorlds(grid){
       const heading=document.createElement('strong');heading.textContent=label+' — '+name;
       const desc=document.createElement('span');desc.textContent=story;
       const state=document.createElement('small');state.textContent=worldCleared(world,i)?'Cleared · Replay':button.disabled?'Locked · Clear previous chapters':'Play chapter →';
-      button.append(heading,desc,state);button.onclick=()=>launchWorld(world,i);
+      button.append(heading,desc,state);
+      if(targetSeconds){
+        masteryTargets++;
+        const best=Number(fastestClears[name]?.seconds);
+        const hasClear=worldCleared(world,i)&&Number.isFinite(best)&&best>0;
+        const met=hasClear&&best<=targetSeconds;
+        if(met)mastered++;
+        const mastery=document.createElement('span');mastery.className='world-mastery-target';
+        mastery.textContent='Mastery: clear in '+targetSeconds+'s or less'
+          +(hasClear?' · Best: '+best+'s':'')+(met?' · Met':'');
+        button.append(mastery);
+      }
+      button.onclick=()=>launchWorld(world,i);
       item.appendChild(button);list.appendChild(item);
     });
     card.append(title,intro,status,progress,list);
     if(cleared===world.chapters.length){const ending=document.createElement('p');ending.className='world-ending';ending.textContent=worldEnding(world);card.appendChild(ending)}
     grid.appendChild(card);
+    if(masteryTargets){
+      const mastery=document.createElement('p');mastery.className='world-mastery-status';
+      mastery.textContent=mastered+' / '+masteryTargets+' mastery targets met';
+      list.before(mastery);
+    }
   }
 }
 function updateWorldOutcome(win){

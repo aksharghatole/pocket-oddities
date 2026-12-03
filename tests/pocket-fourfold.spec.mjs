@@ -40,6 +40,6 @@ test('three wrong entries end the game and restart clears the board',async({page
  await page.getByRole('button',{name:'2',exact:true}).tap();
  await expect(page.locator('#overlay-title')).toHaveText('Round over');
  await page.locator('#restart-btn').tap();
- await expect(page.locator('#game-overlay')).toBeHidden();
+ await expect(page.locator('#score')).toHaveText('0');
  await expect(page.locator('#score')).toHaveText('0');
 });

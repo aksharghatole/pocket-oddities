@@ -10,7 +10,7 @@ async function start(page){
 async function scan(page,zone){await page.getByRole('button',{name:zone,exact:true}).tap();}
 test('inspect five reels and catch the altered frame with touch controls',async({page})=>{
  const errors=await start(page);
- for(const zone of ['SOUTHWEST','NORTHEAST','SOUTHWEST','NORTHWEST','SOUTHWEST']) await scan(page,zone);
+ for(const zone of ['SOUTHWEST','NORTHEAST','SOUTHEAST','NORTHWEST','SOUTHWEST']) await scan(page,zone);
  await expect(page.locator('#overlay-title')).toHaveText('You did it!');
  await expect(page.locator('#best')).toHaveText('5');
  expect(errors).toEqual([]);

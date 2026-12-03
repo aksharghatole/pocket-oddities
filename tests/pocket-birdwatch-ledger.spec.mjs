@@ -1,0 +1,5 @@
+import {test,expect} from '@playwright/test';
+async function start(page){await page.goto('/');await page.getByRole('searchbox',{name:'Search games'}).fill('Pocket Birdwatch Ledger');await page.getByRole('button',{name:'Play Pocket Birdwatch Ledger'}).tap();await expect(page.locator('#game-title')).toHaveText('Pocket Birdwatch Ledger');}
+async function choose(page,name){await page.getByRole('button',{name,exact:true}).tap();}
+test('log five sightings with touch controls',async({page})=>{await start(page);for(const name of ['SLATE PIPIT','COPPER FINCH','MOSS HERON','REED WREN','COPPER FINCH'])await choose(page,name);await expect(page.locator('#overlay-title')).toHaveText('You did it!');await expect(page.locator('#best')).toHaveText('5');});
+test('three mismatched sightings end the morning and restart',async({page})=>{await start(page);for(let i=0;i<3;i++)await choose(page,'REED WREN');await expect(page.locator('#overlay-title')).toHaveText('Round over');await page.locator('#restart-btn').tap();await expect(page.locator('#game-overlay')).toBeHidden();await expect(page.locator('#score')).toHaveText('0');});

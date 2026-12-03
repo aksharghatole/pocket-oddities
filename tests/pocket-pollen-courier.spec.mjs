@@ -17,7 +17,7 @@ test('deliver five blooms with Android touch controls',async({page})=>{
 });
 test('three wrong beds end a route and restart',async({page})=>{
  await start(page);
- for(const n of [0,1,0])await bed(page,n);
+ for(const n of [0,2,3])await bed(page,n);
  await expect(page.locator('#overlay-title')).toHaveText('Round over');
  await page.locator('#restart-btn').tap();
  await expect(page.locator('#game-overlay')).toBeHidden();

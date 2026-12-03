@@ -4,7 +4,7 @@
  api=>{
   const {base,R,O,L,T}=api.art;
   const size=6,cell=46,left=42,top=105;
-  const rocks=new Set(['1,4','2,4','4,4','4,3','2,2','4,2','0,1','1,1','2,0','4,0','1,0','5,4','5,2']);
+  const rocks=new Set(['2,4','4,4','4,3','2,2','4,2','0,1','1,1','2,0','4,0','1,0','5,4','5,2']);
   const drops=new Set(['3,0','3,3','1,3']);
   const start={r:5,c:0},seed={r:0,c:5};
   const key=(r,c)=>r+','+c;

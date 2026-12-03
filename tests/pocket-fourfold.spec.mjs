@@ -7,9 +7,14 @@ async function start(page){
  await expect(page.locator('#game-title')).toHaveText('Pocket Fourfold');
 }
 async function tapGrid(page,x,y){
- const canvas=page.locator('canvas');
+ const canvas=page.locator('#arena');
+ await canvas.scrollIntoViewIfNeeded();
  const box=await canvas.boundingBox();
- await canvas.tap({position:{x:x/360*box.width,y:y/450*box.height}});
+ expect(box).not.toBeNull();
+ const session=await page.context().newCDPSession(page);
+ await session.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:box.x+box.width*x/360,y:box.y+box.height*y/450,id:1}]});
+ await session.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+ await session.detach();
 }
 async function fill(page,index,value){
  const col=index%4,row=Math.floor(index/4);

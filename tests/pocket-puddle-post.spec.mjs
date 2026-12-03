@@ -17,7 +17,7 @@ test('read the crosswind and deliver all five rain letters by touch',async({page
 });
 test('three wrong forks flood the postbox and restart',async({page})=>{
  await start(page);
- for(const turn of ['LEFT','RIGHT','CENTER']) await fork(page,turn);
+ for(const turn of ['LEFT','RIGHT','RIGHT']) await fork(page,turn);
  await expect(page.locator('#overlay-title')).toHaveText('Round over');
  await page.locator('#restart-btn').tap();
  await expect(page.locator('#game-overlay')).toBeHidden();

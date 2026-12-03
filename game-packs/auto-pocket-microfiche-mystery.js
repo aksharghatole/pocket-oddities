@@ -19,7 +19,7 @@
    }
    function action(name){
     const m=api.state;if(m.phase!=='scan')return;
-    const choice={nw:0,ne:1,sw:2,se:3}[name];if(choice===undefined)return;
+    const choice={nw:0,ne:1,sw:2,se:3,NORTHWEST:0,NORTHEAST:1,SOUTHWEST:2,SOUTHEAST:3}[name];if(choice===undefined)return;
     if(choice===reels[m.reel].odd){
       api.addScore();m.reel++;m.note='Good eye. Next reel.';
       if(m.reel===reels.length){m.phase='done';api.finish(true,'The archive’s false frames are all exposed.');}

@@ -62,7 +62,7 @@ This is a growing arcade, one app containing many original mini-games. Each new 
 - [x] Pilot chapter-specific mastery times in Pocket Cosmos using saved personal bests.
 - [x] The Impossible Garden links four existing games into a greenhouse restoration story.
 - [x] The Dark Below links four existing games into an underground escape.
-- [ ] Curate classic arcade titles without deleting or renumbering games.
+- [x] The Classics shelf groups the original 20 games with their original numbers and saved progress.
 
 ## v2 — store-ready arcade
 - [ ] Signed Android AAB, permanently defined package ID and Play Console submission

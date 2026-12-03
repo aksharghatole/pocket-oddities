@@ -291,6 +291,7 @@ const info=[
 ['One Minute Villain','strategy','🦹','Create mischief without getting caught.','Build chaos while keeping your heat down.']
 ];
 const games=[];
+const classicGameCount=info.length;
 const progressKeys=new Map();
 const progressKey=index=>progressKeys.get(index)??String(index);
 function define(def){games.push(def)}
@@ -354,7 +355,8 @@ function renderHome(filter='all'){
   const grid=$('game-grid');
   const selected=document.querySelector('.filter.active')?.dataset.filter||filter;
   const term=$('game-search').value.trim().toLowerCase();
-  let catalog=info.map(([name,category,emoji,desc],i)=>({name,category,emoji,desc,index:i}));
+  const shelfGames=libraryView==='classics'?info.slice(0,classicGameCount):info;
+  let catalog=shelfGames.map(([name,category,emoji,desc],i)=>({name,category,emoji,desc,index:i}));
   if(libraryView==='quick')catalog=catalog.filter(item=>QUICK_PLAY_NAMES.has(item.name));
   if(libraryView==='speedrun')catalog.sort((a,b)=>{const at=Number(fastestClears[a.name]?.seconds),bt=Number(fastestClears[b.name]?.seconds);const av=Number.isFinite(at)&&at>0?at:Infinity,bv=Number.isFinite(bt)&&bt>0?bt:Infinity;return av-bv||a.name.localeCompare(b.name)});
   if(libraryView==='completed')catalog=catalog.filter(item=>Boolean(beaten[progressKey(item.index)]));
@@ -379,10 +381,10 @@ function renderHome(filter='all'){
     favorite.onclick=event=>{event.stopPropagation();favorites=favorites.includes(name)?favorites.filter(item=>item!==name):[...favorites,name];storeSet('oddities-favorites',favorites);renderHome()};
     card.append(launch,favorite);grid.appendChild(card);
   });
-  $('completion').textContent=libraryView==='speedrun'?Object.keys(fastestClears).filter(name=>Number(fastestClears[name]?.seconds)>0).length+' personal bests':libraryView==='completed'?catalog.length+' completed games':libraryView==='unfinished'?catalog.length+' games to discover':info.filter((_,index)=>beaten[progressKey(index)]).length+' / '+info.length+' beaten';
+  $('completion').textContent=libraryView==='speedrun'?Object.keys(fastestClears).filter(name=>Number(fastestClears[name]?.seconds)>0).length+' personal bests':libraryView==='completed'?catalog.length+' completed games':libraryView==='unfinished'?catalog.length+' games to discover':shelfGames.filter((_,index)=>beaten[progressKey(index)]).length+' / '+shelfGames.length+' beaten';
   $('game-count-tagline').textContent=info.length+' tiny strange worlds';$('hero-count').textContent=info.length;
-  $('hero-game-count').textContent='✦ '+info.length+' playable games';$('all-filter').textContent='All '+info.length;
-  const heading=libraryView==='worlds'?'Story Worlds':libraryView==='quick'?'Quick Play':libraryView==='speedrun'?'Speedruns':libraryView==='completed'?'Completed':libraryView==='unfinished'?'Unfinished':libraryView==='recent'?'Recently Played':libraryView==='favorites'?'Favorites':libraryView==='daily'?'Daily Rush':'The collection';
+  $('hero-game-count').textContent='✦ '+info.length+' playable games';$('all-filter').textContent='All '+shelfGames.length;
+  const heading=libraryView==='worlds'?'Story Worlds':libraryView==='classics'?'Classics':libraryView==='quick'?'Quick Play':libraryView==='speedrun'?'Speedruns':libraryView==='completed'?'Completed':libraryView==='unfinished'?'Unfinished':libraryView==='recent'?'Recently Played':libraryView==='favorites'?'Favorites':libraryView==='daily'?'Daily Rush':'The collection';
   document.querySelector('.section-heading h2').textContent=heading;
   document.title='Pocket Oddities · '+info.length+' Mini-Games';
   if(!grid.children.length){const p=document.createElement('p');p.className='no-results';p.textContent=libraryView==='recent'?'Games you play will appear here.':libraryView==='favorites'?'Tap ☆ on a game to save it here.':libraryView==='completed'?'Beat a game and it will be saved here.':libraryView==='unfinished'?'You have cleared every game in the collection!':'No games match your search. Try another name or category.';grid.appendChild(p)}

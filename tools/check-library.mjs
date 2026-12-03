@@ -12,7 +12,7 @@ assert.match(cabinet,/oddities-cabinet-v1/,'Local achievements store missing');
 assert.match(worker,/\.\/achievements\.js/,'Achievement assets missing from offline cache');
 assert.match(engine,/oddities:game-finish/,'Gameplay completion event missing');
 assert.match(engine,/PocketOddities=Object\.freeze/,'Game pack registration API missing');
-assert.match(engine,/info\.length\+' beaten'/,'Completion count must be dynamic');
+assert.match(engine,/shelfGames\.length\+' beaten'/,'Completion count must be dynamic');
 const manifestJSON=JSON.parse(manifest);
 assert.ok(manifestJSON.name&&manifestJSON.start_url&&manifestJSON.icons.length);
 const autoPacks=readAutoPacks(source('./'));

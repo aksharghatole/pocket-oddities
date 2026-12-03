@@ -6,7 +6,7 @@
   api=>{
    const {base,R,O,L,T}=api.art;
    const cards=[
-    {to:2,wind:1},{to:0,wind:-1},{to:1,wind:0},{to:2,wind:-1},{to:0,wind:1}
+    {to:2,wind:1},{to:0,wind:-1},{to:1,wind:0},{to:1,wind:-1},{to:1,wind:1}
    ];
    const choices=['left','center','right'],labels=['LEFT','CENTER','RIGHT'];
    const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));

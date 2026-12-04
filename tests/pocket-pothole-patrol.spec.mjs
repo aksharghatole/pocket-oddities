@@ -1,7 +1,6 @@
 import { test, expect } from '@playwright/test';
 
 async function start(page) {
-  await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
   await page.getByRole('searchbox', { name: 'Search games' }).fill('Pocket Pothole Patrol');
   await page.getByRole('button', { name: 'Play Pocket Pothole Patrol' }).tap();

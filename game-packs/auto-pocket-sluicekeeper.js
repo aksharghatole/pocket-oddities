@@ -7,7 +7,7 @@
       'strategy',
       '🌊',
       'Route the tide through linked tanks to match the harbor’s three water marks.',
-      'Tap a brass gate to send one unit from its higher cistern into the next. A gate needs a two-unit head difference to flow; three dry clicks spill the run.'
+      'Tap a brass gate to send one unit from its higher cistern into the next. A gate sends one unit from the higher cistern to the lower; three dry clicks spill the run.'
     ],
     api => {
       const { base, R, O, S, L, T } = api.art;
@@ -49,12 +49,15 @@
           if (s.ended || y < gateY - 42 || y > gateY + 42) return;
           const gate = gateX.findIndex(gx => Math.abs(gx - x) <= 34);
           if (gate < 0) return;
-          if (s.levels[gate] - s.levels[gate + 1] < 2) {
+          const difference = s.levels[gate] - s.levels[gate + 1];
+          if (difference === 0) {
             spill(s);
             return;
           }
-          s.levels[gate]--;
-          s.levels[gate + 1]++;
+          const source = difference > 0 ? gate : gate + 1;
+          const destination = source === gate ? gate + 1 : gate;
+          s.levels[source]--;
+          s.levels[destination]++;
           s.moves++;
           s.note = 'Gate ' + (gate + 1) + ' flowed one unit. Read the water marks.';
           api.addScore(5);

@@ -18,7 +18,7 @@
         const lane=name==='left'?0:name==='center'?1:name==='right'?2:-1;if(lane<0)return;
         const target=cues[s.shot];s.player=lane;
         if(lane!==target){s.misses++;s.note='Too far from the landing spot. '+(3-s.misses)+' misses left.';api.beep(170);
-          if(s.misses>=3){api.finish(false,'The shuttle fell. Your rally ended after '+s.shot+' returns.');return;}
+          if(s.misses>=3){api.finish(false,'The shuttle fell. Rally over after three misses.');return;}
         }else{s.note='Clean return! Read the next flight.';api.addScore(10+s.shot);api.beep(420+s.shot*30);}
         s.shot++;
         if(s.shot>=cues.length)api.finish(true,'Eight clean rallies! The shuttle never touched the floor.');

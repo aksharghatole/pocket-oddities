@@ -50,7 +50,7 @@
           s.level = 1;
           s.hooked = 0;
           s.misses = 0;
-          s.t = 0;
+          s.t = 90;
           s.ring = null;
           s.drag = null;
           s.note = 'Pull down on the ring, then let go.';

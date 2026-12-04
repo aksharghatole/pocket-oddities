@@ -137,10 +137,9 @@
           }
           T('RISE ' + s.rise.toFixed(1), 180, 163, 15, '#fff0c8');
 
-          const bandY = 355 - peak * 12;
           R(38, 355, 284, 14, '#425452', 6);
+          R(38, 355, 284 * Math.max(0, Math.min(1, s.rise / 7)), 14, '#7dc2a0', 6);
           R(38 + peak / 7 * 284 - 20, 353, 40, 18, '#e5c56d', 7);
-          R(38, 355 - s.rise / 7 * 80, 284 * Math.max(0, Math.min(1, s.rise / 7)), 14, '#7dc2a0', 6);
           T('RISE METER', 180, 337, 10, '#b6cbc0');
           T('PEAK ' + peak.toFixed(1), 180, 383, 11, '#ecd98f');
 

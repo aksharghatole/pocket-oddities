@@ -56,7 +56,8 @@ This is a growing arcade, one app containing many original mini-games. Each new 
 ## Story Worlds — consolidation
 - [x] First narrative chapter shelf: Everything Is Wrong, using six existing games, sequential unlocks and a completion relic.
 - [x] Collect Story World relics in the Cabinet. Saved wins and progress backups restore the collection.
-- [ ] Add game-specific mastery and branching narrative.
+- [x] Pilot branching narrative in Museum After Midnight with two routes through Chapter 2.
+- [ ] Extend mastery and branching to other worlds.
 - [x] Museum After Midnight links four existing museum games into one story.
 - [x] Pocket Cosmos links four existing space games into a rescue flight.
 - [x] Pilot chapter-specific mastery times in Pocket Cosmos using saved personal bests.

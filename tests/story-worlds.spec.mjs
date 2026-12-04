@@ -62,11 +62,13 @@ test('Museum After Midnight links existing games and awards the Night Seal', asy
   const worlds=page.getByRole('tab',{name:'Story Worlds',exact:true});
   const museum=worldCard(page,'Museum After Midnight');
   const restoration=museum.getByRole('button',{name:'Play chapter 2: Museum Restoration',exact:true});
+  const archive=museum.getByRole('button',{name:'Play chapter 2: Archive Alibi',exact:true});
   const finale=museum.getByRole('button',{name:'Play chapter 4: Ghost Gallery',exact:true});
   const canvas=page.locator('#arena');
   await worlds.click();
   await expect(museum.locator('.world-status')).toHaveText('0 / 4 chapters cleared');
   await expect(restoration).toBeDisabled();
+  await expect(archive).toBeDisabled();
   await expect(finale).toBeDisabled();
   await museum.getByRole('button',{name:'Play chapter 1: Pocket Museum of Misfits',exact:true}).tap();
   await expect(page.locator('#game-category')).toHaveText('MUSEUM AFTER MIDNIGHT · CHAPTER 1');
@@ -76,7 +78,10 @@ test('Museum After Midnight links existing games and awards the Night Seal', asy
     await canvas.tap({position:{x:box.width*(71+104*(index%3))/360,y:box.height*(173+92*Math.floor(index/3))/450}});
   }
   await expect(page.locator('#overlay-title')).toHaveText('You did it!');
-  await page.getByRole('button',{name:'Continue story →',exact:true}).tap();
+  await page.getByRole('button',{name:'Choose a route →',exact:true}).tap();
+  await expect(museum.getByText('Chapter 2 · Choose one route',{exact:true})).toBeFocused();
+  await expect(archive).toBeEnabled();
+  await restoration.tap();
   await expect(page.locator('#game-title')).toHaveText('Museum Restoration');
   await page.locator('#back-btn').tap();
   await expect(museum.locator('.world-status')).toHaveText('1 / 4 chapters cleared');
@@ -107,6 +112,42 @@ test('Museum After Midnight links existing games and awards the Night Seal', asy
   await expect(worldCard(page,'Everything Is Wrong').locator('.world-status')).toHaveText('0 / 6 chapters cleared');
 });
 
+
+test('the archive route unlocks the gallery and preserves its progress on reload', async ({page}) => {
+  test.setTimeout(40000);
+  await page.goto('/');
+  await page.evaluate(()=>{
+    const intro=window.PocketOddities.catalog.find(game=>game.name==='Pocket Museum of Misfits');
+    localStorage.setItem('oddities-wins',JSON.stringify({[intro.progressKey]:true}));
+  });
+  await page.reload();
+  const worlds=page.getByRole('tab',{name:'Story Worlds',exact:true});
+  const museum=worldCard(page,'Museum After Midnight');
+  const archive=museum.getByRole('button',{name:'Play chapter 2: Archive Alibi',exact:true});
+  const gallery=museum.getByRole('button',{name:'Play chapter 3: Gallery Night Shift',exact:true});
+  await worlds.tap();
+  await expect(gallery).toBeDisabled();
+  await archive.tap();
+  await expect(page.locator('#game-category')).toHaveText('MUSEUM AFTER MIDNIGHT · CHAPTER 2');
+  const witnessA=page.getByRole('button',{name:'Witness A',exact:true});
+  for(let mistake=0;mistake<3;mistake++)await witnessA.tap();
+  await expect(page.locator('#overlay-title')).toHaveText('Round over');
+  await page.locator('#restart-btn').tap();
+  await expect(page.locator('#game-title')).toHaveText('Archive Alibi');
+  for(const letter of ['B','A','C','B']){
+    await page.getByRole('button',{name:'Witness '+letter,exact:true}).tap();
+  }
+  await expect(page.locator('#overlay-message')).toContainText('The corrected ledger places the night visitors in the west gallery.');
+  await page.getByRole('button',{name:'Continue story →',exact:true}).tap();
+  await expect(page.locator('#game-title')).toHaveText('Gallery Night Shift');
+
+  await page.reload();
+  await worlds.tap();
+  await expect(museum.locator('.world-status')).toHaveText('2 / 4 chapters cleared');
+  await expect(archive).toContainText('Cleared · Replay');
+  await expect(museum.getByRole('button',{name:'Play chapter 2: Museum Restoration',exact:true})).toContainText('Play chapter');
+  await expect(gallery).toBeEnabled();
+});
 
 test('Pocket Cosmos unlocks the rescue route and awards the Homeward Chart', async ({page}) => {
   test.setTimeout(45000);

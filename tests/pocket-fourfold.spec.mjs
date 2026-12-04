@@ -16,10 +16,15 @@ async function tapGrid(page,x,y){
  await session.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
  await session.detach();
 }
+async function tapControl(page,index){
+ const controls=page.locator('#game-controls');
+ await controls.scrollIntoViewIfNeeded();
+ await controls.locator('button').nth(index).tap();
+}
 async function fill(page,index,value){
  const col=index%4,row=Math.floor(index/4);
  await tapGrid(page,40+(col+.5)*70,145+(row+.5)*70);
- await page.locator('#game-controls button').nth(value-1).tap();
+ await tapControl(page,value-1);
 }
 
 test('touch through three compact Sudoku grids',async({page})=>{
@@ -36,10 +41,9 @@ test('touch through three compact Sudoku grids',async({page})=>{
 test('three wrong entries end the game and restart clears the board',async({page})=>{
  await start(page);
  await fill(page,0,2);
- await page.getByRole('button',{name:'2',exact:true}).tap();
- await page.getByRole('button',{name:'2',exact:true}).tap();
+ await tapControl(page,1);
+ await tapControl(page,1);
  await expect(page.locator('#overlay-title')).toHaveText('Round over');
  await page.locator('#restart-btn').tap();
- await expect(page.locator('#score')).toHaveText('0');
  await expect(page.locator('#score')).toHaveText('0');
 });

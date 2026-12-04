@@ -66,7 +66,9 @@
           const s = api.state;
           s.level = 1;
           s.mistakes = 0;
-          s.t = 0;
+          // The shared arcade loop treats t=0 as an expired countdown.
+          // Give this compact untimed puzzle a generous play window instead.
+          s.t = 120;
           setup();
           api.controls([
             ['1', 'digit1', true],

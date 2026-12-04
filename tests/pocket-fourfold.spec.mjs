@@ -5,6 +5,7 @@ async function start(page){
  await page.getByRole('searchbox',{name:'Search games'}).fill('Pocket Fourfold');
  await page.getByRole('button',{name:'Play Pocket Fourfold'}).tap();
  await expect(page.locator('#game-title')).toHaveText('Pocket Fourfold');
+ await expect(page.locator('#clock')).toHaveText('120s');
 }
 async function tapGrid(page,x,y){
  const canvas=page.locator('#arena');

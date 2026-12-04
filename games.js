@@ -42,6 +42,14 @@ const WORLDS=[{id:'everything-is-wrong',title:'Everything Is Wrong',
     intro:'The night guard has found a thumbprint inside a locked display case. Follow the trail through four galleries before the museum opens.',
     relic:'The Night Seal',
     ending:'The ghosts were returning a missing piece to the collection.',
+    branch:{
+      chapter:1,
+      alternate:['Archive Alibi','02 · The Witness Ledger','Compare the witness notes with the ledger to work out which report was changed.'],
+      clues:{
+        'Museum Restoration':'The cleaned mosaic bears the same mark as the empty frames in the west gallery.',
+        'Archive Alibi':'The corrected ledger places the night visitors in the west gallery.'
+      }
+    },
     chapters:[
       ['Pocket Museum of Misfits','01 · The Wrong Case','Find the objects the night visitors have moved.'],
       ['Museum Restoration','02 · The Buried Mark','Brush the mosaics clean to uncover the mark that links the displays.'],
@@ -78,12 +86,16 @@ const WORLDS=[{id:'everything-is-wrong',title:'Everything Is Wrong',
       ['Invisible Maze','03 · The Vanishing Passage','Memorize the walls and find a way through the shifting passage.'],
       ['Cave Listener','04 · An Echo of Daylight','Use the cavern echoes to find the last path to the surface.']
     ]}];
-function worldChapterIndex(world,chapter){return info.findIndex(row=>row[0]===world.chapters[chapter]?.[0])}
-function worldCleared(world,chapter){const i=worldChapterIndex(world,chapter);return i>=0&&Boolean(beaten[progressKey(i)])}
+function worldGameIndex(name){return info.findIndex(row=>row[0]===name)}
+function worldGameCleared(name){const i=worldGameIndex(name);return i>=0&&Boolean(beaten[progressKey(i)])}
+function worldCleared(world,chapter){
+  return worldGameCleared(world.chapters[chapter][0])||
+    (world.branch?.chapter===chapter&&worldGameCleared(world.branch.alternate[0]));
+}
 function worldUnlocked(world,chapter){return world.chapters.slice(0,chapter).every((_,i)=>worldCleared(world,i))}
 function worldEnding(world){return 'RELIC FOUND · '+world.relic+'. '+world.ending}
-function launchWorld(world,chapter){
-  const i=worldChapterIndex(world,chapter);
+function launchWorld(world,chapter,name=world.chapters[chapter]?.[0]){
+  const i=worldGameIndex(name);
   if(i<0||!worldUnlocked(world,chapter))return;
   openGame(i,{id:world.id,chapter});
 }
@@ -98,28 +110,40 @@ function renderWorlds(grid){
     const progress=document.createElement('progress');progress.max=world.chapters.length;progress.value=cleared;progress.setAttribute('aria-label',world.title+' progress');
     const list=document.createElement('ol');list.className='world-chapters';
     let masteryTargets=0,mastered=0;
-    world.chapters.forEach(([name,label,story,targetSeconds],i)=>{
+    world.chapters.forEach((chapter,i)=>{
       const item=document.createElement('li');
-      const button=document.createElement('button');button.type='button';button.className='world-chapter';
-      button.disabled=worldChapterIndex(world,i)<0||!worldUnlocked(world,i);
-      button.setAttribute('aria-label','Play chapter '+(i+1)+': '+name);
-      const heading=document.createElement('strong');heading.textContent=label+' — '+name;
-      const desc=document.createElement('span');desc.textContent=story;
-      const state=document.createElement('small');state.textContent=worldCleared(world,i)?'Cleared · Replay':button.disabled?'Locked · Clear previous chapters':'Play chapter →';
-      button.append(heading,desc,state);
-      if(targetSeconds){
-        masteryTargets++;
-        const best=Number(fastestClears[name]?.seconds);
-        const hasClear=worldCleared(world,i)&&Number.isFinite(best)&&best>0;
-        const met=hasClear&&best<=targetSeconds;
-        if(met)mastered++;
-        const mastery=document.createElement('span');mastery.className='world-mastery-target';
-        mastery.textContent='Mastery: clear in '+targetSeconds+'s or less'
-          +(hasClear?' · Best: '+best+'s':'')+(met?' · Met':'');
-        button.append(mastery);
+      const branch=world.branch?.chapter===i?world.branch:null;
+      if(branch){
+        item.className='world-route-options';
+        const prompt=document.createElement('p');prompt.className='world-route-prompt';
+        prompt.id='world-route-'+world.id;prompt.tabIndex=-1;
+        prompt.textContent='Chapter '+(i+1)+' · Choose one route';
+        item.append(prompt);
       }
-      button.onclick=()=>launchWorld(world,i);
-      item.appendChild(button);list.appendChild(item);
+      const unlocked=worldUnlocked(world,i);
+      for(const [name,label,story,targetSeconds] of branch?[chapter,branch.alternate]:[chapter]){
+        const button=document.createElement('button');button.type='button';button.className='world-chapter';
+        button.disabled=worldGameIndex(name)<0||!unlocked;
+        button.setAttribute('aria-label','Play chapter '+(i+1)+': '+name);
+        const heading=document.createElement('strong');heading.textContent=label+' — '+name;
+        const desc=document.createElement('span');desc.textContent=story;
+        const state=document.createElement('small');state.textContent=worldGameCleared(name)?'Cleared · Replay':button.disabled?'Locked · Clear previous chapters':'Play chapter →';
+        button.append(heading,desc,state);
+        if(targetSeconds){
+          masteryTargets++;
+          const best=Number(fastestClears[name]?.seconds);
+          const hasClear=worldGameCleared(name)&&Number.isFinite(best)&&best>0;
+          const met=hasClear&&best<=targetSeconds;
+          if(met)mastered++;
+          const mastery=document.createElement('span');mastery.className='world-mastery-target';
+          mastery.textContent='Mastery: clear in '+targetSeconds+'s or less'
+            +(hasClear?' · Best: '+best+'s':'')+(met?' · Met':'');
+          button.append(mastery);
+        }
+        button.onclick=()=>launchWorld(world,i,name);
+        item.append(button);
+      }
+      list.append(item);
     });
     card.append(title,intro,status,progress,list);
     if(cleared===world.chapters.length){const ending=document.createElement('p');ending.className='world-ending';ending.textContent=worldEnding(world);card.appendChild(ending)}
@@ -136,16 +160,25 @@ function updateWorldOutcome(win){
   const world=WORLDS.find(w=>w.id===activeWorld.id);
   if(!world)return;
   const next=$('world-next');
-  next.textContent=activeWorld.chapter+1<world.chapters.length?'Continue story →':'Return to world →';
+  const nextChapter=activeWorld.chapter+1;
+  const choosingRoute=world.branch?.chapter===nextChapter;
+  next.textContent=choosingRoute?'Choose a route →':nextChapter<world.chapters.length?'Continue story →':'Return to world →';
   next.classList.remove('hidden');
-  if(activeWorld.chapter+1===world.chapters.length&&worldUnlocked(world,world.chapters.length)){
+  if(world.branch?.chapter===activeWorld.chapter){
+    $('overlay-message').textContent+=' '+world.branch.clues[info[idx][0]];
+  }
+  if(nextChapter===world.chapters.length&&worldUnlocked(world,world.chapters.length)){
     $('overlay-message').textContent+=' '+worldEnding(world);
   }
 }
 $('world-next').onclick=()=>{
   if(!activeWorld||!m?.ended||!m.win)return;
   const world=WORLDS.find(w=>w.id===activeWorld.id),next=activeWorld.chapter+1;
-  if(world&&next<world.chapters.length)launchWorld(world,next);else showHome();
+  if(world?.branch?.chapter===next){
+    showHome();
+    $('world-route-'+world.id)?.focus();
+  }else if(world&&next<world.chapters.length)launchWorld(world,next);
+  else showHome();
 };
 const QUICK_PLAY_NAMES=new Set(['The Button Has Feelings','You Are the Notification',"Don't Wake the Planet",'One Finger Orchestra','Wrong Answers Only','One Minute Villain']);
 let dailyRecords=storeGet('oddities-daily-records',{});

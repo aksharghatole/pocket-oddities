@@ -19,7 +19,7 @@ async function tapArena(page,x,y){
 
 test('touch the gates to route six tide units to the three target marks',async({page})=>{
  await start(page);
- for(const gate of [128,128,232,128,232,128]){
+ for(const gate of [128,128,128,232,128,232]){
   await tapArena(page,gate,286);
  }
  await expect(page.locator('#score')).toHaveText('30');

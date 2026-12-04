@@ -19,7 +19,7 @@ async function tapGrid(page,x,y){
 async function fill(page,index,value){
  const col=index%4,row=Math.floor(index/4);
  await tapGrid(page,40+(col+.5)*70,145+(row+.5)*70);
- await page.getByRole('button',{name:String(value),exact:true}).tap();
+ await page.locator('#game-controls button').nth(value-1).tap();
 }
 
 test('touch through three compact Sudoku grids',async({page})=>{

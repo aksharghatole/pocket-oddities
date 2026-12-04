@@ -49,5 +49,5 @@ test('three mismatched patches end the shift and restart resets the round', asyn
   await expect(page.locator('#clock')).toHaveText('90s');
   await expect(page.locator('#game-title')).toHaveText('Pocket Pothole Patrol');
   await tap(page, 'PAVE IT');
-  await expect(page.locator('#overlay')).toBeHidden();
+  await expect(page.locator('#game-overlay')).toBeHidden();
 });

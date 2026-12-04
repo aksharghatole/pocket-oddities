@@ -17,7 +17,7 @@ test('return eight shuttles with touch lane controls', async ({ page }) => {
 
 test('three missed lanes end the rally and restart', async ({ page }) => {
   await start(page);
-  for (let i=0;i<3;i++) await page.getByRole('button', { name: 'Center', exact: true }).tap();
+  for (const lane of ['Right','Center','Left']) await page.getByRole('button', { name: lane, exact: true }).tap();
   await expect(page.locator('#overlay-title')).toHaveText('Round over');
   await page.locator('#restart-btn').tap();
   await expect(page.locator('#score')).toHaveText('0');

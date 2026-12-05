@@ -32,7 +32,9 @@ test('patrol the burrows and leave the sleeping stones alone',async({page})=>{
 
 test('three empty taps end the shift and restart restores the patrol',async({page})=>{
   await start(page);
-  for(let i=0;i<3;i++) await tapCanvas(page,10,10);
+  await tapCanvas(page,10,10); // Miss the opening mole.
+  await tapCanvas(page,180,174); // Snap at a stone.
+  await page.getByRole('button',{name:'WAIT',exact:true}).tap(); // Let the next mole escape.
   await expect(page.locator('#overlay-title')).toHaveText('Round over');
   await expect(page.locator('#overlay-message')).toContainText('vanished');
   await page.locator('#restart-btn').tap();

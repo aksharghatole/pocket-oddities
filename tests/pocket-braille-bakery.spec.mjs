@@ -15,33 +15,33 @@ const dotCenters={
 async function start(page){
   await page.goto('/');
   await page.getByRole('searchbox',{name:'Search games'}).fill('Pocket Braille Bakery');
-  await page.getByRole('button',{name:'Play Pocket Braille Bakery'}).tap();
+  await page.getByRole('button',{name:'Play Pocket Braille Bakery',exact:true}).tap();
   await expect(page.locator('#game-title')).toHaveText('Pocket Braille Bakery');
   await expect(page.locator('#clock')).toHaveText('90s');
 }
 
-async function tapDot(page,box,dot){
+async function tapDot(page,dot){
+  // Buttons below the canvas can scroll the mobile viewport; measure after each one.
+  const box=await page.locator('#arena').boundingBox();
+  expect(box).not.toBeNull();
   const [x,y]=dotCenters[dot];
   await page.touchscreen.tap(box.x+box.width*x/360,box.y+box.height*y/450);
 }
 
 test('bake every Braille ticket with touch input',async({page})=>{
   await start(page);
-  const canvas=page.locator('#arena');
-  await canvas.scrollIntoViewIfNeeded();
-  const box=await canvas.boundingBox();
-  expect(box).not.toBeNull();
+  await page.locator('#arena').scrollIntoViewIfNeeded();
 
   // Clearing a wrong draft keeps the current ticket and costs no attempt.
-  await tapDot(page,box,6);
+  await tapDot(page,6);
   await page.getByRole('button',{name:'CLEAR DOUGH',exact:true}).tap();
-  await tapDot(page,box,1);
+  await tapDot(page,1);
   await page.getByRole('button',{name:'CHECK RECIPE',exact:true}).tap();
   await expect(page.locator('#score')).toHaveText('20');
   await expect(page.locator('#game-overlay')).toBeHidden();
 
   for(const recipe of recipes.slice(1)){
-    for(const dot of recipe) await tapDot(page,box,dot);
+    for(const dot of recipe) await tapDot(page,dot);
     await page.getByRole('button',{name:'CHECK RECIPE',exact:true}).tap();
   }
   await expect(page.locator('#overlay-title')).toHaveText('You did it!');
@@ -51,13 +51,10 @@ test('bake every Braille ticket with touch input',async({page})=>{
 
 test('three wrong cells close the shift; restart clears the tray',async({page})=>{
   await start(page);
-  const canvas=page.locator('#arena');
-  await canvas.scrollIntoViewIfNeeded();
-  const box=await canvas.boundingBox();
-  expect(box).not.toBeNull();
+  await page.locator('#arena').scrollIntoViewIfNeeded();
 
   for(let attempt=0;attempt<3;attempt++){
-    await tapDot(page,box,6);
+    await tapDot(page,6);
     await page.getByRole('button',{name:'CHECK RECIPE',exact:true}).tap();
   }
   await expect(page.locator('#overlay-title')).toHaveText('Round over');
@@ -65,7 +62,7 @@ test('three wrong cells close the shift; restart clears the tray',async({page})=
   await page.locator('#restart-btn').tap();
   await expect(page.locator('#clock')).toHaveText('90s');
   await expect(page.locator('#score')).toHaveText('0');
-  await tapDot(page,box,1);
+  await tapDot(page,1);
   await page.getByRole('button',{name:'CHECK RECIPE',exact:true}).tap();
   await expect(page.locator('#score')).toHaveText('20');
   await expect(page.locator('#game-overlay')).toBeHidden();

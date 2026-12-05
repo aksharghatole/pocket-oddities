@@ -1,10 +1,10 @@
-/* Pocket Mole Patrol — tap only the mole before it ducks back underground. */
+/* Pocket Mole Patrol — tap the mole, wait while a pebble naps. */
 (() => {
   'use strict';
   window.PocketOddities.register([
     'Pocket Mole Patrol','reflex','🐾',
-    'The garden is full of tiny tunnels. Catch six curious moles, but leave the sleeping stones alone.',
-    'Tap the mole in its burrow. Rocks are decoys. Catch six moles before three empty taps or the 55 second shift ends.'
+    'The garden is full of tiny tunnels. Catch six curious moles, but let the sleeping stones be.',
+    'Tap a mole in its burrow. Press WAIT when a pebble appears. Catch six moles before three wrong actions or the 55 second shift ends.'
   ], api => {
     const {base,R,O,T,L}=api.art;
     const burrows=[
@@ -18,36 +18,44 @@
       {hole:7,mole:true},{hole:6,mole:true}
     ];
     const goal=6, missLimit=3;
+    function act(caught){
+      const s=api.state;if(s.ended||s.turn>=sequence.length)return;
+      const item=sequence[s.turn];
+      if(caught===item.mole){
+        if(caught){
+          s.hits++;s.message='A mole! '+s.hits+'/'+goal+' safely back underground.';
+          api.addScore(15+s.hits*2);api.beep(420+s.hits*35);
+        }else{
+          s.message='Pebble left snoozing. Good patience.';
+          api.addScore(3);api.beep(320);
+        }
+      }else{
+        s.misses++;s.message=(caught?'That was a pebble.':'The mole slipped away.')+' '+s.misses+'/'+missLimit+' wrong actions.';
+        api.beep(150);
+      }
+      s.turn++;
+      if(s.hits>=goal){api.finish(true,'Six moles safely tucked away. The garden can sleep!');return;}
+      if(s.misses>=missLimit){api.finish(false,'The moles heard all that digging and vanished.');return;}
+      if(s.turn>=sequence.length)api.finish(false,'The mole shift ended before the garden was clear.');
+    }
     return {
       init(){
         const s=api.state;
-        s.t=55;s.turn=0;s.hits=0;s.misses=0;s.message='Find the mole, not the pebble.';
+        s.t=55;s.turn=0;s.hits=0;s.misses=0;s.message='Tap a mole. Wait for pebbles.';
+        api.controls([['WAIT','wait',true]]);
       },
       tap(x,y){
         const s=api.state;if(s.ended||s.turn>=sequence.length)return;
         const [tx,ty]=burrows[sequence[s.turn].hole];
-        const item=sequence[s.turn],dx=x-tx,dy=y-ty;
-        if(dx*dx+dy*dy<=44*44){
-          if(item.mole){
-            s.hits++;s.message='A mole! '+s.hits+'/'+goal+' safely back underground.';
-            api.addScore(15+s.hits*2);api.beep(420+s.hits*35);
-          }else{
-            s.misses++;s.message='Just a sleepy pebble. '+s.misses+'/'+missLimit+' empty taps.';
-            api.beep(170);
-          }
-        }else{
-          s.misses++;s.message='Missed the burrow. '+s.misses+'/'+missLimit+' empty taps.';
-          api.beep(150);
-        }
-        s.turn++;
-        if(s.hits>=goal){api.finish(true,'Six moles safely tucked away. The garden can sleep!');return;}
-        if(s.misses>=missLimit){api.finish(false,'The moles heard all that digging and vanished.');return;}
-        if(s.turn>=sequence.length)api.finish(false,'The mole shift ended before the garden was clear.');
+        const dx=x-tx,dy=y-ty;
+        if(dx*dx+dy*dy<=44*44)act(true);
+        else act(false);
       },
+      action(name){if(name==='wait')act(false);},
       timeout(){if(!api.state.ended)api.finish(false,'The garden closed before the mole patrol was done.');},
       draw(){
         const s=api.state,item=sequence[Math.min(s.turn,sequence.length-1)];
-        const [tx,ty]=burrows[item.hole];
+        const [tx]=burrows[item.hole];
         base('#182b25');
         T('POCKET MOLE PATROL',180,34,18,'#eff0c3');
         T('MOLES '+s.hits+'/'+goal+'    MISSES '+s.misses+'/'+missLimit,180,65,12,'#c7e5ce');

@@ -14,7 +14,7 @@ async function move(page,direction,count) {
 
 test('nudge into all five marks with Android touch controls',async({page})=>{
   await start(page);
-  for(const [direction,count] of [['LEFT',4],['RIGHT',9],['LEFT',3],['RIGHT',14],['LEFT',3]]){
+  for(const [direction,count] of [['LEFT',4],['RIGHT',9],['LEFT',3],['RIGHT',14],['RIGHT',3]]){
     await move(page,direction,count);
     await page.getByRole('button',{name:'STOP',exact:true}).tap();
   }

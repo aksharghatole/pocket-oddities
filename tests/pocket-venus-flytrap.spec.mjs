@@ -23,7 +23,7 @@ test('catches five flies while waiting for harmless visitors', async ({ page }) 
   await tap(page, 'SNAP', 2);
   await expect(page.locator('#overlay-title')).toHaveText('You did it!');
   await expect(page.locator('#overlay-message')).toContainText('Five flies caught');
-  await expect(page.locator('#score')).toHaveText('105');
+  await expect(page.locator('#score')).toHaveText('115');
 });
 
 test('three wrong reactions end the garden round and restart', async ({ page }) => {

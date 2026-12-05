@@ -1,22 +1,21 @@
-/* Pocket Almost There — a deliberately fussy one-pixel timing desk. */
+/* Pocket Almost There — nudge a paperclip into increasingly tiny ink marks. */
 (() => {
   'use strict';
   window.PocketOddities.register([
     'Pocket Almost There','reflex','🧷',
-    'A tiny paperclip rolls across a drafting ruler. Stop it inside each shrinking ink mark without flinching too early.',
-    'Tap STOP when the moving clip is inside the glowing mark. The mark shrinks over five passes; three misses end the shift.'
+    'A paperclip skates on a drafting ruler. Nudge it into each shrinking ink mark; every extra move is a chance to overshoot.',
+    'Use LEFT and RIGHT to move the clip by one notch, then tap STOP inside the mark. Five marks shrink in size; three misses end the shift.'
   ],api=>{
     const {base,R,O,T,L}=api.art;
-    const targets=[{x:0.42,w:0.15},{x:0.68,w:0.115},{x:0.43,w:0.085},{x:0.78,w:0.065},{x:0.56,w:0.05}];
+    const targets=[{x:.42,w:.14},{x:.68,w:.12},{x:.44,w:.10},{x:.78,w:.08},{x:.56,w:.06}];
     function stop(){
-      const s=api.state;
-      if(s.ended||s.waiting)return;
+      const s=api.state;if(s.ended)return;
       const target=targets[s.pass];
       if(Math.abs(s.position-target.x)<=target.w/2){
-        s.pass++;s.waiting=true;s.message='Perfect. The ruler forgives you.';
+        s.pass++;s.message='Perfect. The ruler forgives you.';
         api.addScore(20);api.beep(520+s.pass*70);
+        s.position=.5;
         if(s.pass>=targets.length)api.finish(true,'Five impossible little stops. You are annoyingly precise.');
-        else setTimeout(()=>{if(!s.ended){s.waiting=false;s.position=0.05;s.direction=1;s.message='Keep your nerve.';}},550);
       }else{
         s.misses++;s.message='Almost. '+s.misses+'/3 slips.';
         api.beep(145);
@@ -26,23 +25,18 @@
     return{
       init(){
         const s=api.state;
-        Object.assign(s,{t:50,pass:0,misses:0,position:0.05,direction:1,waiting:false,message:'Tap STOP only inside the mark.'});
-        api.controls([['STOP','stop',true]]);
+        Object.assign(s,{t:50,pass:0,misses:0,position:.5,message:'Nudge one notch at a time, then STOP.'});
+        api.controls([['LEFT','left',true],['RIGHT','right',true],['STOP','stop',true]]);
       },
-      action(name){if(name==='stop')stop();},
-      update(dt){
-        const s=api.state;
-        if(s.ended||s.waiting)return;
-        const target=targets[s.pass];
-        s.position+=s.direction*dt*(0.52+s.pass*0.12);
-        if(s.position>=0.95){s.position=0.95;s.direction=-1;}
-        if(s.position<=0.05){s.position=0.05;s.direction=1;}
-        s.target=target;
+      action(name){
+        const s=api.state;if(s.ended)return;
+        if(name==='left')s.position=Math.max(.05,s.position-.02);
+        else if(name==='right')s.position=Math.min(.95,s.position+.02);
+        else if(name==='stop')stop();
       },
-      timeout(){if(!s.ended)api.finish(false,'The paperclip rolled off the desk.');},
+      timeout(){if(!api.state.ended)api.finish(false,'The paperclip rolled off the desk.');},
       draw(){
-        const s=api.state;
-        const target=targets[Math.min(s.pass,targets.length-1)];
+        const s=api.state,target=targets[Math.min(s.pass,targets.length-1)];
         base('#e8dfca');
         T('POCKET ALMOST THERE',180,34,18,'#29282c');
         T('PASS '+Math.min(s.pass+1,targets.length)+' / '+targets.length+'    MISSES '+s.misses+'/3',180,65,11,'#55505a');
@@ -55,7 +49,7 @@
         O(48+s.position*264,213,10,'#d4504b');
         L(48+s.position*264-8,211,48+s.position*264+8,217,'#fff4df',2);
         for(let i=0;i<=10;i++)R(48+i*26.4,222,1,i%5===0?12:6,'#655f66');
-        T('A narrower mark every pass.',180,284,12,'#615b61');
+        T('Each nudge is one tiny notch.',180,284,12,'#615b61');
         T(s.message,180,370,11,'#393740');
       }
     };

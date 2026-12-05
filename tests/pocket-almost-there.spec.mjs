@@ -8,19 +8,31 @@ async function start(page) {
   await expect(page.locator('#clock')).toHaveText('50s');
 }
 
-test('STOP is a real touch control and three early taps end the shift',async({page})=>{
+async function move(page,direction,count) {
+  for(let i=0;i<count;i++) await page.getByRole('button',{name:direction,exact:true}).tap();
+}
+
+test('nudge into all five marks with Android touch controls',async({page})=>{
+  await start(page);
+  for(const [direction,count] of [['LEFT',4],['RIGHT',9],['LEFT',3],['RIGHT',14],['LEFT',3]]){
+    await move(page,direction,count);
+    await page.getByRole('button',{name:'STOP',exact:true}).tap();
+  }
+  await expect(page.locator('#overlay-title')).toHaveText('You did it!');
+  await expect(page.locator('#overlay-message')).toContainText('Five impossible little stops');
+  await expect(page.locator('#score')).toHaveText('100');
+});
+
+test('three off-mark stops end the shift and restart',async({page})=>{
   await start(page);
   for(let i=0;i<3;i++) await page.getByRole('button',{name:'STOP',exact:true}).tap();
   await expect(page.locator('#overlay-title')).toHaveText('Round over');
   await expect(page.locator('#overlay-message')).toContainText('clip escaped');
-});
-
-test('restart restores the moving clip and miss counter',async({page})=>{
-  await start(page);
-  for(let i=0;i<3;i++) await page.getByRole('button',{name:'STOP',exact:true}).tap();
-  await expect(page.locator('#overlay-title')).toHaveText('Round over');
   await page.locator('#restart-btn').tap();
   await expect(page.locator('#score')).toHaveText('0');
   await expect(page.locator('#clock')).toHaveText('50s');
+  await page.getByRole('button',{name:'RIGHT',exact:true}).tap();
+  await page.getByRole('button',{name:'STOP',exact:true}).tap();
   await expect(page.locator('#game-overlay')).toBeHidden();
+  await expect(page.locator('#score')).toHaveText('0');
 });

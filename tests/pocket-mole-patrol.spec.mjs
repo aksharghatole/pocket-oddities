@@ -1,6 +1,9 @@
 import { test, expect } from '@playwright/test';
 
-const pathToSix = [[180,274],[86,174],[274,354],[274,274],[180,354],[86,354]];
+const pathThroughShift = [
+  [180,274],[180,174],[86,174],[274,354],[274,174],
+  [274,274],[86,274],[180,354],[86,354]
+];
 
 async function start(page) {
   await page.goto('/');
@@ -18,7 +21,7 @@ async function tapCanvas(page, x, y) {
 
 test('patrol the burrows and leave the sleeping stones alone',async({page})=>{
   await start(page);
-  for(const [x,y] of pathToSix) await tapCanvas(page,x,y);
+  for(const [x,y] of pathThroughShift) await tapCanvas(page,x,y);
   await expect(page.locator('#overlay-title')).toHaveText('You did it!');
   await expect(page.locator('#overlay-message')).toContainText('Six moles safely tucked away');
   await expect(page.locator('#score')).not.toHaveText('0');

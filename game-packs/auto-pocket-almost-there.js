@@ -7,7 +7,7 @@
     'Tap STOP when the moving clip is inside the glowing mark. The mark shrinks over five passes; three misses end the shift.'
   ],api=>{
     const {base,R,O,T,L}=api.art;
-    const targets=[{x:0.28,w:0.15},{x:0.68,w:0.115},{x:0.43,w:0.085},{x:0.78,w:0.065},{x:0.56,w:0.05}];
+    const targets=[{x:0.42,w:0.15},{x:0.68,w:0.115},{x:0.43,w:0.085},{x:0.78,w:0.065},{x:0.56,w:0.05}];
     const s=api.state;
     function stop(){
       if(s.ended||s.waiting)return;

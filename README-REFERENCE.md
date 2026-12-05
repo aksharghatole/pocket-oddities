@@ -62,7 +62,7 @@ On a fresh Linux machine, use `npx playwright install --with-deps chromium` if C
 
 - List the available tests with `npm run test:games:list`.
 - Run one test file on the 320-pixel profile with `npm run test:games -- tests/offline.spec.mjs --project=android-compact`.
-- Open the HTML report with `npx playwright show-report`. In GitHub Actions, download the `pocket-oddities-game-test-report` artifact for the HTML report, screenshots, and traces.
+- Open the HTML report with `npx playwright show-report`. GitHub Actions runs two shards per Android profile. Download the matching `pocket-oddities-game-test-report-<profile>-<shard>` artifact for its HTML report, screenshots, and traces.
 
 ## Publish for free with GitHub Pages
 

@@ -7,11 +7,16 @@ Pocket Oddities is a collection of original mini-games for quick breaks. Pick a 
 - Made for phones, and works on desktop too.
 - Play with touch, mouse, or keyboard, depending on the game.
 - Scores and progress stay on your device.
+- Open **Classics** for the original 20 games, or **Discover** for the full library.
 - Install it from your browser and play offline after the first visit.
 
 ### Story Worlds
 
-Try **Everything Is Wrong**, a six-chapter campaign with sequential unlocks, a strange narrative and a completion relic. Your existing arcade wins count toward its progress. All original games remain available in Discover.
+Escape a faulty terminal in **Everything Is Wrong**, investigate a gallery in **Museum After Midnight**, guide a rescue flight in **Pocket Cosmos**, revive a greenhouse in **The Impossible Garden**, or find daylight in **The Dark Below**. Chapters unlock in order, and existing arcade wins count toward each world’s completion relic. View your earned relics in the Cabinet. The individual games are also available in Discover.
+
+In Museum After Midnight, investigate the mosaics or the witness ledger in Chapter 2. Either route advances the story.
+
+Pocket Cosmos also has optional mastery times for each chapter. Personal bests from the arcade count toward them.
 
 ### Want to help or try the Android build?
 

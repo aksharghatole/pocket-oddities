@@ -55,9 +55,15 @@ This is a growing arcade, one app containing many original mini-games. Each new 
 
 ## Story Worlds — consolidation
 - [x] First narrative chapter shelf: Everything Is Wrong, using six existing games, sequential unlocks and a completion relic.
-- [ ] Add game-specific mastery, branching narrative, and persistent cross-world artifacts.
-- [ ] Develop Museum After Midnight, Pocket Cosmos, The Impossible Garden and The Dark Below.
-- [ ] Curate classic arcade titles without deleting or renumbering games.
+- [x] Collect Story World relics in the Cabinet. Saved wins and progress backups restore the collection.
+- [x] Pilot branching narrative in Museum After Midnight with two routes through Chapter 2.
+- [ ] Extend mastery and branching to other worlds.
+- [x] Museum After Midnight links four existing museum games into one story.
+- [x] Pocket Cosmos links four existing space games into a rescue flight.
+- [x] Pilot chapter-specific mastery times in Pocket Cosmos using saved personal bests.
+- [x] The Impossible Garden links four existing games into a greenhouse restoration story.
+- [x] The Dark Below links four existing games into an underground escape.
+- [x] The Classics shelf groups the original 20 games with their original numbers and saved progress.
 
 ## v2 — store-ready arcade
 - [ ] Signed Android AAB, permanently defined package ID and Play Console submission

@@ -28,7 +28,8 @@ let activeWorld=null;
 // Stable game titles are the bridge to the existing arcade saves and Cabinet.
 const WORLDS=[{id:'everything-is-wrong',title:'Everything Is Wrong',
   intro:'A faulty arcade terminal has locked you inside. Six tests stand between you and the exit. Trust nothing, especially the instructions.',
-  ending:'RELIC FOUND · The Unreliable Key. The terminal was testing itself all along.',
+  relic:'The Unreliable Key',
+    ending:'The terminal was testing itself all along.',
   chapters:[
     ['Wrong Answers Only','01 · The Entrance Exam','The terminal insists that every correct answer is a mistake.'],
     ['The Game Is Lying','02 · False Evidence','Its next diagnostic cannot tell the truth.'],
@@ -36,12 +37,65 @@ const WORLDS=[{id:'everything-is-wrong',title:'Everything Is Wrong',
     ['One Room, 100 Rules','04 · The Compliance Room','The rules change faster than the terminal can print them.'],
     ['The Clock Is Hungry','05 · Borrowed Time','The building is eating its own seconds. Feed the clock before it stops.'],
     ['The Other Cursor','06 · Your Replacement','Something has copied your movements. Escape your own echo.']
-  ]}];
-function worldChapterIndex(world,chapter){return info.findIndex(row=>row[0]===world.chapters[chapter]?.[0])}
-function worldCleared(world,chapter){const i=worldChapterIndex(world,chapter);return i>=0&&Boolean(beaten[progressKey(i)])}
+  ]},
+  {id:'museum-after-midnight',title:'Museum After Midnight',
+    intro:'The night guard has found a thumbprint inside a locked display case. Follow the trail through four galleries before the museum opens.',
+    relic:'The Night Seal',
+    ending:'The ghosts were returning a missing piece to the collection.',
+    branch:{
+      chapter:1,
+      alternate:['Archive Alibi','02 · The Witness Ledger','Compare the witness notes with the ledger to work out which report was changed.'],
+      clues:{
+        'Museum Restoration':'The cleaned mosaic bears the same mark as the empty frames in the west gallery.',
+        'Archive Alibi':'The corrected ledger places the night visitors in the west gallery.'
+      }
+    },
+    chapters:[
+      ['Pocket Museum of Misfits','01 · The Wrong Case','Find the objects the night visitors have moved.'],
+      ['Museum Restoration','02 · The Buried Mark','Brush the mosaics clean to uncover the mark that links the displays.'],
+      ['Gallery Night Shift','03 · The Empty Frames','Put the paintings back to reveal which gallery the visitors entered.'],
+      ['Ghost Gallery','04 · The Midnight Portraits','Photograph the ghosts and find out what they brought back.']
+    ]},
+  {id:'pocket-cosmos',title:'Pocket Cosmos',
+    intro:'An observatory has gone dark, and its crew has lost the star map home. Launch a rescue flight and rebuild their route.',
+    relic:'The Homeward Chart',
+    ending:'The observatory lights a path back to the crew.',
+    chapters:[
+      ['Airlock Attendant','01 · Departure Check','Seal the five hatches so the rescue ship can leave safely.',12],
+      ['Orbit Salvage','02 · The Debris Field','Recover the loose parts needed to power the observatory.',30],
+      ['Orbit Locksmith','03 · The Observatory Gate','Align the rings to open the gate and bring the telescope back online.',40],
+      ['Star Cartographer','04 · A Route Home','Trace the constellations that will guide the crew back.',16]
+    ]},
+  {id:'the-impossible-garden',title:'The Impossible Garden',
+    intro:'A single sprout has appeared in an abandoned greenhouse. Help it take root and bring the garden back into bloom.',
+    relic:'The Everlasting Seed',
+    ending:'The last flower leaves a seed for the next gardener.',
+    chapters:[
+      ['Seedling Shift','01 · The First Sprout','Keep the seedling healthy through six days of changing weather.'],
+      ['Cloud Shepherd','02 · A Drink for the Roots','Bring rain to the new flower beds while keeping the mushrooms dry.'],
+      ['Circuit Garden','03 · Light Under Glass','Reconnect the greenhouse circuits so the flowers have enough light to open.'],
+      ['Pocket Pollen Courier','04 · The Last Delivery','Guide a bee to the open blooms so the garden can seed itself.']
+    ]},
+  {id:'the-dark-below',title:'The Dark Below',
+    intro:'The lights go out as the floor gives way beneath you. Gather your gear and find a route back to daylight.',
+    relic:'The First Light',
+    ending:'Carry this lantern for the next traveler who loses their way.',
+    chapters:[
+      ['Pocket Blackout','01 · The Lights Go Out','Sweep the room with your flashlight and find the gear you dropped.'],
+      ['Lantern Logic','02 · The Signal Lamps','Light the old lanterns to reveal the entrance to the tunnels.'],
+      ['Invisible Maze','03 · The Vanishing Passage','Memorize the walls and find a way through the shifting passage.'],
+      ['Cave Listener','04 · An Echo of Daylight','Use the cavern echoes to find the last path to the surface.']
+    ]}];
+function worldGameIndex(name){return info.findIndex(row=>row[0]===name)}
+function worldGameCleared(name){const i=worldGameIndex(name);return i>=0&&Boolean(beaten[progressKey(i)])}
+function worldCleared(world,chapter){
+  return worldGameCleared(world.chapters[chapter][0])||
+    (world.branch?.chapter===chapter&&worldGameCleared(world.branch.alternate[0]));
+}
 function worldUnlocked(world,chapter){return world.chapters.slice(0,chapter).every((_,i)=>worldCleared(world,i))}
-function launchWorld(world,chapter){
-  const i=worldChapterIndex(world,chapter);
+function worldEnding(world){return 'RELIC FOUND · '+world.relic+'. '+world.ending}
+function launchWorld(world,chapter,name=world.chapters[chapter]?.[0]){
+  const i=worldGameIndex(name);
   if(i<0||!worldUnlocked(world,chapter))return;
   openGame(i,{id:world.id,chapter});
 }
@@ -55,20 +109,50 @@ function renderWorlds(grid){
     status.textContent=cleared+' / '+world.chapters.length+' chapters cleared';
     const progress=document.createElement('progress');progress.max=world.chapters.length;progress.value=cleared;progress.setAttribute('aria-label',world.title+' progress');
     const list=document.createElement('ol');list.className='world-chapters';
-    world.chapters.forEach(([name,label,story],i)=>{
+    let masteryTargets=0,mastered=0;
+    world.chapters.forEach((chapter,i)=>{
       const item=document.createElement('li');
-      const button=document.createElement('button');button.type='button';button.className='world-chapter';
-      button.disabled=worldChapterIndex(world,i)<0||!worldUnlocked(world,i);
-      button.setAttribute('aria-label','Play chapter '+(i+1)+': '+name);
-      const heading=document.createElement('strong');heading.textContent=label+' — '+name;
-      const desc=document.createElement('span');desc.textContent=story;
-      const state=document.createElement('small');state.textContent=worldCleared(world,i)?'Cleared · Replay':button.disabled?'Locked · Clear previous chapters':'Play chapter →';
-      button.append(heading,desc,state);button.onclick=()=>launchWorld(world,i);
-      item.appendChild(button);list.appendChild(item);
+      const branch=world.branch?.chapter===i?world.branch:null;
+      if(branch){
+        item.className='world-route-options';
+        const prompt=document.createElement('p');prompt.className='world-route-prompt';
+        prompt.id='world-route-'+world.id;prompt.tabIndex=-1;
+        prompt.textContent='Chapter '+(i+1)+' · Choose one route';
+        item.append(prompt);
+      }
+      const unlocked=worldUnlocked(world,i);
+      for(const [name,label,story,targetSeconds] of branch?[chapter,branch.alternate]:[chapter]){
+        const button=document.createElement('button');button.type='button';button.className='world-chapter';
+        button.disabled=worldGameIndex(name)<0||!unlocked;
+        button.setAttribute('aria-label','Play chapter '+(i+1)+': '+name);
+        const heading=document.createElement('strong');heading.textContent=label+' — '+name;
+        const desc=document.createElement('span');desc.textContent=story;
+        const state=document.createElement('small');state.textContent=worldGameCleared(name)?'Cleared · Replay':button.disabled?'Locked · Clear previous chapters':'Play chapter →';
+        button.append(heading,desc,state);
+        if(targetSeconds){
+          masteryTargets++;
+          const best=Number(fastestClears[name]?.seconds);
+          const hasClear=worldGameCleared(name)&&Number.isFinite(best)&&best>0;
+          const met=hasClear&&best<=targetSeconds;
+          if(met)mastered++;
+          const mastery=document.createElement('span');mastery.className='world-mastery-target';
+          mastery.textContent='Mastery: clear in '+targetSeconds+'s or less'
+            +(hasClear?' · Best: '+best+'s':'')+(met?' · Met':'');
+          button.append(mastery);
+        }
+        button.onclick=()=>launchWorld(world,i,name);
+        item.append(button);
+      }
+      list.append(item);
     });
     card.append(title,intro,status,progress,list);
-    if(cleared===world.chapters.length){const ending=document.createElement('p');ending.className='world-ending';ending.textContent=world.ending;card.appendChild(ending)}
+    if(cleared===world.chapters.length){const ending=document.createElement('p');ending.className='world-ending';ending.textContent=worldEnding(world);card.appendChild(ending)}
     grid.appendChild(card);
+    if(masteryTargets){
+      const mastery=document.createElement('p');mastery.className='world-mastery-status';
+      mastery.textContent=mastered+' / '+masteryTargets+' mastery targets met';
+      list.before(mastery);
+    }
   }
 }
 function updateWorldOutcome(win){
@@ -76,16 +160,25 @@ function updateWorldOutcome(win){
   const world=WORLDS.find(w=>w.id===activeWorld.id);
   if(!world)return;
   const next=$('world-next');
-  next.textContent=activeWorld.chapter+1<world.chapters.length?'Continue story →':'Return to world →';
+  const nextChapter=activeWorld.chapter+1;
+  const choosingRoute=world.branch?.chapter===nextChapter;
+  next.textContent=choosingRoute?'Choose a route →':nextChapter<world.chapters.length?'Continue story →':'Return to world →';
   next.classList.remove('hidden');
-  if(activeWorld.chapter+1===world.chapters.length&&world.chapters.every((_,i)=>worldCleared(world,i))){
-    $('overlay-message').textContent+=' '+world.ending;
+  if(world.branch?.chapter===activeWorld.chapter){
+    $('overlay-message').textContent+=' '+world.branch.clues[info[idx][0]];
+  }
+  if(nextChapter===world.chapters.length&&worldUnlocked(world,world.chapters.length)){
+    $('overlay-message').textContent+=' '+worldEnding(world);
   }
 }
 $('world-next').onclick=()=>{
   if(!activeWorld||!m?.ended||!m.win)return;
   const world=WORLDS.find(w=>w.id===activeWorld.id),next=activeWorld.chapter+1;
-  if(world&&next<world.chapters.length)launchWorld(world,next);else showHome();
+  if(world?.branch?.chapter===next){
+    showHome();
+    $('world-route-'+world.id)?.focus();
+  }else if(world&&next<world.chapters.length)launchWorld(world,next);
+  else showHome();
 };
 const QUICK_PLAY_NAMES=new Set(['The Button Has Feelings','You Are the Notification',"Don't Wake the Planet",'One Finger Orchestra','Wrong Answers Only','One Minute Villain']);
 let dailyRecords=storeGet('oddities-daily-records',{});
@@ -231,6 +324,7 @@ const info=[
 ['One Minute Villain','strategy','🦹','Create mischief without getting caught.','Build chaos while keeping your heat down.']
 ];
 const games=[];
+const classicGameCount=info.length;
 const progressKeys=new Map();
 const progressKey=index=>progressKeys.get(index)??String(index);
 function define(def){games.push(def)}
@@ -254,6 +348,12 @@ window.PocketOddities=Object.freeze({
     window.dispatchEvent(new CustomEvent('oddities:catalog'));
   },
   get count(){return info.length},
+  get worldRelics(){
+    return WORLDS.map(world=>({
+      title:world.title,
+      relic:worldUnlocked(world,world.chapters.length)?world.relic:null
+    }));
+  },
   get catalog(){return info.map(([name,category],index)=>({name,category,progressKey:progressKey(index)}));}
 });
 function finish(win,message=''){if(!m||m.ended)return;m.ended=true;m.win=win;if(win){beaten[progressKey(idx)]=true;storeSet('oddities-wins',beaten);beep(750);vibrate(HAPTIC_FEEDBACK.win);const title=info[idx]?.[0],seconds=Number(m.elapsed)||0,previous=fastestClears[title];if(title&&seconds>0&&(!previous||!Number.isFinite(Number(previous.seconds))||seconds<Number(previous.seconds))){fastestClears[title]={seconds:Number(seconds.toFixed(3)),score:m.score,date:new Date().toISOString().slice(0,10)};storeSet('oddities-fastest-clears',fastestClears)}}else{beep(170);vibrate(HAPTIC_FEEDBACK.loss)}if(m.score>(highs[progressKey(idx)]||0)){highs[progressKey(idx)]=m.score;storeSet('oddities-highs',highs)}$('overlay-icon').textContent=win?'✦':'☄';$('overlay-title').textContent=win?'You did it!':'Round over';$('overlay-message').textContent=message|| (win?'Another strange victory for your collection.':'Try again — every oddity takes practice.');$('game-overlay').classList.remove('hidden');refreshHud();renderHome();updateWorldOutcome(win);window.dispatchEvent(new CustomEvent('oddities:game-finish',{detail:{name:info[idx]?.[0],category:info[idx]?.[1],index:idx,won:!!win,score:m.score,elapsed:m.elapsed}}))}
@@ -262,6 +362,13 @@ function refreshHud(){$('score').textContent=m?m.score:0;$('clock').textContent=
 function openGame(i,world=null){activeWorld=world;$('world-next').classList.add('hidden');$('next-btn').hidden=Boolean(world);cancelDailyAdvance();$('rush-next').classList.add('hidden');$('restart-btn').hidden=false;idx=i;game=games[i];recentlyPlayed=[info[i][0],...recentlyPlayed.filter(name=>name!==info[i][0])].slice(0,12);storeSet('oddities-recent',recentlyPlayed);m={score:0,t:null,level:1,ended:false,elapsed:0};$('home-screen').classList.add('hidden');$('play-screen').classList.remove('hidden');$('game-overlay').classList.add('hidden');$('game-title').textContent=info[i][0];$('game-category').textContent=world?WORLDS.find(w=>w.id===world.id).title.toUpperCase()+' · CHAPTER '+(world.chapter+1):info[i][1].toUpperCase()+' · MINI GAME '+String(i+1).padStart(2,'0');$('game-description').textContent=info[i][3];$('instruction').textContent=info[i][4];controls([]);game.init();refreshHud();window.scrollTo({top:0,behavior:'instant'});window.dispatchEvent(new CustomEvent('oddities:game-start',{detail:{name:info[i][0],category:info[i][1],index:i}}))}
 function showHome(){activeWorld=null;cancelDailyAdvance();game=null;m=null;idx=-1;$('play-screen').classList.add('hidden');$('home-screen').classList.remove('hidden');renderHome();window.scrollTo({top:0,behavior:'instant'})}
 function act(action){if(!m||m.ended)return;game.action?.(action)}
+const roundOverlay=$('game-overlay');
+let pointerStartedOnArena=false;
+C.parentElement.addEventListener('pointerdown',event=>{pointerStartedOnArena=event.target===C},true);
+roundOverlay.addEventListener('click',event=>{
+  // A canvas tap may reveal the overlay before the browser dispatches its click.
+  if(event.detail&&pointerStartedOnArena)event.stopPropagation();
+},true);
 function point(e){const b=C.getBoundingClientRect();return{x:(e.clientX-b.left)*W/b.width,y:(e.clientY-b.top)*H/b.height}}
 C.addEventListener('pointerdown',e=>{if(!m||m.ended)return;e.preventDefault();C.setPointerCapture?.(e.pointerId);const p=point(e);game.down?.(p.x,p.y);game.tap?.(p.x,p.y)});
 C.addEventListener('pointermove',e=>{if(!m||m.ended||!(e.buttons||e.pointerType==='touch'))return;e.preventDefault();const p=point(e);game.move?.(p.x,p.y)});
@@ -281,7 +388,8 @@ function renderHome(filter='all'){
   const grid=$('game-grid');
   const selected=document.querySelector('.filter.active')?.dataset.filter||filter;
   const term=$('game-search').value.trim().toLowerCase();
-  let catalog=info.map(([name,category,emoji,desc],i)=>({name,category,emoji,desc,index:i}));
+  const shelfGames=libraryView==='classics'?info.slice(0,classicGameCount):info;
+  let catalog=shelfGames.map(([name,category,emoji,desc],i)=>({name,category,emoji,desc,index:i}));
   if(libraryView==='quick')catalog=catalog.filter(item=>QUICK_PLAY_NAMES.has(item.name));
   if(libraryView==='speedrun')catalog.sort((a,b)=>{const at=Number(fastestClears[a.name]?.seconds),bt=Number(fastestClears[b.name]?.seconds);const av=Number.isFinite(at)&&at>0?at:Infinity,bv=Number.isFinite(bt)&&bt>0?bt:Infinity;return av-bv||a.name.localeCompare(b.name)});
   if(libraryView==='completed')catalog=catalog.filter(item=>Boolean(beaten[progressKey(item.index)]));
@@ -306,10 +414,10 @@ function renderHome(filter='all'){
     favorite.onclick=event=>{event.stopPropagation();favorites=favorites.includes(name)?favorites.filter(item=>item!==name):[...favorites,name];storeSet('oddities-favorites',favorites);renderHome()};
     card.append(launch,favorite);grid.appendChild(card);
   });
-  $('completion').textContent=libraryView==='speedrun'?Object.keys(fastestClears).filter(name=>Number(fastestClears[name]?.seconds)>0).length+' personal bests':libraryView==='completed'?catalog.length+' completed games':libraryView==='unfinished'?catalog.length+' games to discover':info.filter((_,index)=>beaten[progressKey(index)]).length+' / '+info.length+' beaten';
+  $('completion').textContent=libraryView==='speedrun'?Object.keys(fastestClears).filter(name=>Number(fastestClears[name]?.seconds)>0).length+' personal bests':libraryView==='completed'?catalog.length+' completed games':libraryView==='unfinished'?catalog.length+' games to discover':shelfGames.filter((_,index)=>beaten[progressKey(index)]).length+' / '+shelfGames.length+' beaten';
   $('game-count-tagline').textContent=info.length+' tiny strange worlds';$('hero-count').textContent=info.length;
-  $('hero-game-count').textContent='✦ '+info.length+' playable games';$('all-filter').textContent='All '+info.length;
-  const heading=libraryView==='worlds'?'Story Worlds':libraryView==='quick'?'Quick Play':libraryView==='speedrun'?'Speedruns':libraryView==='completed'?'Completed':libraryView==='unfinished'?'Unfinished':libraryView==='recent'?'Recently Played':libraryView==='favorites'?'Favorites':libraryView==='daily'?'Daily Rush':'The collection';
+  $('hero-game-count').textContent='✦ '+info.length+' playable games';$('all-filter').textContent='All '+shelfGames.length;
+  const heading=libraryView==='worlds'?'Story Worlds':libraryView==='classics'?'Classics':libraryView==='quick'?'Quick Play':libraryView==='speedrun'?'Speedruns':libraryView==='completed'?'Completed':libraryView==='unfinished'?'Unfinished':libraryView==='recent'?'Recently Played':libraryView==='favorites'?'Favorites':libraryView==='daily'?'Daily Rush':'The collection';
   document.querySelector('.section-heading h2').textContent=heading;
   document.title='Pocket Oddities · '+info.length+' Mini-Games';
   if(!grid.children.length){const p=document.createElement('p');p.className='no-results';p.textContent=libraryView==='recent'?'Games you play will appear here.':libraryView==='favorites'?'Tap ☆ on a game to save it here.':libraryView==='completed'?'Beat a game and it will be saved here.':libraryView==='unfinished'?'You have cleared every game in the collection!':'No games match your search. Try another name or category.';grid.appendChild(p)}

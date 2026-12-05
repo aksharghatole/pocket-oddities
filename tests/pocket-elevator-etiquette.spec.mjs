@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test';
 async function start(page){
   await page.goto('/');
   await page.getByRole('searchbox',{name:'Search games'}).fill('Pocket Elevator Etiquette');
-  await page.getByRole('button',{name:'Play Pocket Elevator Etiquette'}).tap();
+  await page.getByRole('button',{name:'Play Pocket Elevator Etiquette',exact:true}).tap();
   await expect(page.locator('#game-title')).toHaveText('Pocket Elevator Etiquette');
   await expect(page.locator('#clock')).toHaveText('80s');
 }
@@ -24,6 +24,8 @@ test('deliver all four riders with Android touch controls',async({page})=>{
 });
 test('three wrong stops end the shift and restart',async({page})=>{
   await start(page);
+  // Floor zero is the first pickup, so move away before deliberately missing.
+  await page.getByRole('button',{name:'UP',exact:true}).tap();
   for(let i=0;i<3;i++) await page.getByRole('button',{name:'DOORS',exact:true}).tap();
   await expect(page.locator('#overlay-title')).toHaveText('Round over');
   await expect(page.locator('#overlay-message')).toContainText('Three empty stops');

@@ -21,7 +21,9 @@ async function tapNode(page,box,node) {
 
 test('trace all four constellations with Android touch',async({page})=>{
   await start(page);
-  const canvas=page.locator('#arena'),box=await canvas.boundingBox();
+  const canvas=page.locator('#arena');
+  await canvas.scrollIntoViewIfNeeded();
+  const box=await canvas.boundingBox();
   expect(box).not.toBeNull();
   for(const map of maps) {
     for(const nodeIndex of map.route.slice(1)) await tapNode(page,box,map.nodes[nodeIndex]);
@@ -33,7 +35,9 @@ test('trace all four constellations with Android touch',async({page})=>{
 
 test('three reused bridges fail; reset starts a clean map',async({page})=>{
   await start(page);
-  const canvas=page.locator('#arena'),box=await canvas.boundingBox(),nodes=maps[0].nodes;
+  const canvas=page.locator('#arena');
+  await canvas.scrollIntoViewIfNeeded();
+  const box=await canvas.boundingBox(),nodes=maps[0].nodes;
   for(let i=0;i<3;i++) {
     await tapNode(page,box,nodes[1]);
     await tapNode(page,box,nodes[0]);

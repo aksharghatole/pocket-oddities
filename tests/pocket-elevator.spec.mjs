@@ -5,7 +5,7 @@ test('Pocket Elevator launches and accepts touch and floor-button dispatch',asyn
   page.on('pageerror',error=>errors.push(error.message));
   await page.goto('/');
   await page.getByRole('searchbox',{name:'Search games'}).fill('Pocket Elevator');
-  await page.getByRole('button',{name:'Play Pocket Elevator'}).click();
+  await page.getByRole('button',{name:'Play Pocket Elevator',exact:true}).click();
   await expect(page.locator('#game-title')).toHaveText('Pocket Elevator');
   await expect(page.locator('#instruction')).toContainText('Deliver 8 passengers');
   await page.getByRole('button',{name:'Floor 3'}).click();

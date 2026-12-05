@@ -15,8 +15,7 @@
     const sequence=[
       {hole:4,mole:true},{hole:1,mole:false},{hole:0,mole:true},
       {hole:8,mole:true},{hole:2,mole:false},{hole:5,mole:true},
-      {hole:7,mole:true},{hole:6,mole:true},
-      {hole:1,mole:true}
+      {hole:7,mole:true},{hole:6,mole:true}
     ];
     const goal=6, missLimit=3;
     return {

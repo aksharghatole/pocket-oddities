@@ -25,7 +25,7 @@
       return {
         init() {
           const s=api.state;
-          s.t=20;s.heat=46;s.smoke=0;s.puffs=0;s.survived=0;s.note='A gentle puff when it starts to fade.';
+          s.t=12;s.heat=46;s.smoke=0;s.puffs=0;s.survived=0;s.note='A gentle puff when it starts to fade.';
           api.controls([['BELLOWS','puff',true]]);
         },
         action(name) { if(name==='puff')puff(); },
@@ -39,7 +39,7 @@
             api.finish(false,'The night wind stole the last spark.');
             return;
           }
-          if(s.survived>=20)api.finish(true,'Dawn! The little stove is still glowing.');
+          if(s.survived>=12)api.finish(true,'Dawn! The little stove is still glowing.');
         },
         timeout(){if(!api.state.ended)api.finish(true,'Dawn! The little stove is still glowing.');},
         draw() {
@@ -47,7 +47,7 @@
           const warm=s.heat>72?'#ff745f':s.heat>42?'#ffc56d':'#93c7dd';
           base('#171a31');
           T('POCKET EMBERKEEPER',180,35,20,'#ffddb0');
-          T('NIGHT '+Math.min(20,Math.floor(s.survived))+' / 20',180,66,13,'#c5d1ea');
+          T('NIGHT '+Math.min(12,Math.floor(s.survived))+' / 12',180,66,13,'#c5d1ea');
           T('SMOKY BLASTS '+s.smoke+' / 3',180,89,12,'#ffaaa0');
           R(38,110,284,230,'#2b304b',22);
           R(57,130,246,95,'#191d34',15);

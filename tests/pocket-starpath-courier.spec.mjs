@@ -46,5 +46,5 @@ test('three reused bridges fail; reset starts a clean map',async({page})=>{
   await page.getByRole('button',{name:'RESET ROUTE',exact:true}).tap();
   await tapNode(page,box,nodes[3]);
   await expect(page.locator('#score')).toHaveText('0');
-  await expect(page.locator('#overlay-title')).toHaveText('');
+  await expect(page.locator('#game-overlay')).toBeHidden();
 });

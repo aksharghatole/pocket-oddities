@@ -4,7 +4,7 @@
 api=>{
  const{base,R,O,S,L,T}=api.art;
  const notes=[0,1,1,0,1,0];
- const firstBeat=1.1,interval=1.5,windowSize=.56;
+ const firstBeat=1.1,interval=1.5,windowSize=.8;
  function beatTime(step){return firstBeat+step*interval;}
  function markMiss(s,message){
   s.misses++;s.chain=0;s.note=message;

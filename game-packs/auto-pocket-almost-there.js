@@ -8,7 +8,6 @@
   ],api=>{
     const {base,R,O,T,L}=api.art;
     const targets=[{x:0.42,w:0.15},{x:0.68,w:0.115},{x:0.43,w:0.085},{x:0.78,w:0.065},{x:0.56,w:0.05}];
-    const s=api.state;
     function stop(){
       if(s.ended||s.waiting)return;
       const target=targets[s.pass];
@@ -25,11 +24,13 @@
     }
     return{
       init(){
+        const s=api.state;
         Object.assign(s,{t:50,pass:0,misses:0,position:0.05,direction:1,waiting:false,message:'Tap STOP only inside the mark.'});
         api.controls([['STOP','stop',true]]);
       },
       action(name){if(name==='stop')stop();},
       update(dt){
+        const s=api.state;
         if(s.ended||s.waiting)return;
         const target=targets[s.pass];
         s.position+=s.direction*dt*(0.52+s.pass*0.12);
@@ -39,6 +40,7 @@
       },
       timeout(){if(!s.ended)api.finish(false,'The paperclip rolled off the desk.');},
       draw(){
+        const s=api.state;
         const target=targets[Math.min(s.pass,targets.length-1)];
         base('#e8dfca');
         T('POCKET ALMOST THERE',180,34,18,'#29282c');

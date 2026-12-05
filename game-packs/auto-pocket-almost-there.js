@@ -9,6 +9,7 @@
     const {base,R,O,T,L}=api.art;
     const targets=[{x:0.42,w:0.15},{x:0.68,w:0.115},{x:0.43,w:0.085},{x:0.78,w:0.065},{x:0.56,w:0.05}];
     function stop(){
+      const s=api.state;
       if(s.ended||s.waiting)return;
       const target=targets[s.pass];
       if(Math.abs(s.position-target.x)<=target.w/2){

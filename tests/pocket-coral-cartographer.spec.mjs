@@ -27,8 +27,7 @@ test('maps four landmarks with thumb-friendly directional controls', async ({ pa
 test('three dark-coral bumps end the survey and restart returns to the diver', async ({ page }) => {
   await start(page);
   await swim(page, 'east');
-  await swim(page, 'south');
-  await swim(page, 'east');
+  await swim(page, 'east', 3);
   await expect(page.locator('#overlay-title')).toHaveText('Round over');
   await page.locator('#restart-btn').tap();
   await expect(page.locator('#score')).toHaveText('0');

@@ -19,7 +19,7 @@
         {letter:'E',treat:'ECLAIR',dots:[1,5]}
       ];
       const centers=[[139,190],[221,190],[139,251],[221,251],[139,312],[221,312]];
-      const labels=['1','4','2','5','3','6'];
+      const dotNumbers=[1,4,2,5,3,6];
       function sameCell(a,b){
         return a.length===b.length && a.every((dot,index)=>dot===b[index]);
       }
@@ -36,13 +36,13 @@
           if(m.locked||m.level>=cells.length)return;
           const dot=centers.findIndex(([cx,cy])=>Math.abs(cx-x)<=35&&Math.abs(cy-y)<=26);
           if(dot<0)return;
-          const number=dot+1;
+          const number=dotNumbers[dot];
           m.selected.includes(number)
             ? m.selected.splice(m.selected.indexOf(number),1)
             : m.selected.push(number);
           m.selected.sort((a,b)=>a-b);
           m.note=m.selected.length?'Dough dots: '+m.selected.join(', '):'Cell cleared. Tap the Braille dots.';
-          api.beep(390+dot*45);
+          api.beep(390+number*45);
         },
         action(name){
           const m=api.state;
@@ -79,10 +79,10 @@
           T(recipe.treat,180,127,20,U.white);
           T('LETTER  '+recipe.letter,180,167,15,U.yellow);
           centers.forEach(([x,y],i)=>{
-            const number=i+1,active=m.selected.includes(number);
+            const active=m.selected.includes(dotNumbers[i]);
             O(x,y,25,active?'#ffbe70':'#6c536e');
             S(x,y,25,active?'#fff2cf':'#ac91ad',3);
-            T(labels[i],x,y+1,15,active?'#35253a':'#fff4df');
+            T(String(dotNumbers[i]),x,y+1,15,active?'#35253a':'#fff4df');
           });
           T('BRAILLE CELL · DOTS 1–3 LEFT, 4–6 RIGHT',180,354,10,U.muted);
           R(31,369,298,40,'#3c2b40',12);

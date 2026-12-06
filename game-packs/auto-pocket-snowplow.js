@@ -12,7 +12,7 @@
       ];
       const dirs={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]};
       function start(m,level){
-        const b=boards[level];m.level=level;m.p=[...b.p];m.ball=[...b.b];m.goal=[...b.g];m.walls=b.walls.map(([x,y])=>x+','+y);m.moves=0;m.note='Push the snowball to the blue drain.';
+        const b=boards[level];m.level=level+1;m.p=[...b.p];m.ball=[...b.b];m.goal=[...b.g];m.walls=b.walls.map(([x,y])=>x+','+y);m.moves=0;m.note='Push the snowball to the blue drain.';
       }
       function move(m,dir){
         if(m.ended)return;
@@ -25,8 +25,8 @@
         }
         m.p=[nx,ny];m.moves++;api.beep(240+dir.length*35);
         if(m.ball[0]===m.goal[0]&&m.ball[1]===m.goal[1]){
-          if(m.level===2){api.addScore(Math.max(50,110-m.moves));api.finish(true,'All three drains are clear. The pass is open!');}
-          else {start(m,m.level+1);m.note='Pass '+(m.level+1)+' cleared. New drift ahead.';}
+          if(m.level===3){api.addScore(Math.max(50,110-m.moves));api.finish(true,'All three drains are clear. The pass is open!');}
+          else {start(m,m.level);m.note='Pass '+(m.level+1)+' cleared. New drift ahead.';}
         }
       }
       return {
@@ -43,7 +43,7 @@
         draw(){
           const m=api.state;base('#172532');
           T('POCKET SNOWPLOW',180,34,20,U.white);
-          T('PASS '+(m.level+1)+' / 3  ·  STEPS '+m.moves,180,62,13,U.mint);
+          T('PASS '+m.level+' / 3  ·  STEPS '+m.moves,180,62,13,U.mint);
           for(let y=0;y<6;y++)for(let x=0;x<6;x++){
             const px=30+x*50,py=95+y*50,key=x+','+y;
             R(px+2,py+2,46,46,m.walls.includes(key)?'#344b59':'#dce9e8',7);

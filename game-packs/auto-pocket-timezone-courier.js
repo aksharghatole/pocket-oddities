@@ -19,7 +19,7 @@
           {city:'DENVER',time:'07:45',offset:-360,label:'UTC−06:00'}
         ],
         [
-          {city:'AUCKLAND',time:'01:05',offset:780,label:'UTC+13:00'},
+          {city:'AUCKLAND',time:'14:05',offset:780,label:'UTC+13:00'},
           {city:'LISBON',time:'11:50',offset:0,label:'UTC+00:00'},
           {city:'LOS ANGELES',time:'04:30',offset:-480,label:'UTC−08:00'},
           {city:'KATHMANDU',time:'18:20',offset:345,label:'UTC+05:45'}

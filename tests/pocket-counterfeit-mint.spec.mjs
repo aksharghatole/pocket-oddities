@@ -43,7 +43,7 @@ test('Pocket Counterfeit Mint rejects unbalanced pans and ends after two wrong g
   await press(page,'PAN LEFT');await touchCoin(page,0);
   await press(page,'PAN RIGHT');await touchCoin(page,1);
   await press(page,'WEIGH');
-  await expect(page.locator('#game-canvas')).toBeVisible();
+  await expect(page.locator('#arena')).toBeVisible();
   await expect(page.locator('#game-overlay')).toBeHidden();
 
   await press(page,'GUESS');await touchCoin(page,0);await press(page,'CHECK');

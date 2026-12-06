@@ -103,7 +103,7 @@
 
           R(27,406,306,31,'#283a41',8);
           T(s.note,180,426,9,'#e7e4d7');
-          T('A third waiting ticket overwhelms its window.',180,456,10,'#a9d8c8');
+          T('A third waiting ticket overwhelms its window.',180,444,10,'#a9d8c8');
         }
       };
     }

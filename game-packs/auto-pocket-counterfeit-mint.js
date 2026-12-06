@@ -32,7 +32,7 @@
       return {
         init(){
           const m=api.state;
-          m.t=100;m.left=[];m.right=[];m.mode='weigh';m.weighs=0;
+          m.t=100;m.left=[];m.right=[];m.mode='left';m.weighs=0;
           m.misses=0;m.guess=-1;m.note='Select a pan, then place equal groups.';
           api.controls([['PAN LEFT','left',true],['PAN RIGHT','right',true],['WEIGH','weigh',true],['GUESS','guess',true],['CHECK','check',true]]);
         },
@@ -47,6 +47,7 @@
             m.note='Tap the coin you suspect, then CHECK.';
           }else if(name==='weigh'){
             if(m.mode==='guess')return;
+            if(m.weighs>=3){m.note='Three weighings used. Make your guess now.';return;}
             if(!m.left.length||m.left.length!==m.right.length){
               m.note='Both pans need the same non-zero number of coins.';return;
             }

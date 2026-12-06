@@ -19,10 +19,10 @@ window.PocketOddities.register([
     {x:302,y:296,dx:11,dy:7},
     {x:204,y:116,dx:-9,dy:-12}
   ];
-  const s=api.state;
-  function movePin(){s.pin=(s.pin+1)%pins.length;s.note='The pin moved. Ignore the halo.'}
+  const state=()=>api.state;
+  function movePin(){const s=state();s.pin=(s.pin+1)%pins.length}
   function strike(x,y){
-    if(s.ended)return;
+    const s=state();if(!s||s.ended)return;
     const pin=pins[s.pin];
     const dx=x-pin.x,dy=y-pin.y;
     if(dx*dx+dy*dy<=64){
@@ -36,10 +36,11 @@ window.PocketOddities.register([
     movePin();
   }
   return{
-    init(){s.t=38;s.pin=0;s.hits=0;s.misses=0;s.note='Tap the tiny pin. Not the ring.';api.controls([]);},
+    init(){const s=state();s.t=38;s.pin=0;s.hits=0;s.misses=0;s.note='Tap the tiny pin. Not the ring.';api.controls([]);},
     tap(x,y){strike(x,y);},
     timeout(){api.finish(false,'The pin got away before eight clean hits.');},
     draw(){
+      const s=state();if(!s)return;
       base('#111728');
       for(let y=106;y<420;y+=52)for(let x=26;x<350;x+=54)O(x+((y/52|0)%2)*20,y,1,'#53617a55');
       R(18,25,324,53,'#202a40',13);

@@ -54,7 +54,7 @@
           T('TABLE '+(m.round+1)+' / 3  ·  PLACE '+(m.seated.length+1)+' / 4',180,64,12,U.mint);
           table.clues.forEach((clue,i)=>T(clue,180,106+i*24,12,i===0?U.yellow:U.white));
           O(180,268,75,'#354256');O(180,268,51,'#273349');O(180,268,6,'#e4c78a');
-          const seats=[[180,205],[248,268],[180,331],[112,268]];
+          const seats=[[180,205],[248,268],[180,323],[112,268]];
           seats.forEach(([x,y],i)=>{
             const guest=m.seated[i],filled=guest!==undefined;
             O(x,y,24,filled?colors[guest]:'#526078');
@@ -66,7 +66,6 @@
             R(x,382,70,42,used?'#354b4c':'#39445b',8);
             T(used?'✓':name,x+35,403,used?14:10,used?U.mint:U.white);
           });
-          T(m.note,180,350,10,U.muted);
           T('WRONG SEATS: '+m.mistakes+' / 3',180,442,11,m.mistakes?U.yellow:U.muted);
         }
       };

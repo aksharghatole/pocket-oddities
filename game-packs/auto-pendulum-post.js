@@ -1,61 +1,57 @@
-/* Pendulum Post — time a swinging parcel release to land on each moving dock. */
+/* Pendulum Post — release each letter as the swinging bob passes the lit mailbox. */
 (() => {
   'use strict';
   window.PocketOddities.register(
-    ['Pendulum Post','reflex','📦','Release a swinging parcel when its shadow lines up with the dock.','The parcel swings left and right. Tap RELEASE PARCEL when the bright target marker lines up with the pendulum. Make three deliveries; three missed releases end the shift.'],
-    api => {
-      const {base,R,O,L,T}=api.art;
-      const targets=[0.54,-0.47,0.72], pivot={x:180,y:139}, length=143;
-      function release(){
-        const s=api.state;
-        if(s.ended||s.pending)return;
-        const angle=Math.sin(s.elapsed*(2.5+s.level*0.16))*0.82;
-        if(Math.abs(angle-targets[s.level-1])<0.19){
-          api.beep(760);api.addScore(120+s.misses*20);
-          if(s.level===targets.length){
-            s.pending=true;
-            setTimeout(()=>{if(api.state===s&&!s.ended&&s.pending)api.finish(true,'Three parcels landed safely on the docks!');},180);
-          }else{
-            s.level++;s.note='Nice landing! Watch for the next dock.';s.pending=true;
-            setTimeout(()=>{if(api.state===s&&!s.ended)s.pending=false;},500);
-          }
-        }else{
-          s.misses++;api.beep(180);
-          s.note='Missed the dock · '+Math.max(0,3-s.misses)+' tries left.';
-          if(s.misses>=3)api.finish(false,'The parcels missed too many docks. Watch the target marker and release again.');
-        }
+    ['Pendulum Post','reflex','📮','A tiny post office has one swinging pendulum and a stack of letters. Time each release as the bob crosses the glowing mailbox.','Tap anywhere to release a letter when the swinging bob is near the lit mailbox. Mail eight letters. Three misses in a row end the shift; every successful delivery resets your streak of misses.'],
+    api=>{
+      const {base,R,O,S,L,T}=api.art,U=api.colors;
+      const goals=[-.52,.52,-.52,.52,-.52,.52,-.52,.52];
+      const targetWindow=.56;
+      function angleAt(seconds){return Math.sin(seconds*1.7)*.92;}
+      function finishShift(m){
+        if(m.delivered>=8)api.finish(true,'Eight letters landed safely in the glowing mail slots. The night shift is saved!');
+        else if(m.misses>=3)api.finish(false,'Three letters in a row missed their slots. The postmaster sent you home.');
       }
       return {
-        init(){
-          const s=api.state;s.level=1;s.t=90;s.misses=0;s.pending=false;s.note='Wait for the gold marker.';
-          api.controls([['RELEASE PARCEL','release',true]]);
+        init(){const m=api.state;m.t=50;m.delivered=0;m.misses=0;m.note='Wait for the bob to cross the lit slot.';m.angle=0;m.flash=0;m.lastHit=false;},
+        tap(){
+          const m=api.state;
+          if(m.ended)return;
+          m.angle=angleAt(m.elapsed);
+          const target=goals[m.delivered];
+          if(Math.abs(m.angle-target)<=targetWindow){
+            m.delivered++;m.misses=0;m.lastHit=true;m.flash=.45;m.note='DELIVERED! The next slot is across the room.';api.addScore(10);api.beep(610);
+          }else{
+            m.misses++;m.lastHit=false;m.flash=.45;m.note='Missed. Let the bob swing back toward the light.';api.beep(170);
+          }
+          finishShift(m);
         },
-        action(name){if(name==='release')release();},
-        tap(){release();},
-        timeout(){const s=api.state;if(!s.ended&&!s.pending)api.finish(false,'The delivery shift ended before all three parcels landed.');},
+        timeout(){api.finish(false,'The night shift ended before all eight letters were delivered.');},
+        update(dt){const m=api.state;m.angle=angleAt(m.elapsed);m.flash=Math.max(0,m.flash-dt);},
         draw(){
-          const s=api.state;
-          const angle=Math.sin(s.elapsed*(2.5+s.level*0.16))*0.82;
-          const target=targets[s.level-1];
-          const end={x:pivot.x+Math.sin(angle)*length,y:pivot.y+Math.cos(angle)*length};
-          const mark={x:pivot.x+Math.sin(target)*length,y:pivot.y+Math.cos(target)*length};
-          base('#17213b');
-          T('PENDULUM POST',180,30,24,'#f4ead0');
-          T('DELIVERY '+s.level+'/3',180,61,14,'#91e0d0');
-          T('MISSED '+s.misses+'/3',180,84,11,'#ffb5a5');
-          R(31,100,298,286,'#202e4b',18);
-          L(52,344,308,344,'#778aa7',4);
-          for(let i=0;i<3;i++)R(82+i*98,333,72,11,i===s.level-1?'#f4c96b':'#3c4c68',6);
-          L(pivot.x,pivot.y,mark.x,mark.y,'#f4c96b',2);
-          O(mark.x,mark.y,8,'#f4c96b');
-          O(mark.x,mark.y,15,'rgba(244,201,107,.22)');
-          L(pivot.x,pivot.y,end.x,end.y,'#d7e4f0',4);
-          O(end.x,end.y,22,'#dfb879');
-          R(end.x-18,end.y-16,36,32,'#d9ad72',5);
-          L(end.x-10,end.y-6,end.x+10,end.y-6,'#76563e',2);
-          O(pivot.x,pivot.y,9,'#f7e4b0');
-          T(s.note,180,411,11,'#ffffff');
-          T('GOLD = LANDING WINDOW',180,438,10,'#a9b8d1');
+          const m=api.state;
+          base('#171b32');
+          T('PENDULUM POST',180,31,20,U.white);
+          if(m.delivered>=8){T('NIGHT SHIFT COMPLETE',180,65,14,U.mint);T('8 / 8 LETTERS DELIVERED',180,92,13,U.yellow);return;}
+          T('LETTERS '+m.delivered+' / 8',180,63,13,U.mint);
+          T('MISSES IN A ROW '+m.misses+' / 3',180,86,11,m.misses?U.yellow:U.muted);
+          const left=goals[m.delivered]<0,goal=goals[m.delivered];
+          const targetX=180+Math.sin(goal)*119,targetY=143+Math.cos(goal)*119;
+          R(28,322,304,94,'#303b58',13);
+          R(48,343,119,48,left?'#e5b85d':'#46536e',8);
+          R(193,343,119,48,left?'#46536e':'#e5b85d',8);
+          T('WEST SLOT',107,367,10,left?'#302943':U.muted);
+          T('EAST SLOT',253,367,10,left?U.muted:'#302943');
+          R(left?87:232,376,40,5,'#171b32',3);
+          S(180,143,119,'#69758e',2);
+          L(180,143,180+Math.sin(goal-targetWindow)*119,143+Math.cos(goal-targetWindow)*119,'#ffe18d',3);
+          L(180,143,180+Math.sin(goal+targetWindow)*119,143+Math.cos(goal+targetWindow)*119,'#ffe18d',3);
+          O(targetX,targetY,10,U.yellow);S(targetX,targetY,17,'#ffe18d99',3);
+          const bobX=180+Math.sin(m.angle)*119,bobY=143+Math.cos(m.angle)*119;
+          L(180,143,bobX,bobY,'#d9dced',4);O(180,143,9,U.pink);O(bobX,bobY,17,U.blue);S(bobX,bobY,22,U.white,2);
+          if(m.flash>0)T(m.lastHit?'✉':'×',bobX,bobY,18,m.lastHit?U.mint:U.red);
+          T('TAP TO RELEASE',180,438,13,U.white);
+          T(m.note,180,411,10,U.muted);
         }
       };
     }

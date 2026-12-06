@@ -40,8 +40,8 @@ test('Pocket Counterfeit Mint can be solved through mobile touch weighing',async
 
 test('Pocket Counterfeit Mint rejects unbalanced pans and ends after two wrong guesses',async({page})=>{
   await openMint(page);
-  await press(page,'PAN LEFT');await touchCoin(page,0);
-  await press(page,'PAN RIGHT');await touchCoin(page,1);
+  await press(page,'PAN LEFT');await touchCoin(page,0);await touchCoin(page,1);
+  await press(page,'PAN RIGHT');await touchCoin(page,2);
   await press(page,'WEIGH');
   await expect(page.locator('#arena')).toBeVisible();
   await expect(page.locator('#game-overlay')).toBeHidden();

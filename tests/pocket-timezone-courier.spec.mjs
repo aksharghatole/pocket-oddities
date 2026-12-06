@@ -17,7 +17,7 @@ async function touchCard(page,index){
 test('Pocket Timezone Courier dispatches all three rounds in UTC order by touch',async({page})=>{
   const errors=[];page.on('pageerror',error=>errors.push(error.message));
   await openCourier(page);
-  for(const [a,b,c,d] of [[2,1,3,0],[1,3,0,2],[1,0,2,3]]){
+  for(const [a,b,c,d] of [[2,1,3,0],[1,3,0,2],[0,1,2,3]]){
     for(const card of [a,b,c,d])await touchCard(page,card);
   }
   await expect(page.locator('#game-overlay')).toBeVisible();

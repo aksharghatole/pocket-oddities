@@ -43,7 +43,7 @@
           r.coins.forEach((coin,i)=>{
             const x=i%2?195:65,y=i<2?190:278,selected=m.selected.includes(i);
             R(x,y,100,58,selected?'#d3a84e':'#34445f',11);
-            T(selected?'✓  ':''+coin+'¢',x+50,y+29,19,selected?'#26263c':U.white);
+            T((selected?'✓ ':'')+coin+'¢',x+50,y+29,19,selected?'#26263c':U.white);
           });
           const total=m.selected.reduce((sum,i)=>sum+r.coins[i],0);
           T('SELECTED  '+total+'¢',180,365,14,total===r.target?U.mint:U.white);

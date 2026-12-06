@@ -1,11 +1,32 @@
 import {test,expect} from '@playwright/test';
-test('Pendulum Post starts and accepts a parcel release',async({page})=>{
-  const errors=[];page.on('pageerror',error=>errors.push(error.message));
+
+async function openPost(page){
   await page.goto('/');
   await page.getByRole('searchbox',{name:'Search games'}).fill('Pendulum Post');
-  await page.getByRole('button',{name:'Play Pendulum Post'}).click();
+  await page.getByRole('button',{name:'Play Pendulum Post'}).tap();
   await expect(page.locator('#game-title')).toHaveText('Pendulum Post');
-  await page.getByRole('button',{name:'RELEASE PARCEL'}).click();
-  await expect(page.locator('#game-overlay')).toBeHidden();
+}
+
+async function release(page){
+  const canvas=page.locator('#arena');
+  const box=await canvas.boundingBox();
+  expect(box).not.toBeNull();
+  await canvas.tap({position:{x:180*box.width/360,y:220*box.height/450}});
+}
+
+test('Pendulum Post accepts touch releases, completes a shift, and restarts',async({page})=>{
+  test.setTimeout(35000);
+  const errors=[];
+  page.on('pageerror',error=>errors.push(error.message));
+  await openPost(page);
+  for(let i=0;i<120&&await page.locator('#game-overlay').evaluate(el=>el.classList.contains('hidden'));i++){
+    await release(page);
+    await page.waitForTimeout(220);
+  }
+  await expect(page.locator('#overlay-title')).toHaveText('You did it!');
+  await expect(page.locator('#overlay-message')).toContainText('Eight letters landed safely');
+  await page.getByRole('button',{name:/Play again/}).tap();
+  await expect(page.locator('#game-overlay')).toHaveClass(/hidden/);
+  await expect(page.locator('#game-title')).toHaveText('Pendulum Post');
   expect(errors).toEqual([]);
 });

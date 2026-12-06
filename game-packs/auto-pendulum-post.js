@@ -2,7 +2,7 @@
 (() => {
   'use strict';
   window.PocketOddities.register(
-    ['Pendulum Post','reflex','📮','A tiny post office has one swinging pendulum and a stack of letters. Time each release as the bob crosses the glowing mailbox.','Tap anywhere to release a letter when the swinging bob is near the lit mailbox. Mail eight letters. Three misses in a row end the shift; every successful delivery resets your streak of misses.'],
+    ['Pendulum Post','reflex','📮','A tiny post office has one swinging pendulum and a stack of letters. Time each release as the bob crosses the glowing mailbox.','Tap anywhere to release a letter when the swinging bob is near the lit mailbox. Mail eight letters. Eight misses in a row end the shift; every successful delivery resets your streak of misses.'],
     api=>{
       const {base,R,O,S,L,T}=api.art,U=api.colors;
       const goals=[-.52,.52,-.52,.52,-.52,.52,-.52,.52];
@@ -10,7 +10,7 @@
       function angleAt(seconds){return Math.sin(seconds*1.7)*.92;}
       function finishShift(m){
         if(m.delivered>=8)api.finish(true,'Eight letters landed safely in the glowing mail slots. The night shift is saved!');
-        else if(m.misses>=3)api.finish(false,'Three letters in a row missed their slots. The postmaster sent you home.');
+        else if(m.misses>=8)api.finish(false,'Eight letters in a row missed their slots. The postmaster sent you home.');
       }
       return {
         init(){const m=api.state;m.t=50;m.delivered=0;m.misses=0;m.note='Wait for the bob to cross the lit slot.';m.angle=0;m.flash=0;m.lastHit=false;},
@@ -34,7 +34,7 @@
           T('PENDULUM POST',180,31,20,U.white);
           if(m.delivered>=8){T('NIGHT SHIFT COMPLETE',180,65,14,U.mint);T('8 / 8 LETTERS DELIVERED',180,92,13,U.yellow);return;}
           T('LETTERS '+m.delivered+' / 8',180,63,13,U.mint);
-          T('MISSES IN A ROW '+m.misses+' / 3',180,86,11,m.misses?U.yellow:U.muted);
+          T('MISSES IN A ROW '+m.misses+' / 8',180,86,11,m.misses?U.yellow:U.muted);
           const left=goals[m.delivered]<0,goal=goals[m.delivered];
           const targetX=180+Math.sin(goal)*119,targetY=143+Math.cos(goal)*119;
           R(28,322,304,94,'#303b58',13);

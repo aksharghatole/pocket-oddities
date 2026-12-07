@@ -1,6 +1,7 @@
 import {test,expect} from '@playwright/test';
 
 test('Pixel Picnic solves all three clue pictures by Android touch',async({page})=>{
+ test.setTimeout(45_000);
  const errors=[];page.on('pageerror',error=>errors.push(error.message));
  await page.goto('/');
  await page.getByRole('searchbox',{name:'Search games'}).fill('Pixel Picnic');

@@ -1,7 +1,7 @@
 import {test,expect} from '@playwright/test';
 import {readFileSync} from 'node:fs';import vm from 'node:vm';
 const src=readFileSync(new URL('../game-packs/auto-pocket-scene-sleuth.js',import.meta.url),'utf8');
-const route=[[97,113],[280,117],[144,153],[98,114],[178,148],[275,187],[151,131],[233,146],[278,184]];
+const route=[[87,113],[251,135],[94,149],[73,114],[150,149],[263,161],[133,139],[215,123],[256,177]];
 function start(){let factory,meta;const window={PocketOddities:{register:(m,f)=>{meta=m;factory=f;}}};vm.runInNewContext(src,{window},{timeout:1000});const state={score:0,ended:false},api={state,art:{base(){},R(){},O(){},S(){},L(){},T(){},wrap(){}},addScore(n=1){state.score+=n;},finish(won,message){state.ended=true;api.result={won,message};},beep(){}};const game=factory(api);game.init();return{state,game,api,meta};}
 test('Scene Sleuth finds nine differences across three illustrated pairs',()=>{const g=start();expect(g.meta[0]).toBe('Pocket Scene Sleuth');for(const [x,y] of route)g.game.tap(x,y);expect(g.api.result.won).toBe(true);expect(g.state.hits).toBe(9);expect(g.state.score).toBe(90);});
 test('Scene Sleuth ends after three mistaken taps and ignores taps after the ending',()=>{const g=start();for(let i=0;i<3;i++)g.game.tap(330,210);expect(g.api.result.won).toBe(false);expect(g.state.misses).toBe(3);g.game.tap(97,113);expect(g.state.hits).toBe(0);});

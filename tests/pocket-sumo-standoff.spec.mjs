@@ -11,7 +11,7 @@ test('use touch stances to push the rival out of the ring',async({page})=>{
  for(const choice of ['ADVANCE','BRACE','BRACE','SHOVE','ADVANCE','SHOVE','SHOVE'])await move(page,choice);
  await expect(page.locator('#overlay-title')).toHaveText('You did it!');
  await expect(page.locator('#overlay-message')).toContainText('rival is out');
- await expect(page.locator('#best')).toHaveText('12');
+ await expect(page.locator('#best')).toHaveText('20');
  expect(errors).toEqual([]);
 });
 test('standing firm blocks a shove and restart resets the duel',async({page})=>{

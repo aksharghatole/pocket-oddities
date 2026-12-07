@@ -31,8 +31,8 @@ function createGame(){
 
 function select(run,id){
   const car=run.state.cars.find(item=>item.id===id);
-  const x=45+(car.x+car.len/2)*44;
-  const y=105+(car.y+car.len/2)*44;
+  const x=45+(car.x+(car.axis==='h'?car.len/2:.5))*44;
+  const y=105+(car.y+(car.axis==='v'?car.len/2:.5))*44;
   run.game.tap(x,y);
 }
 

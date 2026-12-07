@@ -150,8 +150,7 @@
           T('POCKET STITCH CIPHER', 180, 26, 17, '#f6d8a4');
           T('EMBLEM ' + s.level + ' / ' + rounds.length + ' · ' + s.patternName, 180, 53, 11, '#a9dccb');
           T('BOBBINS ' + s.bobbins, 180, 76, 10, s.bobbins === 1 ? '#f28a82' : '#e7e8d9');
-          R(40, 91, 280, 43, '#2c3b40', 9);
-          T('Each number = one continuous run of stitches', 180, 117, 9, '#c7d2c8');
+          T('Clues count continuous groups of stitches', 180, 101, 9, '#c7d2c8');
 
           // The top and left clues remain visible even as matching lines turn green.
           for (let x = 0; x < size; x++) {
@@ -180,7 +179,6 @@
             }
           }
           T('ROW RUNS', 78, 137, 7, '#aabbb0');
-          T('COLUMN RUNS', 204, 101, 7, '#aabbb0');
           R(28, 372, 304, 45, '#2c3b40', 8);
           T(s.note, 180, 391, 9, '#e7e7d9');
           T('TAP A SQUARE TO PLACE OR LIFT A STITCH', 180, 407, 8, '#a9dccb');

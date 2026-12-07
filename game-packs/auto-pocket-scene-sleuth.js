@@ -6,9 +6,9 @@
   api => {
    const art=api.art;
    const scenes=[
-    {name:'MOONLIT HARBOR',spots:[{x:69,y:27},{x:252,y:31},{x:116,y:67}]},
-    {name:'CLOSING MARKET',spots:[{x:70,y:28},{x:150,y:62},{x:247,y:101}]},
-    {name:'QUIET GREENHOUSE',spots:[{x:123,y:45},{x:205,y:60},{x:250,y:98}]}
+    {name:'MOONLIT HARBOR',spots:[{x:59,y:27},{x:223,y:49},{x:66,y:63}]},
+    {name:'CLOSING MARKET',spots:[{x:45,y:28},{x:122,y:62},{x:235,y:75}]},
+    {name:'QUIET GREENHOUSE',spots:[{x:105,y:53},{x:187,y:37},{x:228,y:91}]}
    ];
    function drawHarbor(y,side,found){
     art.R(28,y,304,132,'#24394d',8);art.R(29,y+74,302,57,'#375968',0);
@@ -21,7 +21,7 @@
     art.L(82,y+95,94,y+102,'#f2e3c2',2);art.L(82,y+95,70,y+102,'#f2e3c2',2);
     art.O(46,y+18,1.5,'#d8e2e1');art.O(147,y+23,1.5,'#d8e2e1');art.O(181,y+40,1,'#d8e2e1');
     art.L(34,y+116,85,y+116,'#72939a',1);art.L(143,y+124,204,y+124,'#72939a',1);
-    if(found[0])mark(28+69,y+27);if(found[1])mark(28+252,y+31);if(found[2])mark(28+116,y+67);
+    if(found[0])mark(28+59,y+27);if(found[1])mark(28+223,y+49);if(found[2])mark(28+66,y+63);
    }
    function drawMarket(y,side,found){
     art.R(28,y,304,132,'#f0d8ad',8);art.R(29,y+93,302,38,'#ad7a5d',0);
@@ -33,7 +33,7 @@
     art.R(226,y+82,42,18,'#a86e5a',3);art.R(231,y+76,32,9,'#c88c72',3);
     art.O(240,y+73,6,'#e1b86f');art.O(255,y+71,5,'#d88973');art.L(246,y+80,246,y+68,'#52755c',2);if(side)art.O(263,y+75,3,'#f2d092');
     art.L(201,y+111,292,y+111,'#d6ad82',1);art.O(197,y+24,2,'#fff4ce');art.O(213,y+18,1.5,'#fff4ce');art.O(300,y+26,1.5,'#fff4ce');
-    if(found[0])mark(28+70,y+28);if(found[1])mark(28+150,y+62);if(found[2])mark(28+247,y+101);
+    if(found[0])mark(28+45,y+28);if(found[1])mark(28+122,y+62);if(found[2])mark(28+235,y+75);
    }
    function drawGreenhouse(y,side,found){
     art.R(28,y,304,132,'#d5e4c9',8);art.R(29,y+101,302,30,'#8fa87c',0);
@@ -45,7 +45,7 @@
     art.O(207,y+41,9,'#e3a368');art.O(207,y+41,3,'#765675');art.L(188,y+41,226,y+41,'#f4d99b',1);if(side)art.O(215,y+37,2,'#fff0b7');
     art.R(side?247:235,y+82,34,18,'#7899a5',3);art.R(side?252:240,y+77,24,7,'#9bb8ba',2);art.L(side?256:244,y+80,side?258:246,y+72,'#5e8090',2);
     art.L(65,y+111,100,y+111,'#b7c59c',2);art.L(270,y+113,299,y+113,'#b7c59c',2);
-    if(found[0])mark(28+123,y+45);if(found[1])mark(28+205,y+60);if(found[2])mark(28+250,y+98);
+    if(found[0])mark(28+105,y+53);if(found[1])mark(28+187,y+37);if(found[2])mark(28+228,y+91);
    }
    function mark(x,y){art.S(x,y,12,'#f6b94e',2.5);art.O(x,y,2.2,'#fff1c7');}
    function drawScene(y,side,s,idx){

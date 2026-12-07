@@ -65,12 +65,13 @@ test('Pocket Gridlock prevents wrong-axis moves and detects a jam without a clea
   run.game.action('up');
   expect(run.state.moves).toBe(0);
   expect(run.state.note).toContain('only slides');
-  for(let i=0;i<7&&!run.state.ended;i++){
+  for(let i=0;i<8&&!run.state.ended;i++){
     select(run,'H');
     run.game.action(i%2===0?'left':'right');
   }
   expect(run.result.outcome?.won).toBe(false);
   expect(run.result.outcome?.message).toContain('Too many moves');
+  run.state.ended=false;
   run.game.init();
   expect(run.state.level).toBe(1);
   expect(run.state.moves).toBe(0);

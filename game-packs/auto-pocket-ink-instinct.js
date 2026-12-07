@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   window.PocketOddities.register(
-    ['Pocket Ink Instinct','reflex','color','Read the ink tint, not the printed word.','Tap the swatch matching the color of the ink. Five correct reads win; three wrong answers lose.'],
+    ['Pocket Ink Instinct','reflex','reflex','Read the ink tint, not the printed word.','Tap the swatch matching the color of the ink. Five correct reads win; three wrong answers lose.'],
     api => {
       const art = api.art;
       const colors = {RED:'#f27d73',BLUE:'#70b9ef',GOLD:'#f4c35b',TEAL:'#75d6c2',VIOLET:'#c195ed'};

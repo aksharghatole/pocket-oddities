@@ -81,8 +81,9 @@
         if (s.ended || x < left || x >= left + size * cell || y < top || y >= top + size * cell) return;
         const col = Math.floor((x - left) / cell);
         const row = Math.floor((y - top) / cell);
-        s.cells[row][col] = !s.cells[row][col];
-        s.history.push([row, col]);
+        const previous = s.cells[row][col];
+        s.cells[row][col] = !previous;
+        s.history.push([row, col, previous]);
         s.note = s.cells[row][col] ? 'Stitch placed. Keep each run continuous.' : 'Stitch lifted. The cloth is clear again.';
         api.beep(s.cells[row][col] ? 520 : 260);
       }
@@ -133,7 +134,7 @@
           if (name === 'check') check();
           else if (name === 'undo') {
             const last = s.history.pop();
-            if (last) s.cells[last[0]][last[1]] = false;
+            if (last) s.cells[last[0]][last[1]] = last[2];
             s.note = last ? 'Last stitch lifted.' : 'Nothing to undo.';
           } else if (name === 'clear') {
             s.cells = Array.from({ length: size }, () => Array(size).fill(false));

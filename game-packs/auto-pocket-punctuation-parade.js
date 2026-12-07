@@ -22,7 +22,7 @@
     tap(x,y){if(y<250||y>350)return;const col=x<180?0:1,row=y<300?0:1;pick(row*2+col);},
     action(name){if(name.startsWith('mark-'))pick(Number(name.slice(5)));},
     timeout(){if(!api.state.ended)api.finish(false,'The parade reached the end of the street.');},
-    draw(){const s=api.state,q=marks[Math.min(s.round,marks.length-1)];art.base('#252a3a);
+    draw(){const s=api.state,q=marks[Math.min(s.round,marks.length-1)];art.base('#252a3a');
      art.T('PUNCTUATION PARADE',180,30,16,'#f5daa0');art.T('SENTENCE '+Math.min(s.round+1,5)+' / 5',180,57,10,'#b9e2d8');
      art.T('MISSES '+s.misses+' / 3',180,82,10,s.misses===2?'#ff9286':'#f1eee4');
      art.R(28,112,304,103,'#343d51',10);art.T('CHOOSE THE ENDING',180,136,9,'#b9e2d8');art.wrap(q.line,180,163,12,'#fff1d0',240,17);

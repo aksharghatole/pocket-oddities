@@ -47,9 +47,13 @@ test('Pocket Stitch Cipher registers accessible controls and derives the Moth cl
 
 test('Pocket Stitch Cipher supports undo, clear, mistakes, and a full restart',()=>{
   const run=createGame();
-  run.game.tap(124,170); // Wrong square in the first emblem.
+  run.game.tap(124,170); // Place a wrong square, then undo the placement.
   run.game.action('undo');
   expect(run.state.cells[0][0]).toBe(false);
+  run.game.tap(124,170);
+  run.game.tap(124,170); // Lift it; undo must restore the removed stitch.
+  run.game.action('undo');
+  expect(run.state.cells[0][0]).toBe(true);
   run.game.tap(224,170);
   run.game.action('clear');
   expect(run.state.cells.flat().some(Boolean)).toBe(false);

@@ -40,14 +40,14 @@ test('Pocket Robot Rehearsal programs and runs all three routes',()=>{
   const run=createGame();
   expect(run.metadata[0]).toBe('Pocket Robot Rehearsal');
   expect(run.metadata[1]).toBe('puzzle');
-  expect(run.result.buttons.map(button=>button[1])).toEqual(['up','down','left','right','undo','clear','run']);
+  expect(run.buttons.map(button=>button[1])).toEqual(['up','down','left','right','undo','clear','run']);
   run.game.draw();
-  expect(run.result.draws.filter(draw=>draw[0]==='R'&&draw[3]===42).length).toBeGreaterThan(0);
+  expect(run.draws.filter(draw=>draw[0]==='R'&&draw[3]===42).length).toBeGreaterThan(0);
   for(let i=0;i<routes.length;i++){
     program(run,routes[i]);
     if(i<routes.length-1)expect(run.state.level).toBe(i+2);
   }
-  expect(run.result.outcome?.won).toBe(true);
+  expect(run.outcome?.won).toBe(true);
   expect(run.state.score).toBeGreaterThan(0);
 });
 
@@ -58,8 +58,8 @@ test('Pocket Robot Rehearsal loses batteries on collisions and resets cleanly',(
     run.game.update(.4);
     if(attempt<2)expect(run.state.lives).toBe(2-attempt);
   }
-  expect(run.result.outcome?.won).toBe(false);
-  expect(run.result.outcome?.message).toContain('batteries');
+  expect(run.outcome?.won).toBe(false);
+  expect(run.outcome?.message).toContain('batteries');
   run.state.ended=false;
   run.game.init();
   expect(run.state.level).toBe(1);

@@ -11,7 +11,7 @@
     const pieces=[
       {id:'line',label:'I',color:C.mint,base:[[0,0],[0,1],[0,2],[0,3]],anchor:[0,0],rot:1},
       {id:'square',label:'O',color:C.yellow,base:[[0,0],[0,1],[1,0],[1,1]],anchor:[0,4],rot:0},
-      {id:'tee',label:'T',color:C.pink,base:[[0,0],[0,1],[0,2],[1,1]],anchor:[3,0],rot:0},
+      {id:'tee',label:'T',color:C.pink,base:[[0,0],[0,1],[0,2],[1,1]],anchor:[4,0],rot:0},
       {id:'elbow',label:'L',color:'#b4a3ff',base:[[0,0],[1,0],[2,0],[2,1]],anchor:[2,4],rot:0}
     ];
     const key=(r,c)=>r+','+c;

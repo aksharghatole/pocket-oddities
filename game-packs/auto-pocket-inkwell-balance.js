@@ -7,7 +7,7 @@
    const rounds=[
     {left:2,choices:[1,2,3,4],answer:1},
     {left:5,choices:[3,4,5,6],answer:2},
-    {left:3,choices:[2,4,5,7],answer:0},
+    {left:3,choices:[3,4,5,7],answer:0},
     {left:8,choices:[6,7,8,9],answer:2},
     {left:6,choices:[4,5,6,8],answer:2}
    ];

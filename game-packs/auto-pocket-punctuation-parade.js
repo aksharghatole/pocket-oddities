@@ -9,7 +9,7 @@
     {line:'Look out for the puddle',opts:['?',';',':','!'],answer:3},
     {line:'The kite rests on the roof',opts:['.','!','?','?'],answer:0},
     {line:'The lantern is bright; the path is clear',opts:[':','?',';','.'],answer:2},
-    {line:'The note says bring three things',opts:[':','?','!','.'],answer:0}
+    {line:'Pack light: we leave at dawn',opts:[':','?','!','.'],answer:0}
    ];
    function pick(i){const s=api.state;if(s.ended||!s.active)return;
     if(i===marks[s.round].answer){api.addScore(12);api.beep(620);s.round++;s.note='That mark fits. The sentence reads clearly.';

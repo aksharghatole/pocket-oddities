@@ -14,10 +14,12 @@ test('use touch stances to push the rival out of the ring',async({page})=>{
  await expect(page.locator('#best')).toHaveText('20');
  expect(errors).toEqual([]);
 });
-test('standing firm blocks a shove and restart resets the duel',async({page})=>{
+test('twelve defensive turns end the round and restart resets the duel',async({page})=>{
  await start(page);
- await move(page,'ADVANCE');await move(page,'BRACE');await move(page,'BRACE');
+ for(let i=0;i<12;i++)await move(page,'BRACE');
+ await expect(page.locator('#overlay-title')).toHaveText('Round over');
+ await expect(page.locator('#overlay-message')).toContainText('Twelve turns');
+ await page.locator('#restart-btn').tap();
  await expect(page.locator('#game-overlay')).toBeHidden();
- await page.locator('#restart-btn').tap();await expect(page.locator('#game-overlay')).toBeHidden();
  await expect(page.locator('#score')).toHaveText('0');
 });

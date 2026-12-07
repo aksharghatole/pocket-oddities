@@ -7,7 +7,6 @@ test('Pixel Picnic solves all three clue pictures by Android touch',async({page}
  await page.getByRole('button',{name:'Play Pixel Picnic'}).tap();
  await expect(page.locator('#game-title')).toHaveText('Pixel Picnic');
  const arena=page.locator('#arena'),box=await arena.boundingBox();expect(box).not.toBeNull();
- await page.evaluate(()=>{window.__picnicResult=null;window.addEventListener('oddities:game-finish',event=>{window.__picnicResult=event.detail},{once:true})});
  const pictures=[
   ['01110','11111','11111','01110','00100'],
   ['00100','01110','11111','00100','00100'],
@@ -24,7 +23,8 @@ test('Pixel Picnic solves all three clue pictures by Android touch',async({page}
    y:box.height*(148+48*row)/450
   }});
  }
- await page.waitForFunction(()=>window.__picnicResult?.won===true,null,{timeout:3000});
- expect(await page.evaluate(()=>window.__picnicResult)).toMatchObject({won:true,score:60});
+ await expect(page.locator('#overlay-title')).toHaveText('You did it!',{timeout:5000});
+ await expect(page.locator('#overlay-message')).toContainText('Three little pictures');
+ await expect(page.locator('#score')).toHaveText('60');
  expect(errors).toEqual([]);
 });

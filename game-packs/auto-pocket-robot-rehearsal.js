@@ -37,6 +37,7 @@
         s.note=reason+' Battery lost. Edit the program and try again.';
       }
       function finishFloor(s){
+        s.running=false;s.runClock=0;
         api.addScore(20);
         api.beep(580+s.level*55);
         if(s.level===levels.length){

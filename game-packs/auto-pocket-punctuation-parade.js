@@ -8,7 +8,7 @@
     {line:'Where did the moon go',opts:['.','?','!',';'],answer:1},
     {line:'Look out for the puddle',opts:['?',';',':','!'],answer:3},
     {line:'The kite rests on the roof',opts:['.','!','?','?'],answer:0},
-    {line:'Wait',opts:[',','?','!','.'],answer:0},
+    {line:'The lantern is bright; the path is clear',opts:[':','?',';','.'],answer:2},
     {line:'The note says bring three things',opts:[':','?','!','.'],answer:0}
    ];
    function pick(i){const s=api.state;if(s.ended||!s.active)return;

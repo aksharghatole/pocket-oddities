@@ -58,6 +58,7 @@ test('Pocket Stitch Cipher supports undo, clear, mistakes, and a full restart',(
   run.game.action('check');
   run.game.action('check');
   expect(run.outcome?.won).toBe(false);
+  run.state.ended=false; // The engine clears its terminal flag before calling init on restart.
   run.game.init();
   expect(run.state.level).toBe(1);
   expect(run.state.bobbins).toBe(3);

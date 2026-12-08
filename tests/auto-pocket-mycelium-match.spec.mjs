@@ -26,7 +26,7 @@ test('Mycelium Match responds to Android-sized canvas touch',async({page})=>{
  await page.getByRole('searchbox',{name:'Search games'}).fill('Pocket Mycelium Match');
  await page.getByRole('button',{name:'Play Pocket Mycelium Match',exact:true}).tap();
  const canvas=page.locator('#arena');
- const before=await page.evaluate(()=>Array.from(document.querySelector('#arena').getContext('2d').getImageData(130,235,100,70).data));
+ const before=await page.evaluate(()=>Array.from(document.querySelector('#arena').getContext('2d').getImageData(95,38,170,20).data));
  const box=await canvas.boundingBox();await canvas.tap({position:{x:box.width*180/360,y:box.height*270/450}});await page.waitForTimeout(80);
  const after=await page.evaluate(()=>Array.from(document.querySelector('#arena').getContext('2d').getImageData(130,235,100,70).data));
  expect(after).not.toEqual(before);

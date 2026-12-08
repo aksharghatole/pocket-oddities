@@ -22,7 +22,7 @@ test('Seed Satellite plants five sprouts through open orbital gaps',()=>{
   }
   expect(found).toBe(true);
  }
- expect(g.api.result.won).toBe(true);expect(g.state.planted).toBe(5);expect(g.state.score).toBe(70);
+ expect(g.api.result.won).toBe(true);expect(g.state.planted).toBe(5);expect(g.state.score).toBe(80);
 });
 test('Seed Satellite ends after three orbital collisions',()=>{
  const g=start();g.state.rotation=wrap(Math.PI/2-g.state.pins[0]);

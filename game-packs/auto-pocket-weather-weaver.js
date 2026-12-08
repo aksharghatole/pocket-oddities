@@ -3,7 +3,7 @@
 const rounds=[
  {start:0,goal:14,blocked:[1,6,11],wind:1},
  {start:4,goal:20,blocked:[3,8,13],wind:-1},
- {start:2,goal:22,blocked:[7,12,17],wind:1}
+ {start:2,goal:21,blocked:[1,8,13],wind:-1}
 ];
 window.PocketOddities.register(['Pocket Weather Weaver','strategy','🌦️','Guide a rain bead through a shifting wind grid into the forecast well.','Tap the arrows to move the bead. Each move also drifts one column with the crosswind; blocked cloud cells stop you. Reach the gold well before the move counter runs out.'],api=>{
  let s;

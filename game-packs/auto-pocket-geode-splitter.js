@@ -7,8 +7,8 @@
    const targets=[0.28,0.72,0.46];
    function strike(){
     const s=api.state;if(s.ended)return;
-    const p=(s.clock%2)/2,t=targets[s.round];
-    if(Math.abs(p-t)<=0.13){
+    const p=(s.clock%2)/2,t=targets[s.round],windowSize=[0.16,0.13,0.10][s.round];
+    if(Math.abs(p-t)<=windowSize){
      s.splits++;s.note='Clean split — the crystal is intact.';api.addScore(20);api.beep(580+s.splits*55);
      if(s.round===2)api.finish(true,'Three geodes opened without a single shattered crystal.');
      else s.round++;

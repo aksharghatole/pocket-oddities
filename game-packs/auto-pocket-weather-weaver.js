@@ -1,7 +1,7 @@
 /* Pocket Weather Weaver — steer a cloud’s rain into forecast wells. */
 (()=>{'use strict';
 const rounds=[
- {start:0,goal:14,blocked:[1,6,11],wind:1},
+ {start:0,goal:24,blocked:[1,6,11],wind:1},
  {start:4,goal:20,blocked:[3,8,13],wind:-1},
  {start:2,goal:21,blocked:[1,8,13],wind:-1}
 ];

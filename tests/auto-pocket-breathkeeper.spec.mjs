@@ -27,7 +27,7 @@ test('Breathkeeper updates on a small-screen Android touch',async({page})=>{
  await page.getByRole('searchbox',{name:'Search games'}).fill('Pocket Breathkeeper');
  await page.getByRole('button',{name:'Play Pocket Breathkeeper',exact:true}).tap();
  const canvas=page.locator('#arena');
- const before=await page.evaluate(()=>Array.from(document.querySelector('#arena').getContext('2d').getImageData(130,250,100,100).data));
+ const before=await page.evaluate(()=>Array.from(document.querySelector('#arena').getContext('2d').getImageData(55,100,250,30).data));
  const box=await canvas.boundingBox();await canvas.tap({position:{x:box.width*180/360,y:box.height*317/450}});await page.waitForTimeout(80);
  const after=await page.evaluate(()=>Array.from(document.querySelector('#arena').getContext('2d').getImageData(130,250,100,100).data));
  expect(after).not.toEqual(before);

@@ -10,7 +10,7 @@ function start(){
 }
 test('Ripple Reader identifies each called pool',()=>{
  const g=start();expect(g.metadata[0]).toBe('Pocket Ripple Reader');
- for(const i of [1,2,0])g.game.action('pool-'+i);
+ for(const i of [1,2,1])g.game.action('pool-'+i);
  expect(g.api.result.won).toBe(true);expect(g.state.solved).toBe(3);expect(g.state.score).toBe(60);
 });
 test('Ripple Reader allows retry but ends after three misses',()=>{

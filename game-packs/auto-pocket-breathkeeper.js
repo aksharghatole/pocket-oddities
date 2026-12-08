@@ -27,8 +27,8 @@
     init(){const s=api.state;s.round=0;s.lit=0;s.misses=0;s.pressure=0;s.pumping=false;s.note='Hold the bellows. Release on the gold mark.';},
     down(x,y){press(x,y);},
     up(){release();},
-    tap(x,y){press(x,y);const s=api.state;if(s.pumping){s.pressure=Math.min(1,s.pressure+0.035);release();}},
-    action(name){const s=api.state;if(name==='puff'&&!s.ended){s.pressure=Math.min(1,s.pressure+0.035);s.note='A small puff. Keep aiming for the gold band.';if(Math.abs(s.pressure-targets[s.round])<=band){s.pumping=true;release();}else if(s.pressure>targets[s.round]+band){s.misses++;s.pressure=0;if(s.misses>=3)api.finish(false,'Three lanterns went dark or burst before the festival.');}}},
+    tap(x,y){press(x,y);const s=api.state;if(s.pumping){s.pumping=false;s.pressure=Math.min(1,s.pressure+0.035);s.note='A short puff. Keep aiming for the gold band.';if(Math.abs(s.pressure-targets[s.round])<=band){s.pumping=true;release();}else if(s.pressure>targets[s.round]+band){s.misses++;s.pressure=0;if(s.misses>=3)api.finish(false,'Three lanterns went dark or burst before the festival.');}}},
+    action(name){if(name==='puff')this.tap(button.x,button.y);},
     update(dt){const s=api.state;if(s.pumping&&!s.ended)s.pressure=Math.min(1,s.pressure+Math.min(0.1,Math.max(0,dt))*0.58);},
     draw(){
      const s=api.state,a=api.art,target=targets[Math.min(s.round,targets.length-1)];a.base('#202532');a.R(0,0,360,450,'#202532');

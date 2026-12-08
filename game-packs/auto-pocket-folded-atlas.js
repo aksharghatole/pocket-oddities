@@ -9,8 +9,9 @@
  window.PocketOddities.register(
   ['Pocket Folded Atlas','puzzle','🗺️','Fold a tiny paper atlas until two distant landmarks meet at its lighthouse.','Choose a fold direction. The paper halves reflect and stack; bring both survey marks onto the gold lighthouse cell. Solve three maps. Each map gives you only the folds it needs, and each axis can be creased once.'],
   api=>{
-   const s=api.state;
+   let s;
    function resetSheet(){
+    s=api.state;if(!s)return;
     const p=puzzles[s.round];
     s.width=4;s.height=4;s.ax=p.a.x;s.ay=p.a.y;s.bx=p.b.x;s.by=p.b.y;
     s.foldCount=0;s.foldedX=false;s.foldedY=false;s.foldsLeft=p.folds;
@@ -55,6 +56,7 @@
    }
    return{
     init(){
+     s=api.state;if(!s)return;
      s.round=0;s.misses=0;s.elapsed=0;s.note='Bring both marks to the lighthouse.';
      resetSheet();
      api.controls([['FOLD LEFT','fold-left',true],['FOLD RIGHT','fold-right',true],['FOLD UP','fold-up',true],['FOLD DOWN','fold-down',true]]);
@@ -68,11 +70,12 @@
      else fold('fold-right');
     },
     update(dt){
-     if(s.ended)return;
+     s=api.state;if(!s||s.ended)return;
      s.elapsed+=dt;
      if(s.elapsed>75)api.finish(false,'The tide erased the unfinished survey.');
     },
     draw(){
+     s=api.state;if(!s)return;
      const a=api.art;
      a.base('#dce9e5');a.R(0,0,360,450,'#dce9e5');
      a.T('FOLDED ATLAS',180,26,16,'#173c45');

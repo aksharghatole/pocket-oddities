@@ -13,7 +13,7 @@
     else{s.misses++;s.note=skips<target?'Too flat — the stone sank early.':'Too steep — it bounced past the marker.';api.beep(130);
      if(s.misses>=3){api.finish(false,'Three stones sank before the far bank.');return;}}
     s.lastSkips=skips;s.round++;
-    if(s.round>=targets.length)api.finish(s.hits>=4,s.hits>=4?'Four clean skips reached the far bank.':'The river kept too many stones.');
+    if(s.round>=targets.length)api.finish(s.hits>=4,s.hits>=4?'The skipper carried a safe run to the far bank.':'The river kept too many stones.');
    }
    return{
     init(){const s=api.state;s.round=0;s.angle=20;s.hits=0;s.misses=0;s.lastSkips=0;s.note='Tune the angle to match the skip marker.';},

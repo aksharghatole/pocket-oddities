@@ -17,8 +17,8 @@ test('Folded Atlas aligns both landmarks through three distinct maps',()=>{
 });
 test('Folded Atlas rejects reusing a crease without consuming a fold',()=>{
  const g=start();g.game.action('fold-left');g.game.action('fold-up');g.game.action('fold-left');
- const height=g.state.height,folds=g.state.foldsLeft;
- g.game.action('fold-down');expect(g.state.height).toBe(height);expect(g.state.foldsLeft).toBe(folds);
+ const width=g.state.width,folds=g.state.foldsLeft;
+ g.game.action('fold-right');expect(g.state.width).toBe(width);expect(g.state.foldsLeft).toBe(folds);
  expect(g.state.note).toMatch(/already used/);
 });
 test('Folded Atlas gives three retries and then closes the atlas',()=>{

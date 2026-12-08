@@ -11,7 +11,7 @@ function start(){
 const waves=[['N',2],['E',2],['W',2],['S',2],['N',3],['E',3]];
 test('Sandcastle Steward spends sand to deflect all six waves',()=>{
  const g=start();expect(g.metadata[0]).toBe('Pocket Sandcastle Steward');
- for(const [side,height] of waves){while(g.state.walls[side]<height)g.game.action(side.toLowerCase());g.game.action('brace');}
+ for(const [side,height] of waves){while(g.state.walls[side]<height)g.game.action(({N:'north',E:'east',W:'west',S:'south'})[side]);g.game.action('brace');}
  expect(g.api.result.won).toBe(true);expect(g.state.score).toBe(120);expect(g.state.breaches).toBe(0);
 });
 test('Sandcastle Steward loses after three unbraced walls break',()=>{

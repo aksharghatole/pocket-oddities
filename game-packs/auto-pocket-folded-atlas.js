@@ -81,8 +81,8 @@
      const cell=42,ox=96,oy=100;
      for(let y=0;y<s.height;y++)for(let x=0;x<s.width;x++){
       const px=ox+x*cell,py=oy+y*cell;
-      a.R(px+1,py+1,cell-3,cell-3,(x+y)%2?'#f6f1dd':'#fff9e8',3);
-      a.R(px,py,cell,cell,'#6c9694',1);
+      a.R(px,py,cell,cell,'#6c9694',2);
+      a.R(px+2,py+2,cell-4,cell-4,(x+y)%2?'#f6f1dd':'#fff9e8',3);
      }
      const cx=ox+cell/2,cy=oy+cell/2;
      const dx=ox+cell/2,dy=oy+cell/2;

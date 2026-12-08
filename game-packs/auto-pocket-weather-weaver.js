@@ -1,0 +1,13 @@
+/* Pocket Weather Weaver — steer a cloud’s rain into forecast wells. */
+(()=>{'use strict';
+const rounds=[
+ {start:0,goal:24,blocked:[1,6,11],wind:1},
+ {start:4,goal:20,blocked:[3,8,13],wind:-1},
+ {start:2,goal:21,blocked:[1,8,13],wind:-1}
+];
+window.PocketOddities.register(['Pocket Weather Weaver','strategy','🌦️','Guide a rain bead through a shifting wind grid into the forecast well.','Tap the arrows to move the bead. Each move also drifts one column with the crosswind; blocked cloud cells stop you. Reach the gold well before the move counter runs out.'],api=>{
+ let s;
+ function setup(){s=api.state;if(!s)return;const r=rounds[s.round];s.pos=r.start;s.moves=0;s.limit=9;s.note='Read the wind, then steer.';}
+ function act(d){s=api.state;if(!s||s.ended)return;const r=rounds[s.round],row=Math.floor(s.pos/5),col=s.pos%5;let nc=col+d+r.wind;if(nc<0||nc>4){s.note='The gust pushed you against the frame.';s.moves++;}else{const next=row*5+nc;if(r.blocked.includes(next)){s.note='A cloud bank blocks that lane.';s.moves++;}else{s.pos=next+5;s.moves++;if(s.pos>=20){if(s.pos===r.goal){api.addScore(20);api.beep(580);if(s.round===2)api.finish(true,'Three wells filled. The forecast holds!');else{s.round++;setup();s.note='New forecast. Watch the gust.';}}else api.finish(false,'The rain passed the well. Try another forecast.');}}}if(s.moves>=s.limit&&!s.ended)api.finish(false,'The storm window closed before the well filled.');}
+ return{init(){s=api.state;if(!s)return;s.round=0;s.score=0;setup();api.controls([['LEFT','left',true],['HOLD','hold',true],['RIGHT','right',true]]);},action(n){if(n==='left')act(-1);if(n==='right')act(1);if(n==='hold')act(0);},tap(x,y){if(y>350){if(x<120)act(-1);else if(x>240)act(1);else act(0);}else if(x<120)act(-1);else if(x>240)act(1);else act(0);},draw(){s=api.state;if(!s)return;const r=rounds[s.round],a=api.art;a.base('#132e3b');a.R(0,0,360,450,'#132e3b');a.T('WEATHER WEAVER',180,28,16,'#e8f4df');a.T('FORECAST '+(s.round+1)+' / 3   MOVES '+s.moves+'/'+s.limit,180,51,9,'#b2d1ce');a.R(54,78,252,252,'#254b57',10);for(let i=0;i<25;i++){const x=64+(i%5)*46,y=88+Math.floor(i/5)*46;if(r.blocked.includes(i)){a.R(x,y,36,36,'#617780',5);a.T('☁',x+18,y+22,17,'#d1dcdd');}else{a.R(x,y,36,36,'#34636a',5);a.O(x+18,y+18,2,'#6d9695');}}a.O(82+(r.start%5)*46,106,9,'#86d8f2');a.T('☂',64+(r.goal%5)*46+18,88+Math.floor(r.goal/5)*46+22,17,'#ffd76d');if(s.pos<25)a.O(82+(s.pos%5)*46,106+Math.floor(s.pos/5)*46,10,'#7ad9ff');a.T(r.wind>0?'WIND →':'WIND ←',180,350,11,'#a9d6d1');a.T(s.note,180,407,10,'#f2e7c9');a.T('LEFT · HOLD · RIGHT',180,431,9,'#b2d1ce');}};
+});})();

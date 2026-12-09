@@ -22,7 +22,7 @@
         if(m.finished)return;
         const lot=current(m),reach=Math.min(lot.reach,m.rivalCoins);
         if(offer && m.coins>0 && m.bid>reach && m.bid<=m.coins){
-          m.coins-=m.bid;m.score+=lot.value;m.wins++;
+          m.coins-=m.bid;m.wins++;
           api.addScore(lot.value);api.beep(660);
           m.note='Yours for '+m.bid+'! Appraised at '+lot.value+'.';
         }else{

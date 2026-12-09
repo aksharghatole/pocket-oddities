@@ -2,7 +2,7 @@
 (() => {
   'use strict';
   window.PocketOddities.register(
-    ['Pocket Coin Juggler','reflex','🪙','Keep three coins in the air by catching each one as it drops through your palm.','Watch the three lanes. Tap the coin’s lane when it enters the low catch band. Early swats miss; a coin that hits the floor costs a miss. Land 12 catches before five misses.'],
+    ['Pocket Coin Juggler','reflex','🪙','Keep three coins in the air by catching each one as it drops through your palm.','Tap any coin to begin, then watch the three lanes. Tap a coin’s lane when it enters the low catch band. Early swats miss; a coin that hits the floor costs a miss. Land 12 catches before five misses.'],
     api => {
       const {base,R,O,S,L,T}=api.art, lanes=[78,180,282];
       function fail(m,msg){
@@ -10,6 +10,7 @@
         if(m.misses>=5){m.done=true;api.finish(false,'Five coins hit the floor. Try to find the falling rhythm.');}
       }
       function catchCoin(m,i){
+        m.started=true;
         const c=m.coins[i];
         if(c.y<225||c.y>320){fail(m,'Too soon! Wait until the coin drops low.');return;}
         m.catches++;m.note='Caught! Keep the cascade going.';m.flash=.22;c.y=112;c.vy=95+m.catches*2;
@@ -18,11 +19,12 @@
       }
       return {
         init(){
-          const m=api.state;m.coins=lanes.map((x,i)=>({y:135+i*45,vy:70+i*8}));
-          m.catches=0;m.misses=0;m.done=false;m.note='Tap a lane only when its coin drops low.';m.flash=0;api.controls([]);
+          const m=api.state;m.coins=lanes.map(()=>({y:270,vy:70}));
+          m.catches=0;m.misses=0;m.done=false;m.started=false;
+          m.note='Tap any mint-green ring to begin.';m.flash=0;api.controls([]);
         },
         update(dt){
-          const m=api.state;if(m.done)return;
+          const m=api.state;if(m.done||!m.started)return;
           for(const c of m.coins){c.y+=c.vy*dt;c.vy=Math.min(210,c.vy+95*dt);if(c.y>326){c.y=100;c.vy=90;fail(m,'Clink! A coin hit the floor.');if(m.done)return;}}
           m.flash=Math.max(0,m.flash-dt);
         },
@@ -47,7 +49,7 @@
             if(ready)S(x,c.y,27,'#b8f0cf',2);
             T(['A','B','C'][i],x,331,10,'#c8d7e4');
           });
-          T('WAIT FOR THE MINT-GREEN CATCH RING',180,371,10,'#b8f0cf');
+          T(m.started?'WAIT FOR THE MINT-GREEN CATCH RING':'TAP A RING TO START',180,371,10,'#b8f0cf');
           R(42,390,276,10,'#32435a',5);R(42,390,276*Math.min(1,m.catches/12),10,'#e5bb6c',5);
           T(m.note,180,427,11,m.flash?'#fff0bd':'#c5d0dc');
           if(m.done){R(34,166,292,112,'#101827',16);T(m.catches>=12?'CASCADE COMPLETE':'CASCADE BROKEN',180,211,19,'#ffe3a1');T(m.catches+' catches · '+m.misses+' misses',180,248,13,'#e8e0d5');}

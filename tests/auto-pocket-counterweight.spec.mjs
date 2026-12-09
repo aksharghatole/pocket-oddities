@@ -1,7 +1,7 @@
 import{test,expect}from'@playwright/test';import{readFileSync}from'node:fs';import vm from'node:vm';
 const src=readFileSync(new URL('../game-packs/auto-pocket-counterweight.js',import.meta.url),'utf8');
 function start(){let factory,meta;const window={PocketOddities:{register:(m,f)=>{meta=m;factory=f}}};vm.runInNewContext(src,{window},{timeout:1000});const state={score:0},api={state,art:{base(){},R(){},O(){},L(){},T(){}},helpers:{irnd:(a)=>a},addScore(n=1){state.score+=n},finish(won,msg){api.result={won,msg}},beep(){},controls(){}};const game=factory(api);game.init();return{game,state,api,meta};}
-function place(g,mass,distance){g.game.tap(72+(distance-1)*72,337+(mass-1)*35);}
+function place(g,mass,distance){g.game.tap(72+(distance-1)*72,331+(mass-1)*25);}
 function safest(g){let best={mass:1,distance:1,error:Infinity};for(let m=1;m<=4;m++)for(let d=1;d<=3;d++){const e=Math.abs(g.state.target-m*d);if(e<best.error)best={mass:m,distance:d,error:e};}return best;}
 test('Counterweight draws the crane and presents its torque',()=>{const g=start();g.game.draw();expect(g.meta[0]).toBe('Pocket Counterweight');expect(g.state.target).toBe(g.state.mass*g.state.distance);});
 test('Counterweight survives eight well-matched cargo loads',()=>{const g=start();for(let i=0;i<8;i++){const c=safest(g);place(g,c.mass,c.distance);}expect(g.api.result.won).toBe(true);expect(g.state.balanced).toBe(8);});

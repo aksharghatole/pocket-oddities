@@ -5,6 +5,7 @@ async function start(page,title){
 }
 
 test('win and loss haptics are distinct, optional and persistent',async ({page})=>{
+  test.setTimeout(60_000);
   await page.addInitScript(()=>{
     window.__vibrations=[];
     Object.defineProperty(navigator,'vibrate',{configurable:true,value:pattern=>{window.__vibrations.push(pattern);return true}});

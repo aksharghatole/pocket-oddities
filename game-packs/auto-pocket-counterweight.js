@@ -47,8 +47,8 @@
         },
         tap(x,y){
           const m=api.state;
-          if(m.done||x<36||x>=324||y<320||y>=425)return;
-          const col=Math.floor((x-36)/72),row=Math.floor((y-320)/35);
+          if(m.done||x<36||x>=324||y<320||y>=420)return;
+          const col=Math.floor((x-36)/72),row=Math.floor((y-320)/25);
           if(col<0||col>=3||row<0||row>=4)return;
           const choice=choices.find(c=>c.mass===row+1&&c.distance===col+1);
           if(choice)place(m,choice);
@@ -67,10 +67,10 @@
           if(m.counter){const cx=180-m.side*75*m.counter.distance;O(cx,206,17,'#8fcac3');T(''+m.counter.mass,cx,211,12,'#10232b');}
           T('PICK MASS × POSITION',180,301,11,'#b9d5d4');
           for(const c of choices){
-            const col=c.distance-1,row=c.mass-1,x=36+col*72,y=320+row*35;
-            R(x+2,y+2,68,31,'#344b57',6);
-            T(c.mass+' × '+c.distance,x+36,y+15,10,'#e7f0e8');
-            T('='+c.torque,x+36,y+27,8,'#9fc4c3');
+            const col=c.distance-1,row=c.mass-1,x=36+col*72,y=320+row*25;
+            R(x+2,y+1,68,22,'#344b57',6);
+            T(c.mass+' × '+c.distance,x+36,y+10,9,'#e7f0e8');
+            T('='+c.torque,x+36,y+19,7,'#9fc4c3');
           }
           T(m.note,180,444,10,m.tilts?'#ffb19d':'#dce7dd');
           if(m.done){

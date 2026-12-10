@@ -15,11 +15,11 @@
       {name:'VASE',glyph:'🏺',color:U.yellow}
     ];
     const rounds=[
-      {answer:[0,1,2],clues:['The fossil is immediately left of the mask.','The vase is at the far right.']},
-      {answer:[2,0,1],clues:['The vase is at the far left.','The fossil is immediately left of the mask.']},
-      {answer:[1,2,0],clues:['The mask is at the far left.','The vase is immediately left of the fossil.']}
+      {answer:[0,1,2],start:[2,0,1],clues:['The fossil is immediately left of the mask.','The vase is at the far right.']},
+      {answer:[2,0,1],start:[1,2,0],clues:['The vase is at the far left.','The fossil is immediately left of the mask.']},
+      {answer:[1,2,0],start:[0,1,2],clues:['The mask is at the far left.','The vase is immediately left of the fossil.']}
     ];
-    function load(s){const round=rounds[s.round];s.answer=round.answer.slice();s.order=[2,0,1];s.selected=-1;s.clues=round.clues.slice();s.note='Read the labels, then swap two cases.';}
+    function load(s){const round=rounds[s.round];s.answer=round.answer.slice();s.order=round.start.slice();s.selected=-1;s.clues=round.clues.slice();s.note='Read the labels, then swap two cases.';}
     function check(s){
       return s.order.every((value,index)=>value===s.answer[index]);
     }

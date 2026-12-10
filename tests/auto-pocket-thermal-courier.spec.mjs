@@ -20,10 +20,10 @@ function create() {
 }
 function complete(run) {
   const g=run.game;
-  // Vaccine: cool at stops 1 and 2; gelato: wrap the middle road; orchid: wrap its middle road.
+  // Vaccine: cool after stops 1 and 2; gelato and orchid: wrap, then cool before the final warm road.
   g.action('drive');g.action('cool');g.action('drive');g.action('cool');g.action('drive');
-  g.action('drive');g.action('wrap');g.action('drive');g.action('drive');
-  g.action('drive');g.action('wrap');g.action('drive');g.action('drive');
+  g.action('drive');g.action('wrap');g.action('drive');g.action('cool');g.action('drive');
+  g.action('drive');g.action('wrap');g.action('drive');g.action('cool');g.action('drive');
 }
 
 test('registers a touch-sized three-parcel cold-chain route',()=>{

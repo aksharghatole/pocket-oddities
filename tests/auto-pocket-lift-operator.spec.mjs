@@ -25,7 +25,7 @@ test('riders can be picked up and delivered within the move budget',()=>{
  expect(s.moves).toBe(13);expect(s.score).toBe(3);expect(run.result.outcome?.won).toBe(true);
 });
 test('three wrong door openings end the shift without a score',()=>{
- const run=create();run.game.action('door');run.game.action('door');run.game.action('door');
+ const run=create();run.game.action('up');run.game.action('door');run.game.action('door');run.game.action('door');
  expect(run.state.mistakes).toBe(3);expect(run.state.score).toBe(0);expect(run.result.outcome?.won).toBe(false);
 });
 test('lift cannot travel beyond the lobby and top floor',()=>{

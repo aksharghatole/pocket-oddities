@@ -63,7 +63,7 @@ test('compact Android players can aim and release a moon by touch',async({page})
   await page.getByRole('button',{name:'Play Pocket Planet Pantry',exact:true}).tap();
   await expect(page.locator('#game-title')).toHaveText('Pocket Planet Pantry');
   const box=await page.locator('#arena').boundingBox();
-  const touch=async col=>page.touchscreen.tap(box.x+box.width*((70+44*col)/360),box.y+box.height*(138/450));
+  const touch=async col=>page.locator('#arena').tap({position:{x:box.width*((70+44*col)/360),y:box.height*(138/450)}});
   const release=page.getByRole('button',{name:'DROP MOON',exact:true});
   await touch(0);await release.tap();
   await touch(1);await release.tap();

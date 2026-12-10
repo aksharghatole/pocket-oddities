@@ -45,8 +45,10 @@
         s.note = 'Beautiful take. Read the next mix card.';
       } else {
         s.misses++;
-        const direction = s.mix[wrong] < target[wrong] ? 'raise' : 'lower';
-        s.note = names[wrong].toLowerCase() + ' is masking the mix — ' + direction + ' that track.';
+        const tooQuiet = s.mix[wrong] < target[wrong];
+        s.note = names[wrong].toLowerCase() + (tooQuiet
+          ? ' is too quiet — raise that track.'
+          : ' is masking the mix — lower that track.');
         api.beep(150 + wrong * 18);
         if (s.misses >= 3) {
           s.ended = true;

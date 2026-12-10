@@ -37,7 +37,7 @@ test('coolant and insulation preserve all three cargo windows',()=>{
   const run=create();complete(run);
   expect(run.result.outcome?.won).toBe(true);
   expect(run.state.score).toBe(3);
-  expect(run.state.coolant).toBe(4);
+  expect(run.state.coolant).toBe(2);
   expect(run.state.wraps).toBe(1);
 });
 

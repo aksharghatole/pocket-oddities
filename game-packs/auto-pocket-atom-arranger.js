@@ -4,7 +4,7 @@ const{base,R,O,L,T}=api.art,U=api.colors;
 const levels=[
 {labels:['C','H','H','H','H'],val:[4,1,1,1,1],pos:[[180,250],[180,145],[280,220],[245,340],[90,285]],edges:[[0,1],[0,2],[0,3],[0,4]]},
 {labels:['O','H','H'],val:[2,1,1],pos:[[180,235],[100,320],[260,320]],edges:[[0,1],[0,2]]},
-{labels:['C','C','H','H','H','H'],val:[4,4,1,1,1,1],pos:[[135,230],[225,230],[70,325],[145,130],[215,130],[290,325]],edges:[[0,1],[0,2],[0,3],[1,4],[1,5]]}
+{labels:['C','C','H','H','H','H'],val:[3,3,1,1,1,1],pos:[[135,230],[225,230],[70,325],[145,130],[215,130],[290,325]],edges:[[0,1],[0,2],[0,3],[1,4],[1,5]]}
 ];
 return{init(){const m=api.state;m.t=null;m.level=0;m.misses=0;m.bonds=[];m.selected=-1;m.note='Tap two atoms to connect them.';api.controls([['CHECK BONDS','check',true],['CLEAR','clear']])},
 tap(x,y){const m=api.state,l=levels[m.level];const i=l.pos.findIndex(p=>Math.hypot(p[0]-x,p[1]-y)<35);if(i<0)return;if(m.selected<0){m.selected=i;return}if(m.selected!==i){const key=[m.selected,i].sort((a,b)=>a-b).join('-');const at=m.bonds.indexOf(key);if(at>=0)m.bonds.splice(at,1);else m.bonds.push(key)}m.selected=-1},

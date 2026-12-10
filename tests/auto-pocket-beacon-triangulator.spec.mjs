@@ -40,7 +40,7 @@ test('compact Android launcher accepts board taps and lock controls',async({page
   await page.getByRole('button',{name:'Play Pocket Beacon Triangulator',exact:true}).tap();
   await expect(page.locator('#game-title')).toHaveText('Pocket Beacon Triangulator');
   const box=await page.locator('#arena').boundingBox();
-  await page.touchscreen.tap(box.x+box.width*(54/360),box.y+box.height*(124/450));
+  await page.touchscreen.tap(box.x+box.width*(96/360),box.y+box.height*(268/450));
   await page.getByRole('button',{name:'LOCK ON',exact:true}).tap();
-  await expect(page.locator('#arena')).toBeVisible();
+  await expect(page.locator('#score')).toHaveText('1');
 });

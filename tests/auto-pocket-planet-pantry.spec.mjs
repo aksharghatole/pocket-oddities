@@ -41,7 +41,7 @@ test('two equal neighbouring moons fuse after touch-sized drops',()=>{
 test('fusions cascade into a larger world without losing the drop order',()=>{
   const run=createGame();
   drop(run.game,0);drop(run.game,1); // dust + dust -> pebble
-  drop(run.game,0);drop(run.game,1); // pebble + pebble -> moon
+  drop(run.game,2);drop(run.game,1); // separated pebbles meet through the middle chute
   expect(run.state.merges).toBe(2);
   expect(run.state.highest).toBe(2);
   expect(run.state.score).toBe(2);

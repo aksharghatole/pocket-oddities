@@ -16,7 +16,7 @@
       [0,0,0,0],
       [4,0,0,8]
     ];
-    const target=[[5,10],[5,10]];
+    const target=[[15,0],[0,0]];
     function foldVertical(g){
       if(g.foldV)return false;
       const out=[];
@@ -48,7 +48,7 @@
         T('MAKE THE TARGET IN TWO FOLDS',180,53,11,U.mint);
         panel(70,68,220,30,'#242640');
         T('TARGET',180,79,9,U.muted);
-        target.forEach((row,r)=>row.forEach((v,c)=>{const x=147+c*34,y=91+r*22;R(x,y,28,18,'#343956',4);T(String(v),x+14,y+9,11,v===5?U.blue:U.pink);}));
+        target.forEach((row,r)=>row.forEach((v,c)=>{const x=147+c*34,y=91+r*22;R(x,y,28,18,'#343956',4);T(String(v),x+14,y+9,11,v===15?U.mint:U.muted);}));
         const p=s.paper,rows=p.length,cols=p[0].length,cell=Math.min(47,180/cols,148/rows),left=180-cols*cell/2,top=158;
         for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){const x=left+c*cell,y=top+r*cell;R(x+1,y+1,cell-2,cell-2,'#242640',4);const v=p[r][c];if(v)T(String(v),x+cell/2,y+cell/2,Math.min(17,cell*.38),v===1?U.blue:v===2?U.pink:v===4?U.yellow:U.mint);}
         T(s.foldV?'VERTICAL ✓':'VERTICAL CREASE',90,328,10,s.foldV?U.mint:U.white);

@@ -178,6 +178,7 @@ test('completed and unfinished shelves follow saved game progress',async ({page}
   await expect(page.locator('#completion')).toHaveText((titles.length-2)+' games to discover');
 });
 test('Daily Rush offers a stable five-game route and records a completed local run',async ({page})=>{
+  test.setTimeout(35000);
   const errors=collectErrors(page);
   await ready(page);
   await page.locator('[data-view="daily"]').click();

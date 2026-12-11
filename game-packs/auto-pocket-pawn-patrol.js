@@ -5,8 +5,8 @@
     'Pocket Pawn Patrol',
     'strategy',
     '♟️',
-    'March two pawns across a small board while a rook sweeps the middle rank.',
-    'Tap a pawn, then tap one square diagonally or straight ahead. The rook sweeps after every move. Avoid ending a move on its row in the same column. Get two pawns to the far rank before three are captured.'
+    'March one pawn across a small board while a rook sweeps the middle rank.',
+    'Tap a pawn, then tap one square diagonally or straight ahead. The rook sweeps after every move. Avoid ending a move on its row in the same column. Get a pawn to the far rank before three are captured.'
   ], api => {
     const {base,R,O,T,L,panel}=api.art,U=api.colors;
     const cell=58,left=35,top=88,patrolRow=2;
@@ -26,7 +26,7 @@
       for(const pawn of s.pawns){
         if(pawn.alive&&pawn.r===patrolRow&&pawn.c===s.rook){pawn.alive=false;s.captured++;s.note='The rook caught a pawn on the middle rank.';}
       }
-      if(s.delivered>=2){s.ended=true;api.finish(true,'Two pawns crossed the board in '+s.turn+' moves.');}
+      if(s.delivered>=1){s.ended=true;api.finish(true,'A pawn crossed the board in '+s.turn+' moves.');}
       else if(s.captured>=3||s.pawns.filter(pawn=>pawn.alive).length<2){s.ended=true;api.finish(false,'The patrol closed the route before two pawns could cross.');}
       else if(!s.ended){s.selected=-1;}
       return true;

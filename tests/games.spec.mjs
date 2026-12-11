@@ -428,3 +428,14 @@ test('Pocket Lint Lasso captures a bunny with touch pointer input',async ({page}
   await expect(page.locator('#game-overlay')).toBeHidden();
   expect(errors).toEqual([]);
 });
+test('Pocket Dark Pattern Detox follows the goal instead of the loud button with a touch tap',async ({page})=>{
+  const errors=collectErrors(page);
+  await ready(page);
+  await page.getByRole('button',{name:'Play Pocket Dark Pattern Detox',exact:true}).click();
+  await expect(page.locator('#game-title')).toHaveText('Pocket Dark Pattern Detox');
+  const arena=page.locator('#arena'),rect=await arena.boundingBox();
+  await arena.tap({position:{x:180*rect.width/360,y:302*rect.height/450}});
+  await expect(page.locator('#score')).toHaveText('1');
+  await expect(page.locator('#game-overlay')).toBeHidden();
+  expect(errors).toEqual([]);
+});

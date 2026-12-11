@@ -439,3 +439,5 @@ test('Pocket Dark Pattern Detox follows the goal instead of the loud button with
   await expect(page.locator('#game-overlay')).toBeHidden();
   expect(errors).toEqual([]);
 });
+
+test('Pocket Quiet Crossing accepts a touch tap on the active lane',async ({page})=>{await ready(page);await page.getByRole('button',{name:'Play Pocket Quiet Crossing',exact:true}).click();await expect(page.locator('#game-title')).toHaveText('Pocket Quiet Crossing');await page.locator('#arena').tap({position:{x:48,y:155}});await expect(page.locator('#score')).toHaveText('1');});

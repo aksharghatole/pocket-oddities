@@ -69,7 +69,7 @@ test('Android touch controls edit keyframes, play three flights, and restart',as
     for(let key=0;key<3;key++){
       const x=[54,180,306][key];
       const box=await canvas.boundingBox();
-      await page.mouse.click(box.x+box.width*x/360,box.y+box.height*200/450);
+      await page.touchscreen.tap(box.x+box.width*x/360,box.y+box.height*200/450);
       for(let step=lane;step!==target[key];step+=target[key]>lane?1:-1){
         await page.getByRole('button',{name:target[key]<lane?'UP':'DOWN',exact:true}).tap();
       }

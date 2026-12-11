@@ -403,3 +403,28 @@ test('losing after eight turns shows a retry path',async ({page})=>{
   await expect(page.locator('#game-overlay')).toBeHidden();
   expect(errors).toEqual([]);
 });
+
+test('Pocket Lint Lasso captures a bunny with touch pointer input',async ({page})=>{
+  const errors=collectErrors(page);
+  await ready(page);
+  await page.getByRole('button',{name:'Play Pocket Lint Lasso',exact:true}).click();
+  await expect(page.locator('#game-title')).toHaveText('Pocket Lint Lasso');
+  const arena=page.locator('#arena'),rect=await arena.boundingBox();
+  const points=Array.from({length:24},(_,i)=>{
+    const angle=2*Math.PI*i/24;
+    return{x:rect.x+((70+20*Math.cos(angle))/360)*rect.width,y:rect.y+((151+20*Math.sin(angle))/450)*rect.height};
+  });
+  await page.evaluate(points=>{
+    const canvas=document.querySelector('#arena');
+    Object.defineProperty(canvas,'setPointerCapture',{configurable:true,value:()=>{}});
+    const dispatch=(type,point,buttons)=>canvas.dispatchEvent(new PointerEvent(type,{
+      bubbles:true,cancelable:true,pointerId:9,pointerType:'touch',isPrimary:true,
+      clientX:point.x,clientY:point.y,buttons
+    }));
+    points.forEach((point,index)=>dispatch(index?'pointermove':'pointerdown',point,1));
+    dispatch('pointerup',points[points.length-1],0);
+  },points);
+  await expect(page.locator('#score')).toHaveText('1');
+  await expect(page.locator('#game-overlay')).toBeHidden();
+  expect(errors).toEqual([]);
+});

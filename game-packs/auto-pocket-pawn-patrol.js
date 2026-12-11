@@ -21,8 +21,8 @@
       if(s.pawns.some((other,i)=>i!==index&&other.alive&&other.c===c&&other.r===r))return false;
       p.c=c;p.r=r;s.turn++;
       if(r===0){p.alive=false;s.delivered++;api.addScore(1);s.note='A pawn crossed! '+s.delivered+' / 2.';}
-      s.rook+=s.dir;
-      if(s.rook>=4||s.rook<=0){s.dir*=-1;}
+      const patrolNext=s.rook+s.dir;
+      if(patrolNext<0||patrolNext>4){s.dir*=-1;s.rook+=s.dir;}else s.rook=patrolNext;
       for(const pawn of s.pawns){
         if(pawn.alive&&pawn.r===patrolRow&&pawn.c===s.rook){pawn.alive=false;s.captured++;s.note='The rook caught a pawn on the middle rank.';}
       }

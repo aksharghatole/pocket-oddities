@@ -445,7 +445,10 @@ test('Pocket Quiet Crossing accepts a touch tap on the active lane',async ({page
   await page.getByRole('button',{name:'Play Pocket Quiet Crossing',exact:true}).click();
   await expect(page.locator('#game-title')).toHaveText('Pocket Quiet Crossing');
   const arena=page.locator('#arena'),rect=await arena.boundingBox();
-  await page.waitForTimeout(250);
+  await page.waitForFunction(()=>{
+    const pixel=document.querySelector('#arena').getContext('2d').getImageData(48,155,1,1).data;
+    return pixel[0]===121&&pixel[1]===239&&pixel[2]===196;
+  });
   await arena.tap({position:{x:48*rect.width/360,y:155*rect.height/450}});
   await expect(page.locator('#score')).toHaveText('1');
 });

@@ -403,3 +403,23 @@ test('losing after eight turns shows a retry path',async ({page})=>{
   await expect(page.locator('#game-overlay')).toBeHidden();
   expect(errors).toEqual([]);
 });
+
+test('Pocket Lint Lasso captures a bunny with a touch-drawn loop',async ({page})=>{
+  const errors=collectErrors(page);
+  await ready(page);
+  await page.getByRole('button',{name:'Play Pocket Lint Lasso',exact:true}).click();
+  await expect(page.locator('#game-title')).toHaveText('Pocket Lint Lasso');
+  const arena=page.locator('#arena'),rect=await arena.boundingBox();
+  const touch=await page.context().newCDPSession(page);
+  const toScreen=(x,y)=>({x:rect.x+(x/360)*rect.width,y:rect.y+(y/450)*rect.height,id:1});
+  const steps=24;
+  for(let i=0;i<steps;i++){
+    const angle=2*Math.PI*i/steps;
+    const point=toScreen(70+20*Math.cos(angle),151+20*Math.sin(angle));
+    await touch.send('Input.dispatchTouchEvent',{type:i?'touchMove':'touchStart',touchPoints:[point]});
+  }
+  await touch.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+  await expect(page.locator('#score')).toHaveText('1');
+  await expect(page.locator('#game-overlay')).toBeHidden();
+  expect(errors).toEqual([]);
+});

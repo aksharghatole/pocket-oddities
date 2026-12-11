@@ -24,7 +24,7 @@ test('steering, hail, missed-drop limit, and cloud timeout resolve correctly',()
   const run=create();run.game.action('left');expect(run.state.x).toBe(154);
   run.state.x=180;run.state.fall=[{kind:'hail',x:180,y:370,vy:0}];run.game.update(.01);
   expect(run.state.hearts).toBe(2);
-  for(let n=0;n<3;n++){run.state.fall=[{kind:'rain',x:10,y:429,vy:2}];run.game.update(.01);}
+  for(let n=0;n<3;n++){run.state.fall=[{kind:'rain',x:10,y:431,vy:2}];run.game.update(.01);}
   expect(run.result.won).toBe(false);expect(run.result.message).toContain('Three drops');
   const timed=create();timed.game.update(45);expect(timed.result.won).toBe(false);
 });

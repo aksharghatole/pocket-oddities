@@ -57,7 +57,8 @@ test('canvas levers and timeout are playable without buttons',()=>{
   run.game.tap(180,354);
   expect(run.state.wave).toBe(3);
   const timed=create();
-  timed.game.update(60);
+  timed.state.t=0.05;
+  timed.game.update(0.1);
   expect(timed.result.won).toBe(false);
   expect(timed.result.message).toContain('spinning');
 });

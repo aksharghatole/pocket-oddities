@@ -3,6 +3,10 @@ import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 
 const source=readFileSync(new URL('../game-packs/auto-pocket-moonlit-menagerie.js',import.meta.url),'utf8');
+async function tapGame(page,x,y){
+  const box=await page.locator('canvas').boundingBox();
+  await page.locator('canvas').tap({position:{x:x*box.width/360,y:y*box.height/450}});
+}
 function create(){
   let metadata,factory,controls;
   const window={PocketOddities:{register:(value,build)=>{metadata=value;factory=build;}}};
@@ -36,8 +40,8 @@ test('Android touch flow finds every habitat and restarts',async({page})=>{
   await page.getByRole('button',{name:'Play Pocket Moonlit Menagerie',exact:true}).tap();
   await expect(page.locator('#game-title')).toHaveText('Pocket Moonlit Menagerie');
   for(const [visitor,plot] of [[0,2],[1,3],[2,1],[3,4],[4,0]]){
-    await page.locator('canvas').tap({position:{x:70,y:90+visitor*29}});
-    await page.locator('canvas').tap({position:{x:50,y:278+plot*30}});
+    await tapGame(page,70,105+visitor*27);
+    await tapGame(page,50,278+plot*30);
   }
   await expect(page.locator('#overlay-title')).toHaveText('You did it!');
   await expect(page.locator('#score')).toHaveText('50');

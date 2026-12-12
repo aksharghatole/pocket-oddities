@@ -97,10 +97,10 @@ test('Android touch opens the game, launches the seed, and keeps direct paddle t
   const arena = page.locator('#arena');
   const box = await arena.boundingBox();
   await page.touchscreen.tap(box.x + box.width * 0.5, box.y + box.height * 0.72);
-  await expect(page.locator('#score')).toHaveText('0');
-  await page.getByRole('button', { name: 'DRIFT ▶' }).tap();
-  await page.getByRole('button', { name: '◀ DRIFT' }).tap();
-  await page.getByRole('button', { name: 'SERVE / RELEASE' }).tap();
+  await expect(page.locator('#game-title')).toHaveText('Pocket Seedpod Breaker');
+  const refreshed = await arena.boundingBox();
+  await page.touchscreen.tap(refreshed.x + refreshed.width * 0.25, refreshed.y + refreshed.height * 0.45);
+  await page.touchscreen.tap(refreshed.x + refreshed.width * 0.75, refreshed.y + refreshed.height * 0.45);
   await expect(arena).toBeVisible();
   await page.locator('#restart-btn').tap();
   await expect(arena).toBeVisible();

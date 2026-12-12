@@ -3,12 +3,13 @@
   'use strict';
   window.PocketOddities.register([
     'Pocket Knot Orchestra','puzzle','🪢',
-    'Untangle three stubborn strings by swapping the pegs they pass through.',
-    'Tap two pegs to swap their places. Each string stays tied to its numbered pair. Untangle every crossing in seven swaps or fewer before the concert timer ends.'
+    'Untangle three strings, then play the encore in its exact peg order.',
+    'Tap two pegs to swap their places. Clear every crossing and match the clockwise encore order 1–4–2–5–3–6 in seven swaps or fewer before the concert timer ends.'
   ], api => {
     const {base,R,O,T,L,panel}=api.art;
     const pegs=[[180,126],[276,182],[276,298],[180,354],[84,298],[84,182]];
     const strings=[[0,3],[1,4],[2,5]];
+    const encore=[0,3,1,4,2,5];
     const s=()=>api.state;
     function intersects(a,b,c,d){
       const orient=(p,q,r)=>(q[0]-p[0])*(r[1]-p[1])-(q[1]-p[1])*(r[0]-p[0]);
@@ -29,9 +30,10 @@
       if(m.selected===slot){m.selected=null;m.note='Peg selection cleared.';return;}
       [m.order[m.selected],m.order[slot]]=[m.order[slot],m.order[m.selected]];
       m.selected=null;m.moves++;m.crossings=crossings();
-      m.note=m.crossings===0?'Every string is clear! The orchestra can play.':m.crossings+' crossing'+(m.crossings===1?'':'s')+' remain. '+(7-m.moves)+' swaps left.';
+      const inEncore=m.order.every((label,slot)=>label===encore[slot]);
+      m.note=inEncore?'Encore order matched! The orchestra can play.':m.crossings===0?'Strings clear — match the encore order.':m.crossings+' crossing'+(m.crossings===1?'':'s')+' remain. '+(7-m.moves)+' swaps left.';
       api.beep(m.crossings===0?700:420);
-      if(m.crossings===0){api.addScore(Math.max(10,80-m.moves*8));api.finish(true,'Three strings sing freely. The knot orchestra is ready!');}
+      if(m.crossings===0&&inEncore){api.addScore(Math.max(10,80-m.moves*8));api.finish(true,'Three strings sing freely in the right order. The knot orchestra is ready!');}
       else if(m.moves>=7)api.finish(false,'The pegs ran out of swaps. Try a different untangling order.');
     }
     return {
@@ -64,8 +66,8 @@
           T(String(label+1),x,y+5,13,'#241c31');
         });
         panel(20,386,320,47,'#302742');
-        T(m.note,180,405,10,m.note.includes('remain')?'#edb6a2':'#e5dcef');
-        T('TAP TWO PEGS TO SWAP THEIR POSITIONS',180,422,8,'#a99ab9');
+        T('ENCORE  1 — 4 — 2 — 5 — 3 — 6',180,401,9,'#f1d49a');
+        T(m.note,180,420,9,m.note.includes('remain')?'#edb6a2':'#e5dcef');
       }
     };
   });

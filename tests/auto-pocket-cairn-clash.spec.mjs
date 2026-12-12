@@ -46,7 +46,7 @@ function create(){
   const window={PocketOddities:{register:(value,build)=>{metadata=value;factory=build;}}};
   vm.runInNewContext(source,{window},{timeout:1000});
   const state={score:0},result={},noop=()=>{};
-  const api={state,art:{base:noop,R:noop,O:noop,S:noop,L:noop,T:noop,panel:noop,meter:noop,wrap:noop},controls:value=>{controls=value;},beep:noop,addScore:value=>{state.score+=value;},finish:(won,message)=>{state.ended=true;state.won=won;result.won=won;result.message=message;}};
+  const api={state,art:{base:noop,R:noop,O:noop,S:noop,L:noop,T:noop,panel:noop,meter:noop,wrap:noop},controls:value=>{controls=value;},beep:noop,addScore:value=>{state.score+=value;},finish:(won,message)=>{if(state.ended)return;state.ended=true;state.won=won;result.won=won;result.message=message;}};
   const game=factory(api);game.init();return{game,state,result,metadata,controls};
 }
 function playOptimal(run){

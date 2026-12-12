@@ -1,9 +1,9 @@
 /* Pocket Magnet Fishing — tow charged river-glints into a net. */
 (()=>{'use strict';
 const rounds=[
- {charge:1,pieces:[{x:72,y:155,q:1,target:true},{x:275,y:205,q:1,target:true},{x:180,y:162,q:-1,target:false}]},
- {charge:-1,pieces:[{x:92,y:210,q:-1,target:true},{x:269,y:145,q:-1,target:true},{x:176,y:267,q:1,target:false}]},
- {charge:1,pieces:[{x:95,y:150,q:1,target:true},{x:274,y:240,q:1,target:true},{x:180,y:268,q:-1,target:false}]}
+ {charge:1,pieces:[{x:72,y:155,q:1,target:true},{x:275,y:205,q:1,target:true},{x:180,y:105,q:-1,target:false}]},
+ {charge:-1,pieces:[{x:92,y:210,q:-1,target:true},{x:269,y:145,q:-1,target:true},{x:176,y:105,q:1,target:false}]},
+ {charge:1,pieces:[{x:95,y:150,q:1,target:true},{x:274,y:240,q:1,target:true},{x:180,y:105,q:-1,target:false}]}
 ];
 window.PocketOddities.register(['Pocket Magnet Fishing','reflex','🧲','Tow river-glints into the catch net while steering scrap away with a switchable pole.','Drag the magnet through the pond. Matching glints follow it; opposite-pole scrap is pushed away. Guide both glints into the net at the bottom. Tap FLIP POLE when the target charge changes. Let scrap reach the net and the round is lost.'],api=>{
  let s,dragging=false;

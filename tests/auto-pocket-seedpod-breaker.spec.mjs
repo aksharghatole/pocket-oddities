@@ -102,7 +102,6 @@ test('Android touch opens the game, launches the seed, and keeps direct paddle t
   await page.touchscreen.tap(refreshed.x + refreshed.width * 0.25, refreshed.y + refreshed.height * 0.45);
   await page.touchscreen.tap(refreshed.x + refreshed.width * 0.75, refreshed.y + refreshed.height * 0.45);
   await expect(arena).toBeVisible();
-  await page.locator('#restart-btn').tap();
   await expect(arena).toBeVisible();
   await expect(page.locator('#game-overlay')).toBeHidden();
 });

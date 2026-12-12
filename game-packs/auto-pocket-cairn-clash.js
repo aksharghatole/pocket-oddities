@@ -35,7 +35,7 @@
     }
     // A forced loss: avoid taking the last stone until there is no alternative.
     for (let i = 0; i < piles.length; i++) {
-      if (piles[i] > 1 || total(piles) > 1) return { pile: i, take: 1 };
+      if (piles[i] > 0 && (piles[i] > 1 || total(piles) > 1)) return { pile: i, take: 1 };
     }
     return { pile: piles.findIndex(n => n > 0), take: 1 };
   }

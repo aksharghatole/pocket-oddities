@@ -1,0 +1,9 @@
+import {test,expect} from '@playwright/test';
+import {readFileSync} from 'node:fs';
+import vm from 'node:vm';
+const source=readFileSync(new URL('../game-packs/auto-pocket-claywheel.js',import.meta.url),'utf8');
+function create(){let metadata,factory,controls;const window={PocketOddities:{register:(m,f)=>{metadata=m;factory=f;}}};vm.runInNewContext(source,{window});const state={score:0},api={state,art:{base(){},R(){},O(){},T(){},L(){},panel(){}},controls:c=>controls=c,beep(){},addScore:n=>state.score+=n,finish:(won,message)=>{state.ended=true;state.won=won;state.message=message;}};const game=factory(api);game.init();return{metadata,state,game,controls};}
+test('registers accessible shaping controls',()=>{const r=create();expect(r.metadata[0]).toBe('Pocket Claywheel');expect(r.controls.map(c=>c[1])).toEqual(['narrow','set','widen']);});
+test('matches all ten guide bands and wins',()=>{const r=create();const widths=[8,10,12,14,16,14,12,10,8,6];for(const width of widths){while(r.state.width<width)r.game.action('widen');while(r.state.width>width)r.game.action('narrow');r.game.action('set');}expect(r.state.won).toBe(true);expect(r.state.bands).toEqual(widths);expect(r.state.score).toBe(100);});
+test('wrong widths crack a band and three cracks end the session',()=>{const r=create();for(let i=0;i<3;i++){r.game.action('narrow');r.game.action('set');}expect(r.state.ended).toBe(true);expect(r.state.won).toBe(false);});
+test('Android touch controls shape and set a band',async({page})=>{await page.setViewportSize({width:360,height:740});await page.goto('/');await page.getByRole('searchbox',{name:'Search games'}).fill('Pocket Claywheel');await page.getByRole('button',{name:'Play Pocket Claywheel',exact:true}).tap();await page.getByRole('button',{name:/WIDEN/}).tap();await page.getByRole('button',{name:/SET BAND/}).tap();await expect(page.locator('#game-title')).toHaveText('Pocket Claywheel');await expect(page.locator('#game-overlay')).toBeHidden();});

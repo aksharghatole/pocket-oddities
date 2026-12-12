@@ -60,7 +60,6 @@
         api.beep(170);
       }
       if (m.wins >= 2 || m.losses >= 2 || m.duel >= COURSES.length) {
-        m.ended = true;
         m.won = m.wins >= 2;
         api.finish(m.won, m.won
           ? 'Two cairns held their shape. The moon-crab bows to your patience.'

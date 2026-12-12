@@ -15,13 +15,12 @@
       row[slot]=false;m.held={tier,slot};m.phase='place';m.note='BLOCK LIFTED · CHOOSE A TOP LANE';api.beep(420);return;
     }
       const lane=clamp(id,0,2);if(!m.held)return;
-      if(m.tower[0].filter(Boolean).length<2){finish(m,false);return;}
-      if(m.tower.length>=8){finish(m,false);return;}
-      if(m.tower.at(-1).filter(Boolean).length===3)m.tower.push([false,false,false]);
-      m.tower.at(-1)[lane]=true;m.moves++;m.held=null;m.phase='remove';
+      if(m.tower.at(-1).filter(Boolean).length<2){finish(m,false);return;}
+      if(m.tower[0].filter(Boolean).length===3){if(m.tower.length>=8){finish(m,false);return;}m.tower.unshift([false,false,false]);}
+      m.tower[0][lane]=true;m.moves++;m.held=null;m.phase='remove';
       const mass=m.tower.slice(1).reduce((sum,row)=>sum+row.reduce((acc,filled,i)=>acc+(filled?i-1:0),0),0);
       m.balance=clamp(50+mass*4,0,100);m.note='BLOCK SET · '+(6-m.moves)+' MOVES LEFT';api.addScore(10);api.beep(560);
-      if(m.balance<12||m.balance>88||m.tower[0].filter(Boolean).length<2)finish(m,false);
+      if(m.balance<12||m.balance>88||m.tower.at(-1).filter(Boolean).length<2)finish(m,false);
       else if(m.moves>=6)finish(m,true);
     }
     return{

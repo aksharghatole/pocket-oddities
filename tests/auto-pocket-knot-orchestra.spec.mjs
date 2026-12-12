@@ -16,10 +16,14 @@ test('registers a six-peg untangling puzzle with a cancel control',()=>{
   expect(run.state.order).toHaveLength(6);expect(run.state.crossings).toBeGreaterThan(0);
   expect(run.controls[0][1]).toBe('cancel');
 });
-test('three peg swaps untangle the strings and score the win',()=>{
+test('three peg swaps untangle the strings, match the encore, and score the win',()=>{
   const run=create();
-  for(const [a,b] of [[1,3],[2,3],[3,4]]){run.game.tap(...[[180,126],[276,182],[276,298],[180,354],[84,298],[84,182]][a]);run.game.tap(...[[180,126],[276,182],[276,298],[180,354],[84,298],[84,182]][b]);}
-  expect(run.state.crossings).toBe(0);expect(run.result.won).toBe(true);expect(run.state.score).toBeGreaterThan(0);
+  const swaps=[[1,3],[2,3],[3,4]],pegs=[[180,126],[276,182],[276,298],[180,354],[84,298],[84,182]];
+  for(const [index,[a,b]] of swaps.entries()){
+    run.game.tap(...pegs[a]);run.game.tap(...pegs[b]);
+    if(index===0){expect(run.state.crossings).toBe(0);expect(run.state.ended).toBe(false);expect(run.state.note).toContain('encore order');}
+  }
+  expect(run.state.crossings).toBe(0);expect(run.state.order).toEqual([0,3,1,4,2,5]);expect(run.result.won).toBe(true);expect(run.state.score).toBeGreaterThan(0);
 });
 test('cancel, swap limit, and timer have clear outcomes',()=>{
   const run=create();run.game.tap(180,126);run.game.action('cancel');expect(run.state.selected).toBeNull();

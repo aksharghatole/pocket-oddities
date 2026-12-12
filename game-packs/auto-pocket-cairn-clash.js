@@ -143,7 +143,10 @@
           const x = xs[pile], count = m.piles[pile];
           if (pile === m.selected && m.turn === 'you') {
             R(x - 36, 119, 72, 206, '#3d555a', 14);
-            R(x - 36, 119, 72, 206, '#edc57d', 2);
+            L(x - 29, 119, x + 29, 119, '#edc57d', 2);
+            L(x - 29, 325, x + 29, 325, '#edc57d', 2);
+            L(x - 36, 126, x - 36, 318, '#edc57d', 2);
+            L(x + 36, 126, x + 36, 318, '#edc57d', 2);
           }
           for (let stone = 0; stone < count; stone++) {
             const cy = 302 - stone * 27;

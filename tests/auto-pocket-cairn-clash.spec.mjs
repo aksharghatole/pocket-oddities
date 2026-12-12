@@ -22,7 +22,7 @@ function crabMove(piles){
   for(let i=0;i<piles.length;i++)for(let take=1;take<=Math.min(3,piles[i]);take++){
     const next=[...piles];next[i]-=take;if(total(next)>0&&!canWin(next))return{i,take};
   }
-  for(let i=0;i<piles.length;i++)if(piles[i]>1||total(piles)>1)return{i,take:1};
+  for(let i=0;i<piles.length;i++)if(piles[i]>0&&(piles[i]>1||total(piles)>1))return{i,take:1};
   return{i:piles.findIndex(n=>n>0),take:1};
 }
 function winningLine(start){

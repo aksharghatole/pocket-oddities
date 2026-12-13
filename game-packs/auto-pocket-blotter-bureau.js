@@ -1,7 +1,7 @@
 /* Pocket Blotter Bureau — rescue wet letters without smearing the ink. */
 (()=>{'use strict';
 window.PocketOddities.register(
- ['Pocket Blotter Bureau','reflex','🖋️','Rescue three freshly written letters with careful dabs and a well-wrung blotter.','Press and hold each blue ink blot until its ring closes, then lift. After two dabs, press and hold the blue cloth at the bottom to wring it out. Avoid touching dry paper or holding too long. Three smears end your shift.'],
+ ['Pocket Blotter Bureau','reflex','🖋️','Rescue three freshly written letters with careful dabs and a well-wrung blotter.','Press and hold each blue ink blot until its bar fills, then lift. After two dabs, press and hold the blue cloth at the bottom to wring it out. Avoid touching dry paper or holding too long. Three smears end your shift.'],
  api=>{
   const clamp=api.helpers.clamp;
   const letters=[
@@ -14,7 +14,7 @@ window.PocketOddities.register(
   function stain(message){if(s.ended||!hold||hold.penalized)return;hold.penalized=true;s.smears++;s.note=message;if(s.smears>=3)api.finish(false,'Three ink smears. The letters need a steadier hand.');}
   function init(){s=api.state;s.score=0;s.page=0;s.smears=0;s.absorbency=0;s.note='Press a blue blot until its ring closes.';s.ended=false;hold=null;newPage();}
   function down(x,y){if(s.ended)return;hold=null;if(y>=376&&y<=440&&x>=70&&x<=290){hold={kind:'wring',time:0,penalized:false};return;}const spot=s.spots.findIndex(p=>!p.done&&Math.hypot(x-p.x,y-p.y)<31);if(spot<0){hold={kind:'miss',time:0,penalized:false};stain('Careful — keep the damp cloth on the ink.');return;}if(s.absorbency>=.78){hold={kind:'miss',time:0,penalized:false};stain('The cloth is full. Wring it on the blue strip.');return;}hold={kind:'dab',spot,time:0,penalized:false};s.note='Hold steady. Let the paper drink the ink.';}
-  function move(x,y){if(!hold||s.ended)return;if(hold.kind==='dab'){const p=s.spots[hold.spot];if(Math.hypot(x-p.x,y-p.y)>42)stain('A moving dab dragged the ink. Lift between blots.');}else if(hold.kind==='wring'&&(y<366||x<60||x>300))stain('Keep the wringing cloth inside its blue strip.');}
+  function move(x,y){if(!hold||s.ended)return;if(hold.kind==='dab'){const p=s.spots[hold.spot];if(Math.hypot(x-p.x,y-p.y)>42){stain('A moving dab dragged the ink. Lift between blots.');p.progress=0;hold.kind='miss';}}else if(hold.kind==='wring'&&(y<366||x<60||x>300)){stain('Keep the wringing cloth inside its blue strip.');hold.kind='miss';}}
   function update(dt){if(!hold||s.ended)return;dt=clamp(Number(dt)||0,0,.1);hold.time+=dt;
    if(hold.kind==='wring'){if(hold.time>=.48){s.absorbency=0;s.note='Fresh and dry. Back to the letter.';hold.kind='wrung';}return;}
    if(hold.kind!=='dab')return;const p=s.spots[hold.spot];p.progress=clamp(hold.time/.52,0,1);

@@ -8,7 +8,6 @@
     'For each post, choose BOOST, CHECK, or LOG OFF. Boosts earn the most reach but spend credibility and add backlash. Checks earn modest reach, restore credibility, and cool backlash. Logging off restores a little credibility and cools backlash, but earns no reach. Finish all seven posts with at least 65 reach, 3 credibility, and no more than 4 backlash to win.'
   ], api => {
     const { base, R, T, meter } = api.art;
-    const C = api.colors;
     const posts = [
       { text: 'TOASTER SAYS SOUP IS A DRINK', tag: 'Kitchen dispute', heat: 3, trend: 9, truth: 0 },
       { text: 'PIGEON CLAIMS SIDEWALKS ARE OPTIONAL', tag: 'City desk', heat: 1, trend: 4, truth: 1 },

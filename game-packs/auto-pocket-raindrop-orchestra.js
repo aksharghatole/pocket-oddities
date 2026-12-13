@@ -7,12 +7,12 @@
    const lanes=[2,0,3,1,2], colors=['#a9d7e8','#f0c979','#c5a3e0','#99d2ae'];
    function next(s){s.noteIndex++;s.y=100;s.cooldown=.35;s.note='Listen for the next drop.';if(s.noteIndex>=lanes.length){s.active=false;api.finish(true,'Five rain-notes, caught in tune.');}}
    function strike(lane){const s=api.state;if(!s.active||s.ended||s.cooldown>0)return;
-    if(Math.abs(s.y-322)<=32&&lane===lanes[s.noteIndex]){api.addScore(10);api.beep(440+lane*90);next(s);}
+    if(Math.abs(s.y-322)<=55&&lane===lanes[s.noteIndex]){api.addScore(10);api.beep(440+lane*90);next(s);}
     else{s.misses++;s.note='A splash missed the melody.';api.beep(140);if(s.misses>=3){s.active=false;api.finish(false,'Three notes slipped past the bowls.');}else if(Math.abs(s.y-322)<=32){next(s);}}
    }
    return{
-    init(){const s=api.state;s.noteIndex=0;s.y=100;s.speed=112;s.misses=0;s.cooldown=.35;s.active=true;s.note='Catch the drop at the golden line.';},
-    update(dt){const s=api.state;if(!s.active||s.ended)return;s.cooldown=Math.max(0,s.cooldown-dt);s.y+=s.speed*dt;s.speed=112+s.noteIndex*14;if(s.y>380){s.misses++;api.beep(130);if(s.misses>=3){s.active=false;api.finish(false,'Three notes slipped past the bowls.');}else next(s);}},
+    init(){const s=api.state;s.noteIndex=0;s.y=100;s.speed=85;s.misses=0;s.cooldown=.35;s.active=true;s.note='Catch the drop at the golden line.';},
+    update(dt){const s=api.state;if(!s.active||s.ended)return;s.cooldown=Math.max(0,s.cooldown-dt);s.y+=s.speed*dt;s.speed=85+s.noteIndex*8;if(s.y>380){s.misses++;api.beep(130);if(s.misses>=3){s.active=false;api.finish(false,'Three notes slipped past the bowls.');}else next(s);}},
     tap(x,y){if(y<275||y>374)return;strike(Math.max(0,Math.min(3,Math.floor((x-30)/82))));},
     action(n){if(n.startsWith('lane-'))strike(Number(n.slice(5)));},
     timeout(){if(!api.state.ended)api.finish(false,'The storm song faded before its last note.');},

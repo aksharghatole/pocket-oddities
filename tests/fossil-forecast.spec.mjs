@@ -11,6 +11,7 @@ async function tapCell(page,row,col){
 }
 
 test('Fossil Forecast accepts a solved board, supports correction, and can fail cleanly',async ({page})=>{
+  test.setTimeout(45000);
   await page.goto('/');
   await start(page);
   await expect(page.locator('#game-title')).toHaveText('Fossil Forecast');

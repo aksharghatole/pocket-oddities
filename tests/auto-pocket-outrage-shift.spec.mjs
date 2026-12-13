@@ -68,6 +68,16 @@ test('ignores unknown actions and accepts canvas touch-zone choices', () => {
   expect(run.state.post).toBe(1);
 });
 
+test('draws each feed state and the final result without missing art helpers', () => {
+  const run = createGame();
+  run.game.draw();
+  for (const action of ['boost', 'check', 'offline', 'check', 'boost', 'offline', 'check']) {
+    run.game.action(action);
+    run.game.draw();
+  }
+  expect(run.api.result).toBeTruthy();
+});
+
 test('Android touch advances the feed through the drawn BOOST control', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 680 });
   await page.goto('/');

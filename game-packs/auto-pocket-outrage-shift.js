@@ -103,9 +103,8 @@
           { x: 250, label: 'HEAT', value: s.backlash, max: 10, color: '#ee6675' }
         ];
         for (const b of bars) {
-          T(b.label, b.x + 40, 78, 9, '#93a4bb');
-          T(String(b.value), b.x + 82, 78, 12, b.color);
-          meter(b.x, 88, 98, 8, Math.min(1, b.value / b.max), b.color);
+          meter(b.label, b.value, b.max, b.x, 88, b.color, 98);
+          T(String(b.value), b.x + 88, 79, 9, b.color);
         }
 
         R(22, 111, 316, 143, '#202b40', 14);

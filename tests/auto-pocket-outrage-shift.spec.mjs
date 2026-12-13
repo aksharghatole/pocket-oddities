@@ -12,7 +12,12 @@ function createGame() {
   const state = { score: 0, elapsed: 0, level: 1, ended: false, t: 0 };
   const api = {
     state,
-    art: { base() {}, R() {}, T() {}, meter() {} },
+    art: {
+      base() {}, R() {}, T() {},
+      meter: (label, value, max, x, y, color, width) => {
+        if (typeof label !== 'string' || !Number.isFinite(value) || !Number.isFinite(max) || !Number.isFinite(x) || !Number.isFinite(y) || typeof color !== 'string' || !Number.isFinite(width)) throw new Error('Invalid meter arguments');
+      }
+    },
     colors: {},
     controls: buttons => { api.buttons = buttons; },
     addScore: amount => { state.score += amount; },

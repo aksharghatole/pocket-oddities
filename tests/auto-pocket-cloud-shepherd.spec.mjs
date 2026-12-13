@@ -17,7 +17,7 @@ test('registers the cloud route and initializes its first garden',()=>{
  expect(r.metadata[0]).toBe('Pocket Cloud Shepherd');
  expect(r.metadata[1]).toBe('reflex');
  expect(r.state.delivered).toBe(0);
- expect(r.state.targetY).toBe(142);
+ expect(r.state.targetY).toBe(105);
 });
 
 test('gusts steer vertically and CALM damps an overshoot',()=>{
@@ -33,7 +33,7 @@ test('gusts steer vertically and CALM damps an overshoot',()=>{
 
 test('five correctly guided clouds water the route',()=>{
  const r=create();
- for(const y of [142,306,188,322,126])deliver(r,y);
+ for(const y of [105,168,231,294,355])deliver(r,y);
  expect(r.api.result.won).toBe(true);
  expect(r.state.delivered).toBe(5);
  expect(r.state.score).toBe(60);

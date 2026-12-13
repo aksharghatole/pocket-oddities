@@ -22,12 +22,11 @@ window.PocketOddities.register(
    if(p.done&&hold.time>=.88)stain('Too long! You printed the blot into the paper. Lift sooner.');
   }
   function up(){if(hold?.kind==='wring'&&hold.time<.48)s.note='Hold the cloth on the strip a little longer.';if(hold?.kind==='dab'&&hold.time<.52)s.note='That blot is still wet. Try a slower, steadier press.';hold=null;}
-  function tap(x,y){down(x,y);if(hold?.kind==='dab')s.note='Press and hold to soak, then lift.';up();}
   function draw(){if(!s)return;const a=api.art,{base,R,O,L,T}=a;base('#233642');R(0,0,360,450,'#233642');T('BLOTTER BUREAU',180,28,18,'#f4e5c8');T('LETTER '+Math.min(s.page+1,3)+' / 3     SMEARS '+s.smears+' / 3',180,52,10,'#b6d2d2');
    R(38,77,284,277,'#e3d0aa',12);R(48,87,264,257,'#f4e8ce',8);T(letters[Math.min(s.page,2)].name,180,111,11,'#576576');
    for(let i=0;i<3;i++){const y=139+i*42;R(75,y,210,2,'#d5c9ae');}
    s.spots.forEach((p,i)=>{if(p.done){O(p.x,p.y,10,'#d8c9a8');T('✓',p.x,p.y+4,11,'#4e887a');}else{O(p.x,p.y,14,'#445fc3');a.S?.(p.x,p.y,19,'#8fa7ed',2);const prog=hold?.kind==='dab'&&hold.spot===i?p.progress:0;if(prog>0){a.S?.(p.x,p.y,22,'#f5d683',3);R(p.x-18,p.y+24,36*prog,3,'#f5d683',2);}else O(p.x,p.y,4,'#d6dcff');}});
    T('DAB',180,332,9,'#6a6a63');R(61,379,238,45,'#3f6f93',10);R(70,386,220,31,'#6498b8',8);T(hold?.kind==='wring'?'WRING…':'WRING THE CLOTH',180,406,11,'#eff2d8');R(66,433,228,7,'#3c5360',3);R(66,433,228*clamp(s.absorbency,0,1),7,s.absorbency>.65?'#e29b6f':'#a6d7c4',3);T(s.note,180,366,9,'#f2e2bd');
   }
-  return{init,down,move,up,tap,update,draw};
+  return{init,down,move,up,update,draw};
  });})();

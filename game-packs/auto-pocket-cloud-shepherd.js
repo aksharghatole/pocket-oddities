@@ -2,7 +2,7 @@
 (() => {
   'use strict';
 
-  const route = [142, 306, 188, 322, 126];
+  const route = [105, 168, 231, 294, 355];
   const colors = ['#f3c969', '#8dd9d2', '#f1a4c8', '#b6a5f2', '#f5a76e'];
 
   window.PocketOddities.register(

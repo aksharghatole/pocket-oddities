@@ -90,6 +90,8 @@ test('Android touch advances the feed through the drawn BOOST control', async ({
   await page.getByRole('button', { name: 'Play Pocket Outrage Shift', exact: true }).tap();
   const canvas = page.locator('#arena');
   const before = await canvas.evaluate(c => Array.from(c.getContext('2d').getImageData(0, 0, 360, 450).data));
-  await canvas.tap({ position: { x: 70, y: 365 } });
+  const bounds = await canvas.boundingBox();
+  expect(bounds).not.toBeNull();
+  await canvas.tap({ position: { x: bounds.width * 70 / 360, y: bounds.height * 365 / 450 } });
   await expect.poll(() => canvas.evaluate(c => Array.from(c.getContext('2d').getImageData(0, 0, 360, 450).data))).not.toEqual(before);
 });

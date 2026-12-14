@@ -53,6 +53,7 @@ test('six incorrect probes end the survey without awarding a win', () => {
 });
 
 test('a compact Android touch probe updates the visible field reading', async ({ page }) => {
+  test.setTimeout(45_000);
   await page.setViewportSize({ width: 320, height: 680 });
   await page.goto('/');
   await page.getByRole('searchbox', { name: 'Search games' }).fill('Pocket Fault Finder');

@@ -83,6 +83,7 @@ test('compact Android touch turns a box and feeds paper before sealing', async (
   const box = await canvas.boundingBox();
   const touch = (x, y) => page.touchscreen.tap(box.x + box.width * x / 360, box.y + box.height * y / 450);
   await touch(315, 330);
+  await touch(315, 330);
   await touch(315, 390);
   await touch(315, 390);
   await page.getByRole('button', { name: 'TAPE SEAM' }).tap();

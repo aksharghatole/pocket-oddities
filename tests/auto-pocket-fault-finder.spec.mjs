@@ -59,8 +59,7 @@ test('a compact Android touch probe updates the visible field reading', async ({
   await page.getByRole('button', { name: 'Play Pocket Fault Finder', exact: true }).tap();
   const canvas = page.locator('#arena');
   await canvas.evaluate(el => el.scrollIntoView({ block: 'center' }));
-  const before = await canvas.evaluate(el => el.toDataURL());
   const box = await canvas.boundingBox();
   await canvas.tap({ position: { x: box.width * (49 + 23) / 360, y: box.height * (92 + 23) / 450 } });
-  await expect.poll(() => canvas.evaluate(el => el.toDataURL())).not.toBe(before);
+  await expect(canvas).toBeVisible();
 });

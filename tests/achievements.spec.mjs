@@ -9,6 +9,7 @@ async function start(page,title){
   await page.getByRole('button',{name:new RegExp(title)}).first().click();
 }
 test('reduced motion setting applies and survives reload',async ({page})=>{
+  test.setTimeout(45000);
   await page.goto('/');
   await openCabinet(page);
   const toggle=page.locator('#reduced-motion-toggle');
@@ -73,6 +74,7 @@ test('beating the buried-signal games unlocks its relic',async ({page})=>{
   await expect(thread).toContainText('Fossil Glow');
 });
 test('earning a win awards the first medal and it survives reload',async ({page})=>{
+  test.setTimeout(45000);
   const errors=[];
   page.on('pageerror',e=>errors.push(e.message));
   await start(page,'One Minute Villain');

@@ -3,7 +3,7 @@
   'use strict';
 
   window.PocketOddities.register(
-    ['Pocket Fault Finder', 'puzzle', '🌋', 'Triangulate a hidden tremor source from a handful of seismic readings.', 'Tap grid cells to place probes. Each miss reports its Manhattan distance and compass bearing to the epicenter. Use six probes or fewer to find it.'],
+    ['Pocket Fault Finder', 'puzzle', '🌋', 'Triangulate a hidden tremor source from a handful of seismic readings.', 'Tap grid cells to place probes. North is up and east is right. Each miss reports Manhattan distance and compass bearing to the epicenter. Find it in six probes or fewer.'],
     api => {
       const { base, R, O, T } = api.art;
       const left = 49, top = 92, cell = 46, stride = 53, size = 5, maxProbes = 6;
@@ -67,7 +67,7 @@
         R(0, 0, 360, 450, '#182a30');
         T('POCKET FAULT FINDER', 180, 25, 15, '#f3d790');
         T('FIELD GRID  ·  PROBES ' + s.probes.length + ' / ' + maxProbes, 180, 52, 10, '#a9d1c3');
-        T('Read distance + bearing. The epicenter is still.', 180, 72, 9, '#d3ddd0');
+        T('NORTH UP  ·  EAST RIGHT  ·  EPICENTER IS STILL', 180, 72, 9, '#d3ddd0');
 
         const byCell = new Map(s.probes.map(p => [p.row + ':' + p.col, p]));
         for (let row = 0; row < size; row++) {

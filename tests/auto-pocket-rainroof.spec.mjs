@@ -40,6 +40,21 @@ test('Rainroof shelters the candle through all three storms', () => {
   expect(g.state.score).toBe(90);
 });
 
+test('point-by-point Android taps can stitch each roof', () => {
+  const g = boot();
+  for (const route of routes) {
+    for (const point of route) {
+      g.game.down(...point);
+      g.game.tap(...point);
+      g.game.up();
+    }
+    expect(g.state.phase).toBe('storm');
+    g.game.update(1.1);
+  }
+  expect(g.api.result.won).toBe(true);
+  expect(g.state.score).toBe(90);
+});
+
 test('chimney contact is rejected and redraw clears the failed line', () => {
   const g = boot(); g.state.round = 1;
   stitch(g.game, [[42, 236], [120, 154], [175, 201], [240, 154], [318, 236]]);

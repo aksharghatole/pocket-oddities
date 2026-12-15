@@ -44,11 +44,11 @@
       if(m.ended)return; preview(m);
       if(m.trace===m.pipes.length){
         m.stage++;api.addScore(20);api.beep(620);
-        if(m.stage===boards.length){m.ended=true;api.finish(true,'Three clear runs. The cisterns are singing.');return;}
+        if(m.stage===boards.length){api.finish(true,'Three clear runs. The cisterns are singing.');return;}
         setup(m);m.note='Clear flow! A longer run is waiting.';return;
       }
       m.leaks++;m.note=`Leak after ${m.trace} pipe${m.trace===1?'':'s'}. Follow the blue trace to the next bend.`;api.beep(155);
-      if(m.leaks>=3){m.ended=true;api.finish(false,'Three leaks flooded the garden. Reset and try again.');}
+      if(m.leaks>=3){api.finish(false,'Three leaks flooded the garden. Reset and try again.');}
     }
     return {
       init(){const m=api.state;m.stage=0;m.leaks=0;m.ended=false;setup(m);api.controls([['FLOW','flow',true]]);},

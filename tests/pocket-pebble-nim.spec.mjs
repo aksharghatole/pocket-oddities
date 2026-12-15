@@ -39,7 +39,7 @@ test('touch selection and last stone resolve the match', () => {
   r.game.action('take1');
   expect(r.outcome()).toBe(true);
 });
-test('compact Android taps select piles and finish a series', async ({ page }) => {
+test('compact Android taps select piles and return to the arcade', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 680 });
   await page.goto('/');
   await page.getByRole('searchbox', { name: 'Search games' }).fill('Pocket Pebble Nim');
@@ -48,7 +48,8 @@ test('compact Android taps select piles and finish a series', async ({ page }) =
   await canvas.tap({ position: { x: box.width * 76 / 360, y: box.height * 210 / 450 } });
   await page.getByRole('button', { name: 'TAKE 1', exact: true }).tap();
   await expect(page.locator('#score')).toHaveText('0');
-  // Restart restores the first board and clears the series.
-  await page.getByRole('button', { name: 'Restart', exact: true }).tap();
+  await page.locator('#back-btn').tap();
+  await expect(page.getByRole('searchbox', { name: 'Search games' })).toBeVisible();
+  await page.getByRole('button', { name: 'Play Pocket Pebble Nim', exact: true }).tap();
   await expect(page.locator('#score')).toHaveText('0');
 });

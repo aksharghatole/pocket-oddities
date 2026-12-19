@@ -14,17 +14,17 @@ concurrency:
   cancel-in-progress: true
 jobs:
   browser-shards:
-    name: Browser tests (${{ matrix.project }}, shard ${{ matrix.shard }}/2)
+    name: Browser tests (${{ matrix.project }}, shard ${{ matrix.shard }}/3)
     runs-on: ubuntu-latest
     timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
         project: [android-pixel, android-compact]
-        shard: [1, 2]
+        shard: [1, 2, 3]
     env:
       TEST_PROJECT: ${{ matrix.project }}
-      TEST_SHARD: ${{ matrix.shard }}/2
+      TEST_SHARD: ${{ matrix.shard }}/3
       REPORT_ARTIFACT: pocket-oddities-game-test-report-${{ matrix.project }}-${{ matrix.shard }}
     steps:
       - name: Checkout
@@ -87,7 +87,7 @@ jobs:
     if: always()
     runs-on: ubuntu-latest
     steps:
-      - name: Require all four browser shards to pass
+      - name: Require all six browser shards to pass
         env:
           SHARD_RESULT: ${{ needs.browser-shards.result }}
         run: test "$SHARD_RESULT" = success

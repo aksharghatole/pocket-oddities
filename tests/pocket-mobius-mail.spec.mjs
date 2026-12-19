@@ -61,7 +61,8 @@ test('compact Android touch can cross the seam and deliver a parcel', async ({ p
   await page.goto('/');
   await page.getByRole('searchbox', { name: 'Search games' }).fill('Pocket Möbius Mail');
   await page.getByRole('button', { name: 'Play Pocket Möbius Mail', exact: true }).tap();
-  await page.getByRole('button', { name: 'FORWARD ▶', exact: true }).tap({ count: 3 });
+  const forward = page.getByRole('button', { name: 'FORWARD ▶', exact: true });
+  for (let step = 0; step < 3; step++) await forward.tap();
   await page.getByRole('button', { name: 'DELIVER', exact: true }).tap();
   await expect(page.locator('#score')).toHaveText('25');
   await expect(page.locator('#game-title')).toHaveText('Pocket Möbius Mail');

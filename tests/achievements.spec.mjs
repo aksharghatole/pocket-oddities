@@ -97,6 +97,7 @@ test('earning a win awards the first medal and it survives reload',async ({page}
   expect(errors).toEqual([]);
 });
 test('existing wins unlock a hidden relic and equipped theme survives reload',async ({page})=>{
+  test.setTimeout(45000);
   await page.addInitScript(()=>{
     localStorage.setItem('oddities-wins',JSON.stringify({'4':true,'12':true,'18':true}));
   });

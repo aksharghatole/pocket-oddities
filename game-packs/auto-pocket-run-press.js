@@ -1,57 +1,58 @@
 (() => {
   'use strict';
   window.PocketOddities.register([
-    'Pocket Run Press','puzzle','🗜️',
-    'Compress consecutive ink marks into short runs.',
-    'Tap between marks to split the strip into runs of identical symbols. Use the fewest runs possible. Press to submit. Complete three strips with three tries.'
+    'Pocket Run Press','puzzle','🖨',
+    'Compress ribbons into runs of matching ink.',
+    'Read each ribbon left to right. Tap the gaps where a new color begins, then press. Mark every color change and no other gaps. Finish three ribbons before three mistakes.'
   ],api=>{
-    const strips=['AAABBCC','BBACCCAA','CCBAABBBB'];
+    const ribbons=['AABBA','ABBBBA','BAABBAA'];
     const {base,R,T}=api.art;
-    function reset(s){s.cuts=new Set();s.note='Tap a gap to add or remove a cut.';}
-    function valid(s){
-      const a=strips[s.round];
-      for(let i=1;i<a.length;i++)if(s.cuts.has(i)!==(a[i]!==a[i-1]))return false;
-      return true;
-    }
-    function gap(i,n){return 30+i*300/n;}
+    function gapX(i){return 28+i*44;}
     return {
-      init(){const s=api.state;s.round=0;s.tries=3;reset(s);api.controls([['PRESS','press',true],['CLEAR','clear']]);},
+      init(){
+        Object.assign(api.state,{round:0,cuts:new Set(),errors:0});
+        api.controls([['PRESS','press',true],['CLEAR','clear']]);
+      },
       tap(x,y){
-        const s=api.state;if(s.ended||y<155||y>=290)return;
-        const n=strips[s.round].length;
-        for(let i=1;i<n;i++)if(Math.abs(x-gap(i,n))<=15){
-          if(s.cuts.has(i))s.cuts.delete(i);else s.cuts.add(i);
-          s.note='Cut '+i+' toggled.';return;
+        const s=api.state;if(s.ended||y<230||y>310)return;
+        const n=ribbons[s.round].length;
+        for(let i=1;i<n;i++){
+          if(Math.abs(x-gapX(i))<=17){
+            if(s.cuts.has(i))s.cuts.delete(i);else s.cuts.add(i);
+            return;
+          }
         }
       },
       action(name){
         const s=api.state;if(s.ended)return;
-        if(name==='clear'){reset(s);return;}
+        if(name==='clear'){s.cuts.clear();return;}
         if(name!=='press')return;
-        if(!valid(s)){
-          s.tries--;s.note='Split only where symbols change.';api.beep(220);
-          if(!s.tries)api.finish(false,'Press jammed.');return;
+        const ribbon=ribbons[s.round];
+        const correct=Array.from({length:ribbon.length-1},(_,i)=>i+1)
+          .every(i=>s.cuts.has(i)===(ribbon[i]!==ribbon[i-1]));
+        if(!correct){
+          s.errors++;api.beep(170);
+          if(s.errors>=3)api.finish(false,'Three ribbons misprinted.');
+          return;
         }
-        api.addScore(20);api.beep(620);
-        if(s.round===2){api.finish(true,'All strips compressed.');return;}
-        s.round++;reset(s);s.note='Strip pressed. Next strip.';
+        api.addScore(20);
+        if(s.round===ribbons.length-1){api.finish(true,'All ribbons compressed!');return;}
+        s.round++;s.cuts.clear();
       },
       draw(){
-        const s=api.state,a=strips[s.round],palette={A:'#e8b560',B:'#55b8a3',C:'#a19be8'};
-        base('#263448');R(0,0,360,450,'#263448');
-        T('POCKET RUN PRESS',180,28,17,'#f6d59b');
-        T('STRIP '+(s.round+1)+' / 3  ·  TRIES '+s.tries,180,53,11,'#c5dce3');
-        T('RUNS '+(s.cuts.size+1),180,100,15,'#f6d59b');
-        for(let i=0;i<a.length;i++){
-          const x=gap(i,a.length),w=300/a.length;
-          R(x+2,165,w-4,65,palette[a[i]],5);T(a[i],x+w/2,197,19,'#263448');
-          if(i>0){
-            R(x-12,252,24,32,s.cuts.has(i)?'#e8b560':'#50657b',5);
-            T(s.cuts.has(i)?'|':'·',x,268,16,'#ffffff');
-          }
+        const s=api.state,r=ribbons[s.round];
+        base('#20364b');T('RUN PRESS',180,27,19,'#ffe0a1');
+        T('RIBBON '+(s.round+1)+'/3 · ERRORS '+s.errors+'/3',180,55,12,'#d5e2eb');
+        T('Mark color changes',180,91,17,'#8ae0ce');
+        for(let i=0;i<r.length;i++){
+          R(8+i*44,145,40,70,r[i]==='A'?'#317f79':'#915b43',7);
+          T(r[i],28+i*44,180,19,'#ffffff');
         }
-        T('TAP GAP MARKERS TO CUT',180,325,12,'#c5dce3');
-        T(s.note,180,375,12,'#f6d59b');
+        for(let i=1;i<r.length;i++){
+          R(gapX(i)-13,245,26,48,s.cuts.has(i)?'#317f79':'#405d70',6);
+          T(s.cuts.has(i)?'│':'+',gapX(i),269,16,'#ffffff');
+        }
+        T('Tap gaps to toggle cuts',180,365,14,'#ffe0a1');
       }
     };
   });

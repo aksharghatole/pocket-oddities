@@ -1,29 +1,53 @@
-/* Pocket Domino Dock — chain matching tiles across three harbors. */
-(()=>{'use strict';window.PocketOddities.register(
- ['Pocket Domino Dock','puzzle','🁣','Complete each harbor chain by matching domino ends.','Tap a domino that matches the open number. Each correct tile extends the chain; finish four links to clear a harbor. Three mismatched tiles end the voyage.'],
- api=>{
-  const{base,R,O,T,L}=api.art;
-  const boards=[
-   {start:2,tiles:[[2,4],[1,3],[4,5],[5,1],[0,6]],order:[0,2,3,1]},
-   {start:0,tiles:[[0,2],[4,6],[2,3],[3,5],[5,1]],order:[0,2,3,4]},
-   {start:6,tiles:[[6,4],[2,0],[4,3],[3,1],[1,5]],order:[0,2,3,4]}
-  ];
-  function begin(s){s.end=boards[s.board].start;s.used=[];s.links=0;}
-  function fresh(s){s.board=0;s.misses=0;s.note='Match a tile to the open end.';begin(s);}
-  function pick(i){const s=api.state,b=boards[s.board];if(s.ended||s.used.includes(i))return;const tile=b.tiles[i];
-   if(tile[0]===s.end||tile[1]===s.end){s.end=tile[0]===s.end?tile[1]:tile[0];s.used.push(i);s.links++;s.note='Good match. Open end: '+s.end+'.';api.addScore(5);api.beep(520+s.links*35);
-    if(s.links===4){if(s.board===2){api.finish(true,'All three harbors have a complete chain.');return;}s.board++;begin(s);s.note='New harbor. Find its first match.';}
-   }else{s.misses++;s.note='That end does not match.';api.beep(170);if(s.misses>=3)api.finish(false,'Three mismatches. The dock is closed.');}
-  }
-  return{
-   init(){const s=api.state;s.t=110;fresh(s);},
-   tap(x,y){if(y<288||y>390)return;const i=Math.floor((x-36)/64);if(i>=0&&i<5)pick(i);},
-   action(a){if(a==='restart')fresh(api.state);},
-   timeout(){api.finish(false,'The tide left before the last harbor was linked.');},
-   draw(){const s=api.state,b=boards[s.board];base('#102238');T('POCKET DOMINO DOCK',180,27,19,'#f3e0b3');T('HARBOR '+(s.board+1)+' / 3    MISSES '+s.misses+' / 3',180,55,12,'#c5d2df');
-    R(28,85,304,156,'#18344b',14);T('OPEN END',180,111,10,'#bed1dc');O(180,164,37,'#f1cf7a');T(''+s.end,180,169,24,'#13263a');T('LINKS '+s.links+' / 4',180,221,11,'#d7e1e4');
-    T('YOUR TILES',180,280,11,'#d2d6dc');for(let i=0;i<5;i++){const x=36+i*64;if(s.used.includes(i)){R(x,305,56,62,'#263346',8);T('✓',x+28,342,19,'#82d7bd');}else{R(x,305,56,62,'#e6d3a7',8);L(x+28,311,x+28,361,'#7d6d52',2);T(''+b.tiles[i][0],x+14,340,17,'#263149');T(''+b.tiles[i][1],x+42,340,17,'#263149');}}
-    T('TAP A MATCHING TILE',180,398,11,'#f1d78e');T(s.note,180,427,11,'#dfe5e4');
-   }
-  };
- });})();
+(() => {
+  'use strict';
+  window.PocketOddities.register([
+    'Pocket Domino Dock','puzzle','🁫',
+    'Cover dock floors with two-cell cargo pallets.',
+    'Tap two neighboring empty squares to place a pallet. Tap a placed pallet to lift it. Cover every square of each dock before three invalid placements. Blocked squares cannot be covered.'
+  ], api => {
+    const docks=[{w:4,h:3,blocked:[]},{w:4,h:4,blocked:[0,3,12,15]},{w:4,h:4,blocked:[5,6,9,10]}];
+    const {base,R,T}=api.art;
+    function reset(s){s.pallets=[];s.pick=-1;}
+    return {
+      init(){Object.assign(api.state,{round:0,errors:0,note:'Choose two adjacent squares.'});reset(api.state);api.controls([]);},
+      tap(x,y){
+        const s=api.state;if(s.ended)return;
+        const d=docks[s.round],size=64,left=(360-d.w*size)/2,top=105;
+        const col=Math.floor((x-left)/size),row=Math.floor((y-top)/size);
+        if(col<0||col>=d.w||row<0||row>=d.h)return;
+        const i=row*d.w+col;
+        if(d.blocked.includes(i))return;
+        const occupied=s.pallets.findIndex(p=>p.includes(i));
+        if(occupied>=0){s.pallets.splice(occupied,1);s.pick=-1;s.note='Pallet lifted.';return;}
+        if(s.pick===i){s.pick=-1;return;}
+        if(s.pick<0){s.pick=i;return;}
+        const a=s.pick;s.pick=-1;
+        if(Math.abs(a%d.w-col)+Math.abs(Math.floor(a/d.w)-row)!==1){
+          s.errors++;s.note='Squares must share an edge.';api.beep(170);
+          if(s.errors>=3)api.finish(false,'Three pallets were rejected.');
+          return;
+        }
+        s.pallets.push([a,i]);api.addScore(10);api.beep(520);s.note='Pallet placed.';
+        if(s.pallets.length*2===d.w*d.h-d.blocked.length){
+          s.round++;
+          if(s.round===docks.length){api.finish(true,'All three docks are covered.');return;}
+          reset(s);s.note='Next dock.';
+        }
+      },
+      timeout(){if(!api.state.ended)api.finish(false,'The dock shift ended.');},
+      draw(){
+        const s=api.state,d=docks[Math.min(s.round,2)],size=64,left=(360-d.w*size)/2,top=105;
+        base('#173442');T('DOMINO DOCK',180,30,22,'#f4e7cb');
+        T('DOCK '+Math.min(s.round+1,3)+'/3   ERRORS '+s.errors+'/3',180,58,12,'#c4d9df');
+        for(let i=0;i<d.w*d.h;i++){
+          const x=left+(i%d.w)*size,y=top+Math.floor(i/d.w)*size;
+          const p=s.pallets.findIndex(pair=>pair.includes(i));
+          R(x+2,y+2,size-4,size-4,d.blocked.includes(i)?'#14242c':s.pick===i?'#e9b961':p>=0?['#63b7aa','#88a9d1','#c99169'][p%3]:'#365969',8);
+          if(d.blocked.includes(i))T('×',x+32,y+32,20,'#82949b');
+          else if(p>=0)T(String(p+1),x+32,y+32,17,'#173442');
+        }
+        T(s.note,180,395,13,'#f4d18a');T('Tap a pallet to lift it.',180,430,11,'#c4d9df');
+      }
+    };
+  });
+})();

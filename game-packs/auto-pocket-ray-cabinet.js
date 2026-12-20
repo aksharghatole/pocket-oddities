@@ -49,6 +49,7 @@
       let { c, r, dc, dr } = portStart(port);
       const seen = new Set();
       for (let step = 0; step < 80; step++) {
+        const outside = c < 0 || c > 3 || r < 0 || r > 3;
         const signature = [c, r, dc, dr].join(',');
         if (seen.has(signature)) return { kind: 'reflect', label: 'R' };
         seen.add(signature);
@@ -62,6 +63,7 @@
 
         const left = hidden.has(key(nc + dr, nr - dc));
         const right = hidden.has(key(nc - dr, nr + dc));
+        if (outside && (left || right)) return { kind: 'reflect', label: 'R' };
         if (left && right) {
           dc *= -1; dr *= -1;
         } else if (left) {
@@ -119,7 +121,7 @@
         }
         s.marks = [];
         s.shots = {};
-        s.probes = 12;
+        s.probes = 16;
         s.note = 'Cabinet mapped. A new crystal field is sealed inside.';
       } else {
         s.errors++;
@@ -137,7 +139,7 @@
           errors: 0,
           marks: [],
           shots: {},
-          probes: 12,
+          probes: 16,
           ended: false,
           note: 'Fire rays from the edge, then mark three hidden crystals.'
         });

@@ -55,10 +55,12 @@ test('three valid connected plans complete the courtyard', () => {
 
 test('a disconnected plan is rejected even when its measurements match', () => {
   const run = createGame();
-  place(run.game, [0, 1, 23, 24]);
+  place(run.game, [0, 1, 5, 6]);
+  expect(run.state.round).toBe(1);
+  place(run.game, [0, 1, 5, 6, 24]);
   expect(run.state.rejects).toBe(1);
   expect(run.state.note).toContain('touch the same courtyard');
-  expect(run.state.round).toBe(0);
+  expect(run.state.round).toBe(1);
 });
 
 test('tapping a laid stone removes it and CLEAR restores an empty plan', () => {

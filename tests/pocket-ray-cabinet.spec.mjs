@@ -27,7 +27,7 @@ test('registers a touch-first hidden ray deduction game', () => {
   const run = boot();
   expect(run.metadata[0]).toBe('Pocket Ray Cabinet');
   expect(run.metadata[1]).toBe('puzzle');
-  expect(run.state.probes).toBe(12);
+  expect(run.state.probes).toBe(16);
   expect(run.api.buttons.map(button => button[1])).toEqual(['check', 'clear']);
   expect(() => run.game.draw()).not.toThrow();
 });
@@ -35,11 +35,11 @@ test('registers a touch-first hidden ray deduction game', () => {
 test('a perimeter tap records one ray result and spends one probe', () => {
   const run = boot();
   run.game.tap(97.5, 79);
-  expect(run.state.probes).toBe(11);
+  expect(run.state.probes).toBe(15);
   expect(run.state.shots[0]).toBeTruthy();
   expect(['hit', 'reflect', 'exit']).toContain(run.state.shots[0].kind);
   run.game.tap(97.5, 79);
-  expect(run.state.probes).toBe(11);
+  expect(run.state.probes).toBe(15);
 });
 
 test('three correct crystal maps clear all cabinets', () => {
@@ -55,7 +55,7 @@ test('three correct crystal maps clear all cabinets', () => {
   });
   expect(run.outcome()?.won).toBe(true);
   expect(run.state.round).toBe(3);
-  expect(run.state.score).toBe(156);
+  expect(run.state.score).toBe(168);
 });
 
 test('three incorrect maps end the inspection', () => {

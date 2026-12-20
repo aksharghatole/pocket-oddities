@@ -22,6 +22,12 @@ function boot() {
 }
 
 const cell = (c, r) => [70 + c * 55 + 26, 104 + r * 55 + 26];
+const portPoint = port => {
+  if (port < 4) return [70 + port * 55 + 27.5, 79];
+  if (port < 8) return [315, 104 + (port - 4) * 55 + 27.5];
+  if (port < 12) return [70 + (11 - port) * 55 + 27.5, 349];
+  return [45, 104 + (15 - port) * 55 + 27.5];
+};
 
 test('registers a touch-first hidden ray deduction game', () => {
   const run = boot();
@@ -40,6 +46,18 @@ test('a perimeter tap records one ray result and spends one probe', () => {
   expect(['hit', 'reflect', 'exit']).toContain(run.state.shots[0].kind);
   run.game.tap(97.5, 79);
   expect(run.state.probes).toBe(15);
+});
+
+test('border deflections always report a real port, hit, or reflection', () => {
+  const run = boot();
+  [[0, 1], [2, 2], [3, 0]].forEach(([c, r]) => run.game.tap(...cell(c, r)));
+  run.game.action('check');
+  for (let port = 0; port < 16; port++) run.game.tap(...portPoint(port));
+  expect(Object.values(run.state.shots)).toHaveLength(16);
+  for (const shot of Object.values(run.state.shots)) {
+    expect(shot.label).toMatch(/^(H|R|[1-9]|1[0-6])$/);
+  }
+  expect(run.state.probes).toBe(0);
 });
 
 test('three correct crystal maps clear all cabinets', () => {

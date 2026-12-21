@@ -15,7 +15,7 @@
       function build(stage){
         const arrows=Array.from({length:16},(_,i)=>(i*3+1)%4);
         stage.path.forEach((p,i)=>{const next=stage.path[i+1]||stage.dock;arrows[p[1]*4+p[0]]=direction(p,next);});
-        stage.wrong.forEach(i=>{const p=stage.path[i];arrows[p[1]*4+p[0]]=(arrows[p[1]*4+p[0]]+1)%4;});
+        stage.wrong.forEach(i=>{const p=stage.path[i];arrows[p[1]*4+p[0]]=(arrows[p[1]*4+p[0]]+3)%4;});
         return arrows;
       }
       function trace(s){
@@ -66,6 +66,8 @@
           const visited=new Set(path.visited.map(p=>key(p[0],p[1])));
           for(let row=0;row<4;row++)for(let col=0;col<4;col++){
             const idx=row*4+col,cx=70+col*73,cy=170+row*68,k=key(col,row);
+            const isDock=col===stage.dock[0]&&row===stage.dock[1];
+            if(isDock){R(cx-29,cy-26,58,52,'#a87945',11);T('⚓',cx,cy,23,'#fff0c8');continue;}
             const target=stage.targets.some(p=>p[0]===col&&p[1]===row);
             const active=visited.has(k);
             R(cx-29,cy-26,58,52,active?'#315d68':'#29445a',11);
@@ -77,8 +79,7 @@
             }
             if(active)O(cx-21,cy-18,4,U.yellow);
           }
-          const dock=stage.dock;R(24+dock[0]*73,144+dock[1]*68,0,0,'transparent');
-          T('INLET  →',70,423,12,U.blue,'left');
+                    T('INLET  →',70,423,12,U.blue,'left');
           T('DOCK  '+(path.dock?'CONNECTED':'WAITING'),286,423,12,path.dock?U.mint:U.muted,'right');
           T(path.found.length+' / 3 TURBINES',180,446,12,U.yellow);
           T(s.note,180,108,10,U.white);

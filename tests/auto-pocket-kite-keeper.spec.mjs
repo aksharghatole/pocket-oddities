@@ -39,7 +39,8 @@ test('survives all flights and finishes successfully',()=>{
   const g=makeGame();
   // Keep the kite centered by applying alternating steering impulses.
   for(let i=0;i<720&&!g.finished;i++){
-    const lane=180+Math.sin(g.state.elapsed*.48)*58+Math.sin(g.state.elapsed*.91)*18;
+    const stage=Math.min(2,Math.floor(g.state.elapsed/12));
+    const lane=180+Math.sin(g.state.elapsed*(.48+stage*.13))*58+Math.sin(g.state.elapsed*.91+stage)*18;
     if(g.state.x<lane-8)g.game.action('right');
     else if(g.state.x>lane+8)g.game.action('left');
     g.game.update(.05);
@@ -49,6 +50,7 @@ test('survives all flights and finishes successfully',()=>{
 });
 test('losing all hearts ends the flight and restart restores play',()=>{
   const g=makeGame();
+  g.state.x=342;g.state.vx=155;
   for(let i=0;i<90&&!g.finished;i++)g.game.update(.05);
   assert.ok(g.finished);
   g.game.action('restart');

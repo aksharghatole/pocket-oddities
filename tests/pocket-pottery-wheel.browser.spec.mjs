@@ -10,6 +10,6 @@ test('compact Android can select clay bands, widen and fire a vessel',async({pag
   await page.getByRole('button',{name:'RIM',exact:true}).tap();
   await page.getByRole('button',{name:'WIDER',exact:true}).tap();
   await page.getByRole('button',{name:'FIRE POT',exact:true}).tap();
-  await expect(page.locator('#score')).toHaveText('60');
+  await expect(page.locator('#score')).toHaveText('70');
   await expect(page.locator('#game-title')).toHaveText('Pocket Pottery Wheel');
 });

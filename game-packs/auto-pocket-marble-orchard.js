@@ -4,7 +4,7 @@
   const stages=[
     {start:[0,2],fruit:[[1,2],[2,2],[3,2]],goal:[4,2],walls:[],limit:10},
     {start:[0,0],fruit:[[2,0],[2,2],[4,2]],goal:[4,4],walls:[[1,1],[3,1],[3,3],[1,3]],limit:12},
-    {start:[0,4],fruit:[[1,4],[1,2],[3,2]],goal:[4,0],walls:[[2,4],[2,2],[4,2],[3,1],[2,0],[0,1]],limit:13}
+    {start:[0,4],fruit:[[1,4],[1,2],[3,2]],goal:[4,0],walls:[[2,4],[4,2],[2,0],[0,1]],limit:13}
   ];
   const dirs={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]};
   const key=p=>p[0]+','+p[1];

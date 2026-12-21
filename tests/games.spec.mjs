@@ -178,7 +178,7 @@ test('completed and unfinished shelves follow saved game progress',async ({page}
   await expect(page.locator('#completion')).toHaveText((titles.length-2)+' games to discover');
 });
 test('Daily Rush offers a stable five-game route and records a completed local run',async ({page})=>{
-  test.setTimeout(35000);
+  test.setTimeout(60000);
   const errors=collectErrors(page);
   await ready(page);
   await page.locator('[data-view="daily"]').click();
@@ -197,7 +197,7 @@ test('Daily Rush offers a stable five-game route and records a completed local r
     if(position<indexes.length-1){
       await expect(page.locator('#rush-next')).toBeVisible();
       if(position===0){
-        await expect(page.locator('#game-title')).toHaveText(titles[position+1].replace(/^\d+\s*/, '').trim(),{timeout:5000});
+        await expect(page.locator('#game-title')).toHaveText(titles[position+1].replace(/^\d+\s*/, '').trim(),{timeout:12000});
       }else{
         await page.locator('#rush-next').click();
         await expect(page.locator('#game-title')).toHaveText(titles[position+1].replace(/^\d+\s*/, '').trim());

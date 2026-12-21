@@ -39,6 +39,7 @@ test('compact Android touch can intercept a meteor on the canvas', async ({page}
   await expect(page.locator('#game-title')).toHaveText('Pocket Meteor Watch');
   const canvas=page.locator('#arena'); await canvas.evaluate(el=>el.scrollIntoView({block:'center'}));
   const box=await canvas.boundingBox();
-  await canvas.tap({position:{x:box.width*0.183,y:box.height*0.26}});
-  await expect(page.locator('#instruction')).toContainText(/meteor|intercept|horizon|shield/i);
+  await page.waitForTimeout(600);
+  await canvas.tap({position:{x:box.width*0.183,y:box.height*0.32}});
+  await expect(page.locator('#score')).toHaveText('10');
 });

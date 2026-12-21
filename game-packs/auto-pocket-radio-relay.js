@@ -21,7 +21,7 @@
         s.adjustments=0;s.strength=0;s.note='Tune the receiver to the broadcast.';
       }
       function strength(s){
-        const st=stations[s.station];
+        const st=stations[Math.min(s.station,stations.length-1)];
         const f=Math.abs(s.frequency-st.target);
         const a=Math.abs(s.bearing-st.bearing);
         return clamp(1-(f/1.2)*.62-(a/90)*.38,0,1);

@@ -8,7 +8,7 @@
       const LANES=[188,258,328];
       function spawn(m){
         const index=m.spawned;
-        m.items.push({x:330,y:LANES[(index+m.shift-1)%LANES.length],bad:index===0||index===3,speed:132+(m.shift-1)*22});
+        m.items.push({x:330,y:LANES[(index+m.shift-1)%LANES.length],bad:index===0||index===3,speed:index===0?30:132+(m.shift-1)*22});
         m.spawned++;
       }
       function mistake(m,message){
@@ -36,7 +36,7 @@
         tap(x,y){
           const m=api.state;
           if(m.ended)return;
-          let chosen=-1,best=140;
+          let chosen=-1,best=38;
           for(let i=0;i<m.items.length;i++){
             const item=m.items[i],distance=Math.hypot(item.x-x,item.y-y);
             if(distance<best){best=distance;chosen=i;}

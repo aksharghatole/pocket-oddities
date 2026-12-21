@@ -24,10 +24,10 @@
           api.controls([['◀ LEFT','left'],['RIGHT ▶','right']]);
         },
         action(name){
-          const m=api.state;if(m.ended)return;
-          if(name==='restart'){resetFlight(m);m.t=36;return;}
-          if(name==='left')m.vx-=105;
-          if(name==='right')m.vx+=105;
+          const m=api.state;if(name==='restart'){resetFlight(m);m.t=36;return;}
+          if(m.ended)return;
+          if(name==='left')m.vx=-105;
+          if(name==='right')m.vx=105;
         },
         tap(x,y){
           if(y<105)return;

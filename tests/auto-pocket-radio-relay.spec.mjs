@@ -24,7 +24,7 @@ test('registers receiver controls and draws the first station',()=>{
 });
 test('recovers all three calibrated broadcasts',()=>{
   const g=boot();tune(g,3,2);tune(g,4,-3);tune(g,5,4);
-  expect(g.result().won).toBe(true);expect(g.state.locked).toBe(3);expect(g.state.score).toBeGreaterThanOrEqual(120);
+  expect(g.result().won).toBe(true);expect(g.state.locked).toBe(3);expect(g.state.score).toBeGreaterThanOrEqual(120);g.game.draw();
 });
 test('enforces adjustment budget and rejects noisy locks',()=>{
   const g=boot();for(let i=0;i<10;i++)g.game.action('freq-down');

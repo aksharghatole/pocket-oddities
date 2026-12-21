@@ -36,7 +36,7 @@
         tap(x,y){
           const m=api.state;
           if(m.ended)return;
-          let chosen=-1,best=38;
+          let chosen=-1,best=140;
           for(let i=0;i<m.items.length;i++){
             const item=m.items[i],distance=Math.hypot(item.x-x,item.y-y);
             if(distance<best){best=distance;chosen=i;}

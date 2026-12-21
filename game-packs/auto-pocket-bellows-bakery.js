@@ -12,7 +12,7 @@
     'PUMP raises pressure and heat. VENT lowers both. Bake only when both gauges sit inside the glowing target bands. Each order has a limited number of actions; three failed bakes ruin the batch.'
   ], api => {
     const {base,R,T,L}=api.art;
-    const s=api.state;
+    let s;
     function loadOrder(index) {
       const o=orders[index];
       s.order=index; s.pressure=o.start[0]; s.heat=o.start[1];
@@ -25,6 +25,7 @@
     function inBand(value, band) { return value>=band[0] && value<=band[1]; }
     return {
       init() {
+        s=api.state;
         Object.assign(s,{t:100,ended:false,level:1,score:0,order:0,pressure:20,heat:35,actions:8,misses:0,note:'Find the sweet spot for both gauges.'});
         loadOrder(0);
         api.controls([['PUMP','pump',true],['VENT','vent',true],['BAKE','bake',true],['RESTART','restart',true]]);

@@ -24,12 +24,12 @@ test('clear and reject three incorrect displays',()=>{
   for(let i=0;i<3;i++)r.game.action('check');
   expect(r.result()).toBe(false);
 });
-test('touch toggles a bar and returns home',async({page})=>{
+test('touch toggles target digit 2 and returns home',async({page})=>{
   await page.goto('/');
   await page.getByRole('searchbox',{name:'Search games'}).fill('Pocket Segment Signal');
   await page.getByRole('button',{name:'Play Pocket Segment Signal',exact:true}).tap();
   const canvas=page.locator('#arena'),b=await canvas.boundingBox();
-  for(const [x,y] of [[233,201],[233,295],[127,201],[180,248]]){
+  for(const [x,y] of [[180,150],[233,201],[180,346],[127,295],[180,248]]){
     await canvas.tap({position:{x:b.width*x/360,y:b.height*y/450}});
   }
   await page.getByRole('button',{name:'CHECK',exact:true}).tap();

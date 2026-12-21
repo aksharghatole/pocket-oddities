@@ -11,7 +11,7 @@
   window.PocketOddities.register(
     ['Pocket Marble Orchard','puzzle','🍎','Guide a marble through tiny orchard mazes and gather every fallen apple before reaching the basket.','Use the four roll buttons or tap an adjacent square to move one cell. Collect every apple, avoid stone walls, then reach the basket. Undo a move or reset the orchard. Clear all three maps.'],
     api=>{
-      const {base,R,O,T,L}=api.art,U=api.colors;
+      const {base,R,O,S,T,L}=api.art,U=api.colors;
       function setup(s){const stage=stages[s.level];s.pos=[...stage.start];s.fruit=stage.fruit.map(p=>[...p]);s.moves=0;s.history=[];s.note='Collect '+s.fruit.length+' apples, then reach the basket.';}
       function move(s,name){
         const d=dirs[name];if(!d||s.ended)return;

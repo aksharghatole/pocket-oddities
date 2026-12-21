@@ -53,9 +53,8 @@ test('compact Android touch catches the first cracked parcel on the moving belt'
   await expect(page.locator('#game-title')).toHaveText('Pocket Conveyor Inspector');
   const canvas=page.locator('#arena');
   await canvas.evaluate(el=>el.scrollIntoView({block:'center'}));
-  await page.waitForTimeout(1100);
   const box=await canvas.boundingBox();
-  await canvas.tap({position:{x:box.width*222/360,y:box.height*188/450}});
+  await canvas.tap({position:{x:box.width*320/360,y:box.height*188/450}});
   await expect(page.locator('#score')).toHaveText('10',{timeout:4000});
   await expect(page.locator('#game-description')).toContainText('cracked packages');
 });

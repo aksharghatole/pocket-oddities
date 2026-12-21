@@ -15,8 +15,8 @@
       function reset(){s=api.state;Object.assign(s,{t:75,elapsed:0,level:1,score:0,ended:false,misses:0,poured:0});load(0);}
       function spend(){s.actions--;if(s.actions<=0&&!s.ended)api.finish(false,'The kettle ran out of room for adjustments. The tea shift is over.');}
       function act(name){
-        if(s.ended)return;
         if(name==='restart'){reset();return;}
+        if(s.ended)return;
         if(name==='heat'){s.temp=Math.min(100,s.temp+10);s.note='Heating coil on. Watch the target band.';api.beep(520);spend();}
         else if(name==='cool'){s.temp=Math.max(0,s.temp-10);s.note='Cooling the kettle. Check the serving mark.';api.beep(300);spend();}
         else if(name==='pour'){

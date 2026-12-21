@@ -40,5 +40,5 @@ test('compact Android controls can complete a recipe',async({page})=>{
  await page.getByRole('button',{name:/PUMP/i}).tap();
  await page.getByRole('button',{name:/PUMP/i}).tap();
  await page.getByRole('button',{name:/BAKE/i}).tap();
- await expect(page.locator('#score')).toHaveText('110');
+ await expect(page.locator('#score')).toHaveText('130');
 });

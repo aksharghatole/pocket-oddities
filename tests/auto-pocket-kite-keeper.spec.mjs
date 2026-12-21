@@ -1,5 +1,4 @@
-import test from 'node:test';
-import assert from 'node:assert/strict';
+import { test, expect } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
 import vm from 'node:vm';
 
@@ -7,8 +6,8 @@ const source = await readFile(new URL('../game-packs/auto-pocket-kite-keeper.js'
 let metadata, factory;
 const context = { window: { PocketOddities: { register(meta, create) { metadata = meta; factory = create; } } } };
 vm.runInNewContext(source, context);
-assert.equal(metadata[0], 'Pocket Kite Keeper');
-assert.equal(typeof factory, 'function');
+expect(metadata[0]).toBe('Pocket Kite Keeper');
+expect(typeof factory).toBe('function');
 
 function makeGame() {
   const state = {};
@@ -29,11 +28,11 @@ function makeGame() {
 
 test('registers a complete three-flight game with touch steering',()=>{
   const g=makeGame();
-  assert.equal(g.controls.length,2);
+  expect(g.controls.length).toBe(2);
   g.game.tap(80,250);
-  assert.ok(g.state.vx<0,'left-side touch steers left');
+  expect(g.state.vx).toBeLessThan(0);
   g.game.tap(280,250);
-  assert.ok(g.state.vx>0,'right-side touch steers right');
+  expect(g.state.vx).toBeGreaterThan(0);
 });
 test('survives all flights and finishes successfully',()=>{
   const g=makeGame();
@@ -45,16 +44,27 @@ test('survives all flights and finishes successfully',()=>{
     else if(g.state.x>lane+8)g.game.action('left');
     g.game.update(.05);
   }
-  assert.ok(g.finished,'flight should terminate');
-  assert.equal(g.finished.won,true);
+  expect(g.finished).toBeTruthy();
+  expect(g.finished.won).toBe(true);
 });
 test('losing all hearts ends the flight and restart restores play',()=>{
   const g=makeGame();
   g.state.x=342;g.state.vx=155;
   for(let i=0;i<90&&!g.finished;i++)g.game.update(.05);
-  assert.ok(g.finished);
+  expect(g.finished).toBeTruthy();
   g.game.action('restart');
-  assert.equal(g.state.hearts,3);
-  assert.equal(g.state.elapsed,0);
-  assert.equal(g.state.ended,false);
+  expect(g.state.hearts).toBe(3);
+  expect(g.state.elapsed).toBe(0);
+  expect(g.state.ended).toBe(false);
+});
+
+test('Pocket Kite Keeper accepts compact Android touch controls', async ({page}) => {
+  await page.setViewportSize({width:360,height:740});
+  await page.goto('/');
+  await page.getByRole('searchbox',{name:'Search games'}).fill('Pocket Kite Keeper');
+  await page.getByRole('button',{name:'Play Pocket Kite Keeper',exact:true}).tap();
+  await expect(page.locator('#arena')).toBeVisible();
+  await page.getByRole('button',{name:'◀ LEFT'}).tap();
+  await page.getByRole('button',{name:'RIGHT ▶'}).tap();
+  await expect(page.locator('#game-controls')).toContainText('LEFT');
 });

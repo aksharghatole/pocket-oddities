@@ -7,7 +7,7 @@
       const stations=[
         {name:'COAST WEATHER',start:90.0,target:91.2,bearing:30,initial:0},
         {name:'MOUNTAIN RESCUE',start:102.0,target:103.6,bearing:-45,initial:0},
-        {name:'NIGHT TRAIN',start:105.0,target:106.8,bearing:60,initial:0}
+        {name:'NIGHT TRAIN',start:105.0,target:107.0,bearing:60,initial:0}
       ];
       const {base,R,O,L,T}=api.art;
       const clamp=api.helpers.clamp;
@@ -32,7 +32,9 @@
         if(s.strength>=.94){
           s.locked++;api.addScore(40+Math.max(0,10-s.adjustments)*3);api.beep(720);
           s.station++;
-          if(s.station>=stations.length){api.finish(true,'All three broadcasts recovered. Relay complete!');return;}
+          if(s.station>=stations.length){
+            api.finish(true,'All three broadcasts recovered. Relay complete!');return;
+          }
           loadStation(s);return;
         }
         s.errors++;s.note='Signal is still noisy. Adjust both dials.';
@@ -82,9 +84,7 @@
           T(st.name,180,119,11,'#9fc6d2');
           T(s.frequency.toFixed(1)+' MHz',180,143,23,'#f3e6c2');
           L(70,190,290,190,'#607e8b',3);
-          for(let i=0;i<=10;i++){
-            const x=70+i*22;L(x,185,x,195,'#9db9bf',1);
-          }
+          for(let i=0;i<=10;i++){const x=70+i*22;L(x,185,x,195,'#9db9bf',1);}
           O(70+220*v,190,7,v>=.94?'#8cf0b8':'#f2c875');
           T('SIGNAL '+Math.round(v*100)+'%',180,218,13,v>=.94?'#8cf0b8':'#f2c875');
           R(38,278,284,42,'#263b50',10);

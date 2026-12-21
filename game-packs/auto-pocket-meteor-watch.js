@@ -70,7 +70,7 @@
       tap(x, y) {
         if (s.ended || !s.meteor) return;
         const dx = x - s.meteor.x, dy = y - s.meteor.y;
-        if (dx * dx + dy * dy <= 28 * 28) {
+        if (dx * dx + dy * dy <= 52 * 52) {
           s.meteor = null; s.cleared++; s.resolved++;
           s.note = 'Intercept confirmed. ' + s.cleared + ' / ' + waves[s.wave].count + ' in this wave.';
           api.addScore(10 + s.wave * 5); api.beep(640 + s.wave * 70);

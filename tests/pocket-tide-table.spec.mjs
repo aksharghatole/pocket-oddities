@@ -54,7 +54,7 @@ test('empty sluices do not consume moves and reset restores the current table', 
 
 test('using the full move budget without balancing ends the game', () => {
   const run = createGame();
-  [0, 1, 0, 1, 0].forEach(i => run.game.action('pour-' + i));
+  [0, 0, 0, 0, 0].forEach(i => run.game.action('pour-' + i));
   expect(run.api.result.won).toBe(false);
 });
 

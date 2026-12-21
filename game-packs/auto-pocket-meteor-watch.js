@@ -20,12 +20,13 @@
         api.finish(true, 'The observatory is safe. Every meteor was intercepted!');
         return;
       }
-      s.spawned = 0; s.cleared = 0; s.wait = 0.5;
+      s.spawned = 0; s.cleared = 0; s.resolved = 0; s.wait = 0.5;
       s.note = note || 'Next wave approaching. Watch the horizon.';
       s.level = s.wave + 1;
     }
     function impact() {
       s.shields--;
+      s.resolved++;
       s.meteor = null;
       api.beep(130);
       s.note = 'Impact! ' + s.shields + ' shields remain.';
@@ -41,7 +42,7 @@
     return {
       init() {
         s = api.state;
-        Object.assign(s, { t: 90, ended: false, wave: 0, spawned: 0, cleared: 0, shields: 3, wait: 0.4, meteor: null, note: 'Tap the first meteor as it falls.' });
+        Object.assign(s, { t: 90, ended: false, wave: 0, spawned: 0, cleared: 0, resolved: 0, shields: 3, wait: 0.4, meteor: null, note: 'Tap the first meteor as it falls.' });
         api.controls([['FOCUS', 'focus', true]]);
       },
       action(name) {
@@ -61,7 +62,7 @@
           s.wait -= step;
           if (s.wait <= 0 && s.spawned < waves[s.wave].count) spawn();
           else if (s.wait <= 0 && s.spawned >= waves[s.wave].count) {
-            if (s.cleared >= waves[s.wave].count) nextWave('Wave cleared. The next field is entering range.');
+            if (s.resolved >= waves[s.wave].count) nextWave('Wave cleared. The next field is entering range.');
             else s.wait = 0.15;
           }
         }
@@ -70,10 +71,10 @@
         if (s.ended || !s.meteor) return;
         const dx = x - s.meteor.x, dy = y - s.meteor.y;
         if (dx * dx + dy * dy <= 28 * 28) {
-          s.meteor = null; s.cleared++;
+          s.meteor = null; s.cleared++; s.resolved++;
           s.note = 'Intercept confirmed. ' + s.cleared + ' / ' + waves[s.wave].count + ' in this wave.';
           api.addScore(10 + s.wave * 5); api.beep(640 + s.wave * 70);
-          if (s.cleared >= waves[s.wave].count && s.spawned >= waves[s.wave].count) nextWave('Wave cleared. Incoming!');
+          if (s.resolved >= waves[s.wave].count && s.spawned >= waves[s.wave].count) nextWave('Wave cleared. Incoming!');
           else s.wait = waves[s.wave].gap;
         }
       },

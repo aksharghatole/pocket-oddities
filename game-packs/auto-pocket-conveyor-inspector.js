@@ -8,7 +8,7 @@
       const LANES=[188,258,328];
       function spawn(m){
         const index=m.spawned;
-        m.items.push({x:374,y:LANES[(index+m.shift-1)%LANES.length],bad:index===0||index===3,speed:132+(m.shift-1)*22});
+        m.items.push({x:330,y:LANES[(index+m.shift-1)%LANES.length],bad:index===0||index===3,speed:132+(m.shift-1)*22});
         m.spawned++;
       }
       function mistake(m,message){

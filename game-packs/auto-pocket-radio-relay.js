@@ -17,7 +17,7 @@
         s.ended=false;s.elapsed=0;s.t=90;s.strength=0;s.locked=0;
       }
       function loadStation(s){
-        const st=stations[s.station];s.frequency=st.start;s.bearing=st.initial;
+        const st=stations[Math.min(s.station,stations.length-1)];s.frequency=st.start;s.bearing=st.initial;
         s.adjustments=0;s.strength=0;s.note='Tune the receiver to the broadcast.';
       }
       function strength(s){

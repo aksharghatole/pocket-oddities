@@ -12,7 +12,7 @@
       ];
       const origin={x:48,y:328},gravity=300,speed=150;
       function range(angle){const r=angle*Math.PI/180;return speed*speed*Math.sin(2*r)/gravity;}
-      function reset(s){s.garden=0;s.angle=30;s.misses=0;s.planted=0;s.shot=null;s.flight=0;s.note='Adjust the arc, then launch a seed.';s.ended=false;s.t=90;}
+      function reset(s){s.garden=0;s.angle=30;s.misses=0;s.planted=0;s.shot=null;s.flight=0;s.note='Adjust the arc, then launch a seed.';s.ended=false;s.t=90;s.dayTime=0;}
       function next(s){s.garden++;s.angle=30;s.shot=null;s.flight=0;s.planted=0;s.note='New pot. Find its launch angle.';if(s.garden>=gardens.length)api.finish(true,'Three gardens planted! Your seedlings landed right on target.');}
       function launch(s){
         if(s.ended||s.shot)return;
@@ -25,7 +25,7 @@
         init(){const s=api.state;reset(s);api.controls([['LOWER −','lower',true],['HIGHER +','higher',true],['LAUNCH SEED','launch',true],['RESTART','restart',false]]);},
         action(name){const s=api.state;if(name==='restart'){reset(s);return;}if(s.ended||s.shot)return;if(name==='lower')s.angle=clamp(s.angle-2,20,70);if(name==='higher')s.angle=clamp(s.angle+2,20,70);if(name==='launch')launch(s);},
         tap(x,y){const s=api.state;if(s.ended)return;if(y>365){this.action(x<180?'lower':'higher');return;}if(y>290)this.action('launch');},
-        update(dt){const s=api.state;if(s.ended||!s.shot)return;const step=Math.min(.05,Math.max(0,dt));s.flight+=step;const a=s.shot.angle*Math.PI/180,vx=speed*Math.cos(a),vy=speed*Math.sin(a);s.shot.x=origin.x+vx*s.flight;s.shot.y=origin.y-vy*s.flight+gravity*s.flight*s.flight/2;
+        update(dt){const s=api.state;if(s.ended)return;const step=Math.min(.05,Math.max(0,dt));s.dayTime+=step;if(s.dayTime>=90){api.finish(false,'The planting day ended before every seed reached its pot.');return;}if(!s.shot)return;s.flight+=step;const a=s.shot.angle*Math.PI/180,vx=speed*Math.cos(a),vy=speed*Math.sin(a);s.shot.x=origin.x+vx*s.flight;s.shot.y=origin.y-vy*s.flight+gravity*s.flight*s.flight/2;
           if(s.flight>=2*vy/gravity){if(s.shot.hit){s.planted++;api.addScore(50+Math.max(0,18-Math.round(s.shot.error*2)));api.beep(650);s.note='Perfect landing!';next(s);}else{s.misses++;api.beep(150);s.note='The seed missed the pot. Adjust the angle.';s.shot=null;s.flight=0;if(s.misses>=3)api.finish(false,'Three seeds missed their pots. Try a gentler launch angle.');}}
         },
         draw(){const s=api.state,g=gardens[Math.min(s.garden,2)],target=g.target;base('#172b2b');T('GRAVITY GARDENER',180,28,20,'#f3df9a');T(g.name,180,55,11,'#a9d9bd');T('GARDEN '+Math.min(s.garden+1,3)+' / 3   ·   MISSES '+s.misses+'/3',180,78,10,'#d8e8d0');

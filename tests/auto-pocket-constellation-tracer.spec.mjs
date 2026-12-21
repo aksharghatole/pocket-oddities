@@ -10,10 +10,10 @@ const game=factory(api);game.init();
 assert.equal(meta[0],'Pocket Constellation Tracer');
 const boards=[[[70,150],[180,105],[286,150],[235,260],[112,280]],[ [62,130],[160,90],[285,125],[300,275],[180,335],[72,280]],[[65,110],[180,80],[295,115],[310,235],[240,340],[120,340],[48,235]]];
 const routes=[[0,2,1,4,3],[0,1,3,4,5,2],[0,2,3,4,5,6,1]];
-for(let round=0;round<3;round++){for(const i of routes[round])game.tap(...boards[round][i]);}
+for(let round=0;round<3;round++){for(const i of routes[round])game.tap(boards[round][i][0],boards[round][i][1]+55);}
 assert.equal(outcome.w,true);assert.ok(state.score>0);
-game.action('restart');assert.equal(state.round,0);assert.equal(state.ended,false);
-game.tap(...boards[0][2]);assert.equal(state.errors,1);
+game.action('restart');outcome=undefined;assert.equal(state.round,0);assert.equal(state.ended,false);
+game.tap(boards[0][2][0],boards[0][2][1]+55);assert.equal(state.errors,1);
 game.action('undo');assert.equal(state.path.length,0);
-for(let i=0;i<3;i++)game.tap(...boards[0][(i+1)%5]);
+for(let i=0;i<3;i++)game.tap(boards[0][(i+1)%5][0],boards[0][(i+1)%5][1]+55);
 assert.equal(outcome.w,false);

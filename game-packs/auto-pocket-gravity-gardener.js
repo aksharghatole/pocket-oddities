@@ -10,7 +10,7 @@
         {name:'ROOFTOP TOMATOES',target:187,angle:35,wind:0},
         {name:'COURTYARD BLOOMS',target:198,angle:45,wind:0}
       ];
-      const origin={x:48,y:328},gravity=300,speed=150;
+      const origin={x:48,y:328},gravity=300,speed=210;
       function range(angle){const r=angle*Math.PI/180;return speed*speed*Math.sin(2*r)/gravity;}
       function reset(s){s.garden=0;s.angle=30;s.misses=0;s.planted=0;s.shot=null;s.flight=0;s.note='Adjust the arc, then launch a seed.';s.ended=false;s.t=90;s.dayTime=0;}
       function next(s){s.garden++;s.angle=30;s.shot=null;s.flight=0;s.planted=0;s.note='New pot. Find its launch angle.';if(s.garden>=gardens.length)api.finish(true,'Three gardens planted! Your seedlings landed right on target.');}

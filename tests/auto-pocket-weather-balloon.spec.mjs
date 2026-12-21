@@ -39,7 +39,7 @@ test('compact Android touchscreen completes the three sampling layers',async({pa
   await page.getByRole('searchbox',{name:'Search games'}).fill('Pocket Weather Balloon');
   await page.getByRole('button',{name:'Play Pocket Weather Balloon',exact:true}).tap();
   await expect(page.locator('#game-title')).toHaveText('Pocket Weather Balloon');
-  for(const [up,down] of [[3,0],[7,0],[7,0]]){
+  for(const [up,down] of [[3,0],[7,0],[5,0]]){
     for(let i=0;i<up;i++)await page.getByRole('button',{name:'CLIMB',exact:true}).tap();
     for(let i=0;i<down;i++)await page.getByRole('button',{name:'DESCEND',exact:true}).tap();
     await page.getByRole('button',{name:'SAMPLE AIR',exact:true}).tap();

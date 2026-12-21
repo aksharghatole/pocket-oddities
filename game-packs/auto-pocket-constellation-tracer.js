@@ -2,7 +2,7 @@
 (() => {
   'use strict';
   window.PocketOddities.register(
-    ['Pocket Constellation Tracer','puzzle','✨','Connect each constellation in its exact star order without breaking the night-sky line.','Study the numbered route hint, then tap the glowing stars in order. Complete three constellations. Wrong stars count as mistakes; three mistakes end the observation.'],
+    ['Pocket Constellation Tracer','puzzle','✨','Connect each constellation in its exact star order without breaking the night-sky line.','Tap the highlighted star, then follow the glow as it moves. Complete three constellations. Complete three constellations. Wrong stars count as mistakes; three mistakes end the observation.'],
     api => {
       const {base,R,O,L,T}=api.art,U=api.colors;
       const boards=[

@@ -15,7 +15,7 @@
       function restart(){s.round=0;s.totalErrors=0;s.score=0;s.elapsed=0;s.ended=false;begin();}
       function hit(x,y){const b=boards[s.round];let best=-1,d=26;for(let i=0;i<b.stars.length;i++){const p=b.stars[i],n=Math.hypot(x-p[0],y-(p[1]+55));if(n<d){d=n;best=i;}}return best;}
       function choose(i){if(s.ended||i<0)return;const b=boards[s.round],expected=b.route[s.path.length];if(s.path.includes(i))return;
-        if(i!==expected){s.errors++;s.totalErrors++;s.note='That star is out of sequence. Find the next one.';api.beep(150);if(s.errors>=3)api.finish(false,'Three broken star routes ended the observation.');return;}
+        if(i!==expected){s.errors++;s.totalErrors++;s.note='That star is out of sequence. Find the next one.';api.beep(150);if(s.totalErrors>=3)api.finish(false,'Three broken star routes ended the observation.');return;}
         s.path.push(i);s.note='Star '+s.path.length+' of '+b.route.length+' connected.';api.beep(420+s.path.length*45);
         if(s.path.length===b.route.length){api.addScore(25+Math.max(0,10-s.errors*3));if(s.round===2){api.finish(true,'All three constellations are mapped. Beautiful work!');return;}s.round++;begin();s.note='New constellation. Follow its star order.';}
       }

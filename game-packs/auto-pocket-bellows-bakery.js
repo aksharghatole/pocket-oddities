@@ -47,7 +47,7 @@
         } else if(name==='bake') {
           const o=orders[s.order];
           if(inBand(s.pressure,o.pressure)&&inBand(s.heat,o.heat)) {
-            api.addScore(100+s.actions*5);
+            api.addScore(100+s.actions*5); s.actions--;
             api.beep(720);
             if(s.order===orders.length-1) {
               api.finish(true,'Three perfect bakes! The little bakery is ready for the morning queue.');
@@ -56,6 +56,7 @@
             loadOrder(s.order+1);
             s.level=s.order+1;
             s.note='Perfect bake! Next order: '+orders[s.order].name+'.';
+            return;
           } else {
             s.misses++;
             s.note='Not ready: '+(s.pressure<o.pressure[0]?'pressure too low. ':s.pressure>o.pressure[1]?'pressure too high. ':'pressure is good. ')+

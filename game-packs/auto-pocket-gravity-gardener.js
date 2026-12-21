@@ -31,7 +31,7 @@
         draw(){const s=api.state,g=gardens[Math.min(s.garden,2)],target=g.target;base('#172b2b');T('GRAVITY GARDENER',180,28,20,'#f3df9a');T(g.name,180,55,11,'#a9d9bd');T('GARDEN '+Math.min(s.garden+1,3)+' / 3   ·   MISSES '+s.misses+'/3',180,78,10,'#d8e8d0');
           R(18,340,324,12,'#537a50',5);R(target-18,320,36,26,'#b4774f',5);R(target-14,324,28,18,'#d8a16c',4);T('POT',target,313,9,'#f4d7a3');
           O(origin.x,origin.y,9,'#e2c078');L(origin.x,origin.y,origin.x+Math.cos(s.angle*Math.PI/180)*40,origin.y-Math.sin(s.angle*Math.PI/180)*40,'#d7e8aa',4);
-          const d=range(s.angle),a=s.angle*Math.PI/180;for(let i=1;i<=12;i++){const t=d/speed*i/12,x=origin.x+speed*Math.cos(a)*t,y=origin.y-speed*Math.sin(a)*t+gravity*t*t/2;if(y<340)O(x,y,2,'#b5df94');}
+          const d=range(s.angle),a=s.angle*Math.PI/180,flightTime=2*speed*Math.sin(a)/gravity;for(let i=1;i<=12;i++){const t=flightTime*i/12,x=origin.x+speed*Math.cos(a)*t,y=origin.y-speed*Math.sin(a)*t+gravity*t*t/2;if(y<340)O(x,y,2,'#b5df94');}
           if(s.shot)O(s.shot.x,s.shot.y,7,'#f3d36e');
           T('ANGLE '+s.angle+'°',180,385,16,'#f3df9a');T(s.note,180,417,11,'#e0e8d6');T('LOWER / HIGHER · LAUNCH',180,440,10,'#a9c5ae');
         }

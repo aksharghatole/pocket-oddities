@@ -71,12 +71,10 @@
             const target=stage.targets.some(p=>p[0]===col&&p[1]===row);
             const active=visited.has(k);
             R(cx-29,cy-26,58,52,active?'#315d68':'#29445a',11);
-            if(target){O(cx,cy,20,'#f6ca68');T('✦',cx,cy,19,'#26374b');}
-            else{
-              const d=s.arrows[idx],angles=[-Math.PI/2,0,Math.PI/2,Math.PI],a=angles[d];
-              L(cx-14*Math.cos(a),cy-14*Math.sin(a),cx+16*Math.cos(a),cy+16*Math.sin(a),U.mint,5);
-              O(cx,cy,5,U.yellow);
-            }
+            const d=s.arrows[idx],angles=[-Math.PI/2,0,Math.PI/2,Math.PI],a=angles[d];
+            L(cx-14*Math.cos(a),cy-14*Math.sin(a),cx+16*Math.cos(a),cy+16*Math.sin(a),U.mint,5);
+            O(cx,cy,5,U.yellow);
+            if(target){O(cx+18,cy-16,9,'#f6ca68');T('✦',cx+18,cy-16,10,'#26374b');}
             if(active)O(cx-21,cy-18,4,U.yellow);
           }
                     T('INLET  →',70,423,12,U.blue,'left');

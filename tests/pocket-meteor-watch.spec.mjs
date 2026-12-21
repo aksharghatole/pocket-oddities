@@ -18,13 +18,13 @@ test('registers a touch-first meteor interception game', () => {
   expect(()=>r.game.draw()).not.toThrow();
 });
 test('a direct hit intercepts the meteor and awards points', () => {
-  const r=setup(); r.game.update(0.1);
+  const r=setup(); for (let i=0;i<4;i++) r.game.update(0.1);
   const m=r.state.meteor; expect(m).not.toBeNull();
   r.game.tap(m.x,m.y);
   expect(r.state.meteor).toBeNull(); expect(r.state.score).toBe(10);
 });
 test('empty sky taps do not award points and missed impacts consume shields', () => {
-  const r=setup(); r.game.update(0.1);
+  const r=setup(); for (let i=0;i<4;i++) r.game.update(0.1);
   r.game.tap(180,300); expect(r.state.score).toBe(0);
   r.state.meteor.y=364; r.game.update(0.1);
   expect(r.state.shields).toBe(2);

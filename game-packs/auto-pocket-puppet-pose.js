@@ -29,8 +29,8 @@
         api.beep(560);
       }
       function act(m,name){
-        if(m.ended)return;
         if(name==='restart'){this.init();return;}
+        if(m.ended)return;
         const match=/^(left|right|head)([+-])$/.exec(name);
         if(!match)return;
         const index={left:0,right:1,head:2}[match[1]];
@@ -52,7 +52,7 @@
       return {
         init(){
           const m=api.state;
-          m.elapsed=0;m.round=1;m.pose=[2,2,2];m.moves=0;m.totalMoves=0;
+          m.elapsed=0;m.ended=false;m.round=1;m.pose=[2,2,2];m.moves=0;m.totalMoves=0;
           m.note='Match the glowing ghost pose below.';
           api.controls([
             ['LEFT ARM −','left-',true],['LEFT ARM +','left+',true],

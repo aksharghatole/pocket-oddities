@@ -8,18 +8,18 @@
       const angles=[-60,-30,0,30,60];
       const targets=[[-60,30,30],[30,-60,-30],[60,60,0]];
       const labels=['LEFT ARM','RIGHT ARM','HEAD'];
-      function drawPose(cy,pose,color,width){
+      function drawPose(cy,pose,color,width,scale=1){
         const rad=n=>n*Math.PI/180;
-        const left={x:180-Math.cos(rad(pose[0]))*48,y:cy-20+Math.sin(rad(pose[0]))*48};
-        const right={x:180+Math.cos(rad(pose[1]))*48,y:cy-20+Math.sin(rad(pose[1]))*48};
-        const head={x:180+Math.sin(rad(pose[2]))*10,y:cy-57};
-        L(180,cy-22,180,cy+34,color,width);
-        L(180,cy-18,left.x,left.y,color,width);
-        L(180,cy-18,right.x,right.y,color,width);
-        L(180,cy+34,151,cy+76,color,width);
-        L(180,cy+34,209,cy+76,color,width);
-        L(180,cy-42,head.x,head.y+12,color,width);
-        O(head.x,head.y,13,color);
+        const left={x:180-Math.cos(rad(pose[0]))*48*scale,y:cy-20*scale+Math.sin(rad(pose[0]))*48*scale};
+        const right={x:180+Math.cos(rad(pose[1]))*48*scale,y:cy-20*scale+Math.sin(rad(pose[1]))*48*scale};
+        const head={x:180+Math.sin(rad(pose[2]))*10*scale,y:cy-57*scale};
+        L(180,cy-22*scale,180,cy+34*scale,color,width);
+        L(180,cy-18*scale,left.x,left.y,color,width);
+        L(180,cy-18*scale,right.x,right.y,color,width);
+        L(180,cy+34*scale,180-29*scale,cy+76*scale,color,width);
+        L(180,cy+34*scale,180+29*scale,cy+76*scale,color,width);
+        L(180,cy-42*scale,head.x,head.y+12*scale,color,width);
+        O(head.x,head.y,13*scale,color);
       }
       function advance(m){
         if(m.round===3){api.finish(true,'A perfect performance! All three shadow poses were recreated.');return;}
@@ -74,7 +74,7 @@
           T('SCENE '+m.round+'/3  ·  '+(12-m.moves)+' MOVES LEFT',180,58,12,U.mint);
           R(24,77,312,133,'#28314f',14);
           T('SHADOW TO MATCH',180,96,10,U.muted);
-          drawPose(157,targets[m.round-1],'#71c4d0',5);
+          drawPose(157,targets[m.round-1],'#71c4d0',4,.68);
           T('YOUR PUPPET',180,230,10,U.muted);
           drawPose(316,m.pose.map(index=>angles[index]),U.yellow,6);
           R(20,405,320,30,'#28314f',9);

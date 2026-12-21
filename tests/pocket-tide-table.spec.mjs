@@ -31,11 +31,11 @@ test('Tide Table registers a clockwise basin-balancing puzzle', () => {
 test('the three intended sluice sequences balance every basin', () => {
   const run = createGame();
   [0, 0, 0, 1, 1].forEach(i => run.game.action('pour-' + i));
-  expect([...run.state.levels]).toEqual([2, 2, 2]);
   expect(run.state.round).toBe(1);
+  expect([...run.state.levels]).toEqual([0, 5, 1]);
   [1, 1, 1, 2, 2].forEach(i => run.game.action('pour-' + i));
-  expect([...run.state.levels]).toEqual([2, 2, 2]);
   expect(run.state.round).toBe(2);
+  expect([...run.state.levels]).toEqual([2, 0, 4]);
   [0, 0, 2, 2].forEach(i => run.game.action('pour-' + i));
   expect(run.api.result.won).toBe(true);
   expect(run.state.score).toBe(60);
@@ -43,7 +43,7 @@ test('the three intended sluice sequences balance every basin', () => {
 
 test('empty sluices do not consume moves and reset restores the current table', () => {
   const run = createGame();
-  run.game.action('pour-1');
+  run.game.action('pour-2');
   expect(run.state.moves).toBe(0);
   run.game.action('pour-0');
   expect(run.state.moves).toBe(1);

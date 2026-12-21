@@ -29,7 +29,7 @@
             s.level++;setup(s);s.note='Orchard cleared! A new path is waiting.';return;
           }
         }
-        if(s.moves>=stage.limit&&s.fruit.length){api.finish(false,'The marble ran out of moves before the harvest.');return;}
+        if(s.moves>=stage.limit){api.finish(false,'The marble ran out of moves before reaching the basket.');return;}
         s.note=s.fruit.length?'Apples left: '+s.fruit.length+' · Moves: '+s.moves+'/'+stage.limit:'All apples gathered. Find the basket!';
       }
       function controls(){api.controls([['↑ ROLL','up'],['← ROLL','left'],['↓ ROLL','down'],['→ ROLL','right'],['UNDO','undo'],['RESET','reset',true]]);}

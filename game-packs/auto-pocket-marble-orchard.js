@@ -34,7 +34,7 @@
       }
       function controls(){api.controls([['↑ ROLL','up'],['← ROLL','left'],['↓ ROLL','down'],['→ ROLL','right'],['UNDO','undo'],['RESET','reset',true]]);}
       return{
-        init(){const s=api.state;Object.assign(s,{level:0,score:0,ended:false});setup(s);controls();},
+        init(){const s=api.state;Object.assign(s,{t:90,level:0,score:0,ended:false});setup(s);controls();},
         action(name){const s=api.state;if(s.ended)return;if(name==='reset'){setup(s);return;}if(name==='undo'){const old=s.history.pop();if(old){s.pos=old.pos;s.fruit=old.fruit;s.moves=old.moves;s.note='Last roll undone.';}return;}move(s,name);},
         tap(x,y){
           const s=api.state;if(s.ended||x<20||x>340||y<125||y>410)return;

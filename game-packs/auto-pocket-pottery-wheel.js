@@ -4,7 +4,7 @@
   window.PocketOddities.register(
     ['Pocket Pottery Wheel','strategy','🏺','Shape three clay vessels by tuning their foot, belly and rim widths before firing.','Choose a vessel band, then tap WIDER or NARROWER. Match all three target widths and fire the pot. Each vessel has eight shaping moves and three failed firings end the workshop.'],
     api => {
-      const {base,R,O,L,T}=api.art;
+      const {base,R,O,S,L,T}=api.art;
       const clamp=api.helpers.clamp;
       const recipes=[
         {name:'TEA CUP',start:[3,3,2],target:[2,4,3]},

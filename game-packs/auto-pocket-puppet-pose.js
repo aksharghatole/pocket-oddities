@@ -39,7 +39,7 @@
         if(next===m.pose[index])return;
         m.pose[index]=next;m.moves++;m.totalMoves++;
         api.beep(340+index*90);
-        if(m.pose.every((value,i)=>value===targets[m.round-1][i])){
+        if(m.pose.every((value,i)=>value===targets[m.round-1][i]/30+2)){
           api.addScore(20+Math.max(0,12-m.moves));
           m.note='Pose matched in '+m.moves+' moves!';
           advance(m);
@@ -74,12 +74,12 @@
           T('SCENE '+m.round+'/3  ·  '+(12-m.moves)+' MOVES LEFT',180,58,12,U.mint);
           R(24,77,312,133,'#28314f',14);
           T('SHADOW TO MATCH',180,96,10,U.muted);
-          drawPose(157,targets[m.round-1].map(value=>angles.indexOf(value)===-1?2:angles.indexOf(value)),'#71c4d0',5);
+          drawPose(157,targets[m.round-1],'#71c4d0',5);
           T('YOUR PUPPET',180,230,10,U.muted);
           drawPose(316,m.pose.map(index=>angles[index]),U.yellow,6);
           R(20,405,320,30,'#28314f',9);
           T('L ARM  '+angles[m.pose[0]]+'°    R ARM  '+angles[m.pose[1]]+'°    HEAD  '+angles[m.pose[2]]+'°',180,425,10,U.white);
-          T(m.note,180,454,10,U.muted);
+          T(m.note,180,447,10,U.muted);
         }
       };
     }

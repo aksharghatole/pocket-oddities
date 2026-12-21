@@ -28,7 +28,7 @@ test('shapes and fires all three calibrated vessels',()=>{
   expect(g.result().won).toBe(true);expect(g.state.fired).toBe(3);expect(g.state.score).toBeGreaterThan(135);g.game.draw();
 });
 test('enforces shaping budget and counts failed firings',()=>{
-  const g=boot();for(let i=0;i<8;i++)g.game.action('wide');expect(g.state.moves).toBe(8);
+  const g=boot();for(let i=0;i<8;i++)g.game.action(i%2===0?'wide':'narrow');expect(g.state.moves).toBe(8);
   g.game.action('wide');expect(g.state.moves).toBe(8);
   for(let i=0;i<3;i++)g.game.action('fire');expect(g.result().won).toBe(false);
 });

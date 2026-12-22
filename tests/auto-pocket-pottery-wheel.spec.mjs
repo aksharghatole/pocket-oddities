@@ -39,7 +39,7 @@ test('restart restores the first vessel after failure',()=>{
 test('Android touch controls shape and fire every vessel',async({page})=>{
   await page.setViewportSize({width:320,height:680});await page.goto('/');
   await page.getByRole('searchbox',{name:'Search games'}).fill('Pocket Pottery Wheel');
-  await page.getByRole('button',{name:'Play Pocket Pottery Wheel',exact:true}).tap();
+  await page.getByRole('button',{name:'Play Pocket Pottery Wheel',exact:true}).first().tap();
   await expect(page.locator('#game-title')).toHaveText('Pocket Pottery Wheel');
   for(const [start,target] of [[[3,3,2],[2,4,3]],[[2,4,3],[3,5,2]],[[3,2,3],[2,5,4]]]){
     for(let band=0;band<3;band++){

@@ -17,7 +17,7 @@
   api=>{
    const {base,R,O,L,T}=api.art,U=api.colors;
    function reset(s){
-    s.volume=0;s.step=0;s.thread=null;s.moves=0;s.mistakes=0;
+    s.volume=0;s.step=0;s.thread=null;s.moves=0;s.mistakes=0;s.score=0;
     s.moveLimit=18;s.mistakeLimit=3;s.remaining=105;s.t=105;
     s.note='Choose the thread suited to the first volume.';s.ended=false;
    }

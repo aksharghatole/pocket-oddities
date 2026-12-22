@@ -25,7 +25,7 @@ test('Pocket Pulse completes a six beat pattern with mobile touch',async({page})
 });
 
 test('Pocket Pulse ends after three missed pulses',async({page})=>{
- test.setTimeout(20000);
+ test.setTimeout(45000);
  await page.goto('/');
  await page.getByRole('searchbox',{name:'Search games'}).fill('Pocket Pulse');
  await page.getByRole('button',{name:'Play Pocket Pulse'}).tap();

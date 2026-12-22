@@ -55,6 +55,7 @@ test('compact Android touch controls can weave the first panel',async({page})=>{
   await page.getByRole('searchbox',{name:'Search games'}).fill('Pocket Quilt Loom');
   await page.getByRole('button',{name:'Play Pocket Quilt Loom',exact:true}).tap();
   await expect(page.locator('#game-title')).toHaveText('Pocket Quilt Loom');
-  for(const thread of motifs[0])await page.getByRole('button',{name:new RegExp(thread.toUpperCase())}).tap();
+  const labels={red:'CRIMSON',gold:'OCHRE',blue:'INDIGO',green:'SAGE'};
+  for(const thread of motifs[0])await page.getByRole('button',{name:labels[thread],exact:true}).tap();
   await expect(page.locator('#score')).toHaveText('80');
 });

@@ -30,14 +30,14 @@ test('Magnet Crane recovers all nine crates using lane and polarity controls',()
   const run=createGame();run.game.init();
   expect(run.buttons().map(b=>b[1])).toEqual(['left','right','flip','lift']);
   const solution=[
-    [['left','left'],[]],
+    [['left'],[]],
     [['right','right'],['flip']],
     [['left'],['flip']],
-    [['right','right'],['flip']],
+    [['right'],['flip']],
     [['left','left'],['flip']],
-    [['right','right'],['flip']],
-    [['flip'],[]],
-    [['right','right'],[]],
+    [['right'],['flip']],
+    [[],['flip']],
+    [['right'],[]],
     [['left','left'],['flip']]
   ];
   for(const [moves,flips] of solution){

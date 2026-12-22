@@ -12,7 +12,7 @@
     api => {
       const {base,R,O,L,T}=api.art;
       function reset(s){
-        s.stone=0;s.facet=0;s.angle=45;s.errors=0;s.timer=110;s.t=110;
+        s.stone=0;s.facet=0;s.angle=45;s.errors=0;s.t=110;
         s.score=0;s.ended=false;s.note='Choose an angle, then cut the first facet.';
       }
       function complete(s){
@@ -22,7 +22,7 @@
         if(s.facet>=stones[s.stone].targets.length){
           s.stone++;s.facet=0;
           if(s.stone>=stones.length){
-            api.addScore(Math.ceil(s.timer));
+            api.addScore(Math.ceil(s.t));
             api.finish(true,'Nine precise facets! Three brilliant stones leave the workshop.');
             return;
           }
@@ -57,11 +57,6 @@
           }
           complete(s);
         },
-        update(dt){
-          const s=api.state;if(s.ended)return;
-          s.timer=Math.max(0,s.timer-dt);s.t=s.timer;
-          if(s.timer<=0)api.finish(false,'The polishing shift ended before all three stones were finished.');
-        },
         timeout(){
           const s=api.state;
           if(!s.ended)api.finish(false,'The polishing shift ended before all three stones were finished.');
@@ -88,7 +83,7 @@
           T('TARGET FACET',104,330,10,'#b8cbe6');
           T(target+'°',245,347,28,'#f5d58e');
           T('SELECTED '+s.angle+'°',180,392,14,s.angle===target?'#9de8be':'#ffb39f');
-          T('FACETS '+s.facet+'/3  ·  TIME '+Math.ceil(s.timer)+'s',180,417,11,'#dce7f8');
+          T('FACETS '+s.facet+'/3  ·  TIME '+Math.ceil(s.t)+'s',180,417,11,'#dce7f8');
           T(s.note,180,441,9,'#c7d4ed');
           if(s.ended){
             R(42,164,276,112,'#101629',14);

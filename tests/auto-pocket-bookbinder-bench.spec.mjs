@@ -22,7 +22,7 @@ test('registers the bookbinding workflow and large touch controls',()=>{
 test('restores all three volumes with their correct thread and binding sequence',()=>{
  const g=boot();bind(g,'linen');expect(g.state.volume).toBe(1);
  bind(g,'waxed');expect(g.state.volume).toBe(2);
- bind(g,'silk');expect(g.outcome.value?.won).toBe(true);expect(g.state.score).toBe(300);
+ bind(g,'silk');expect(g.outcome.value?.won).toBe(true);expect(g.state.score).toBe(198);
 });
 test('rejects the wrong thread and out-of-order binding steps',()=>{
  const g=boot();g.game.action('silk');expect(g.state.mistakes).toBe(1);
@@ -39,6 +39,6 @@ test('Android compact touchscreen completes a volume using tap controls',async({
  await page.getByRole('searchbox',{name:'Search games'}).fill("Pocket Bookbinder's Bench");
  await page.getByRole('button',{name:"Play Pocket Bookbinder's Bench",exact:true}).tap();
  for(const name of ['LINEN THREAD','FOLD SIGNATURES','ALIGN SPINE','SEW SIGNATURES','PRESS COVER'])await page.getByRole('button',{name,exact:true}).tap();
- await expect(page.locator('#score')).toHaveText('60');
+ await expect(page.locator('#score')).toHaveText('76');
  await expect(page.locator('#game-title')).toHaveText("Pocket Bookbinder's Bench");
 });

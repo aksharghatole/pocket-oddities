@@ -19,7 +19,7 @@ function boot(){
     finish(won,message){state.ended=true;outcome.value={won,message};}
   };
   const game=factory(api);game.init();
-  return{state,game,buttons,outcome};
+  return{metadata,state,game,buttons,outcome};
 }
 function cycle(run,vents){
   run.game.action('inner');

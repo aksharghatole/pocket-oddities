@@ -22,8 +22,8 @@
         init(){const s=api.state;fresh(s);s.t=95;},
         down(x,y){const s=api.state;if(s.ended)return;s.drawing=true;s.moved=false;s.tapHandled=false;s.last={x,y};},
         move(x,y){const s=api.state;if(!s.drawing||s.ended)return;const next={x,y};if(Math.hypot(next.x-s.last.x,next.y-s.last.y)>2)s.moved=true;wipe(s,s.last,next);s.last=next;},
-        up(){const s=api.state;if(s.drawing&&!s.tapHandled){if(!s.moved&&s.last)wipe(s,s.last,s.last);s.strokes++;}s.drawing=false;s.last=null;s.tapHandled=false;if(s.strokes>12)api.finish(false,'The cleaning crew ran out of time and cloth.');},
-        tap(x,y){const s=api.state;if(s.ended)return;const p={x,y};wipe(s,p,p);s.strokes++;s.tapHandled=true;if(s.strokes>12)api.finish(false,'The cleaning crew ran out of time and cloth.');},
+        up(){const s=api.state;if(s.drawing&&!s.tapHandled){if(!s.moved&&s.last)wipe(s,s.last,s.last);s.strokes++;}s.drawing=false;s.last=null;s.tapHandled=true;if(s.strokes>12)api.finish(false,'The cleaning crew ran out of time and cloth.');},
+        tap(x,y){const s=api.state;if(s.ended||s.tapHandled)return;const p={x,y};wipe(s,p,p);s.strokes++;s.tapHandled=true;if(s.strokes>12)api.finish(false,'The cleaning crew ran out of time and cloth.');},
         action(name){if(name==='restart'){fresh(api.state);api.state.t=95;}},
         timeout(){const s=api.state;if(!s.ended)api.finish(false,'The shopkeepers opened before the windows were clean.');},
         draw(){

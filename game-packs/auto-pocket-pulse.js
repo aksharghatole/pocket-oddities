@@ -37,7 +37,8 @@ api=>{
   },
   update(dt){
    const s=api.state;if(s.ended)return;
-   while(s.step<notes.length&&s.elapsed>beatTime(s.step)+windowSize){
+   s.pulseClock+=dt;
+   while(s.step<notes.length&&s.pulseClock>beatTime(s.step)+windowSize){
     markMiss(s,'The pulse passed · follow the next glow.');
     s.step++;
    }
@@ -52,7 +53,7 @@ api=>{
    const lane=notes[Math.min(s.step,notes.length-1)]||0;
    const pulseX=lane===0?111:249;
    const targetTime=beatTime(s.step);
-   const phase=s.elapsed-targetTime,breath=.5+.5*Math.cos(phase*Math.PI*2/interval);
+   const phase=s.pulseClock-targetTime,breath=.5+.5*Math.cos(phase*Math.PI*2/interval);
    const approach=Math.max(0,Math.min(1,(s.pulseClock-(targetTime-.8))/.8));
    const markerX=pulseX+(180-pulseX)*approach;
    const glow=lane===0?'#ffd37a':'#a9c5ff';

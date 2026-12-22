@@ -54,9 +54,10 @@
         },
         update(dt){
           const s=api.state;if(s.ended)return;
-          s.elapsed+=Math.max(0,Math.min(.05,dt));
+          const step=Math.max(0,Math.min(.05,dt));
+          s.elapsed+=step;
           const gust=Math.sin(s.elapsed*1.7)*.16+Math.sin(s.elapsed*.53)*.08;
-          s.altitude=clamp(s.altitude+gust,8,92);
+          s.altitude=clamp(s.altitude+gust*step*2.4,8,92);
           if(s.elapsed>=90)api.finish(false,'The research window closed before the final sample.');
         },
         timeout(){if(!api.state.ended)api.finish(false,'The research window closed before the final sample.');},

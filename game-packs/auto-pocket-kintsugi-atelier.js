@@ -14,7 +14,7 @@
   function repair(s,index){
    if(s.ended||index<0||index>2)return;
    const target=pieces[s.piece].seams[s.step];
-   if(index===target[0]&&s.blend===target[1]){
+   if(index+1===target[0]&&s.blend===target[1]){
     s.repairs.push({piece:s.piece,seam:index,blend:s.blend});s.step++;s.note='Seam restored · '+s.step+'/3';api.addScore(30);api.beep(520+s.blend*80);
     if(s.step===3){s.piece++;s.step=0;if(s.piece===pieces.length){api.finish(true,'Nine golden seams restored. The ceramics live again.');return;}s.note='Next piece: '+pieces[s.piece].name+'.';}
    }else{
@@ -39,8 +39,8 @@
     else{R(92,158,176,104,'#c9b9a0',28);R(106,170,148,78,'#737789',22);}
     const lines=[[[126,132,160,176],[190,176,216,223],[142,231,179,267]],[[164,126,190,166],[194,174,160,217],[170,230,192,280]],[[118,184,160,202],[175,205,206,187],[150,239,184,257]]];
     const chosen=lines[Math.min(s.piece,2)];
-    chosen.forEach((v,i)=>{const done=s.repairs.some(r=>r.piece===s.piece&&r.seam===i);const active=i===target[0];L(v[0],v[1],v[2],v[3],done?blends[s.repairs.find(r=>r.piece===s.piece&&r.seam===i).blend].color:active?'#fff0b0':'#8d8290',done?5:active?4:2);});
-    T('NEXT: '+seamNames[target[0]]+' · '+blends[target[1]].name+' LACQUER',180,301,10,'#ffe6a0');
+    chosen.forEach((v,i)=>{const done=s.repairs.some(r=>r.piece===s.piece&&r.seam===i);const active=i+1===target[0];L(v[0],v[1],v[2],v[3],done?blends[s.repairs.find(r=>r.piece===s.piece&&r.seam===i).blend].color:active?'#fff0b0':'#8d8290',done?5:active?4:2);});
+    T('NEXT: '+seamNames[target[0]-1]+' · '+blends[target[1]].name+' LACQUER',180,301,10,'#ffe6a0');
     R(25,338,310,48,'#414158',10);blends.forEach((b,i)=>{const x=75+i*105;O(x,360,11,b.color);T(b.name,x,382,9,s.blend===i?'#fff3c4':'#cbd5e2');if(s.blend===i)L(x-24,390,x+24,390,'#fff',2);});
     T('REPAIRS '+s.step+'/3 · FAILURES '+s.misses+'/3',180,413,10,'#fff');T(s.note,180,438,9,'#f5d991');
    }

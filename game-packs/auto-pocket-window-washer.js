@@ -11,7 +11,7 @@
         {name:'THE TEA ROOM',spots:[[104,158],[260,164],[180,211],[88,282],[246,292],[177,347]]}
       ];
       function fresh(s){s.scene=0;s.cleaned=0;s.strokes=0;s.drawing=false;s.last=null;s.spots=scenes[0].spots.map(([x,y])=>({x,y,clean:false}));s.note='Wipe across the dusty marks.';s.ended=false;}
-      function startScene(s){s.spots=scenes[s.scene].spots.map(([x,y])=>({x,y,clean:false}));s.cleaned=0;s.strokes=0;s.drawing=false;s.last=null;s.note='Every mark must go.';}
+      function startScene(s){s.spots=scenes[s.scene].spots.map(([x,y])=>({x,y,clean:false}));s.cleaned=0;s.strokes=0;s.drawing=false;s.last=null;s.tapHandled=false;s.note='Every mark must go.';}
       function segmentDistance(px,py,a,b){const dx=b.x-a.x,dy=b.y-a.y,den=dx*dx+dy*dy,t=den?Math.max(0,Math.min(1,((px-a.x)*dx+(py-a.y)*dy)/den)):0;return Math.hypot(px-a.x-t*dx,py-a.y-t*dy);}
       function wipe(s,a,b){
         let count=0;for(const p of s.spots)if(!p.clean&&segmentDistance(p.x,p.y,a,b)<27){p.clean=true;s.cleaned++;count++;}
@@ -20,10 +20,10 @@
       }
       return {
         init(){const s=api.state;fresh(s);s.t=95;},
-        down(x,y){const s=api.state;if(s.ended)return;s.drawing=true;s.last={x,y};},
+        down(x,y){const s=api.state;if(s.ended)return;s.drawing=true;s.tapHandled=false;s.last={x,y};},
         move(x,y){const s=api.state;if(!s.drawing||s.ended)return;const next={x,y};wipe(s,s.last,next);s.last=next;},
-        up(){const s=api.state;if(s.drawing)s.strokes++;s.drawing=false;s.last=null;if(s.strokes>12)api.finish(false,'The cleaning crew ran out of time and cloth.');},
-        tap(x,y){const s=api.state;if(s.ended)return;const p={x,y};wipe(s,p,p);s.strokes++;if(s.strokes>12)api.finish(false,'The cleaning crew ran out of time and cloth.');},
+        up(){const s=api.state;if(s.drawing&&!s.tapHandled)s.strokes++;s.drawing=false;s.last=null;s.tapHandled=false;if(s.strokes>12)api.finish(false,'The cleaning crew ran out of time and cloth.');},
+        tap(x,y){const s=api.state;if(s.ended)return;const p={x,y};wipe(s,p,p);s.strokes++;s.tapHandled=true;if(s.strokes>12)api.finish(false,'The cleaning crew ran out of time and cloth.');},
         action(name){if(name==='restart'){fresh(api.state);api.state.t=95;}},
         timeout(){const s=api.state;if(!s.ended)api.finish(false,'The shopkeepers opened before the windows were clean.');},
         draw(){

@@ -16,17 +16,16 @@
     ['Pocket Quilt Loom','puzzle','🧵','Weave three colourful quilt panels by threading each motif in the right order.','Choose the thread colour shown in the loom pattern, one pick at a time. Finish all eight picks on each panel. Three wrong picks ruin the quilt; restart any time.'],
     api => {
       const {base,R,O,T,L}=api.art;
-      const s=api.state;
       const colorFor=key=>colors.find(c=>c.key===key);
-      function resetPanel(index) {
+      function resetPanel(s,index) {
         s.panel=index;s.pick=0;s.note=panels[index].hint;
       }
-      function resetAll() {
+      function resetAll(s) {
         s.panel=0;s.pick=0;s.misses=0;s.t=105;s.score=0;s.ended=false;s.note=panels[0].hint;
       }
       return {
         init() {
-          resetAll();
+          resetAll(api.state);
           api.controls([
             ['CRIMSON','thread-red',true],
             ['INDIGO','thread-blue',true],
@@ -36,7 +35,8 @@
           ]);
         },
         action(name) {
-          if(name==='restart'){resetAll();return;}
+          const s=api.state;
+          if(name==='restart'){resetAll(s);return;}
           if(s.ended)return;
           const key=name.startsWith('thread-')?name.slice(7):'';
           if(!colorFor(key))return;
@@ -58,14 +58,15 @@
               return;
             }
             const next=s.panel+1;
-            resetPanel(next);
+            resetPanel(s,next);
             s.note='Panel complete! '+panels[next].name+' is on the loom.';
           }else{
             s.note='Good pick · '+s.pick+' of 8 woven.';
           }
         },
-        timeout(){if(!s.ended)api.finish(false,'The loom closed before the quilt was finished.');},
+        timeout(){const s=api.state;if(!s.ended)api.finish(false,'The loom closed before the quilt was finished.');},
         draw(){
+          const s=api.state;
           const panel=panels[s.panel];
           base('#202638');
           T('POCKET QUILT LOOM',180,34,20,'#f4dca7');

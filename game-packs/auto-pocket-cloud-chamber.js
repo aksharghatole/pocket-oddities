@@ -11,7 +11,7 @@
     {name:'MUON TRACK',kind:'muon',hint:'Long, light and remarkably straight',length:'LONG',density:'THIN'}
    ];
    function reset(s){s.sample=0;s.mistakes=0;s.timer=75;s.note='Inspect the track, then identify the particle.';s.ended=false;s.score=0;}
-   function finish(s,won,message){if(s.ended)return;s.ended=true;api.finish(won,message);}
+   function finish(s,won,message){if(s.ended)return;api.finish(won,message);}
    return{
     init(){reset(api.state);api.controls([['ALPHA PARTICLE','alpha',true],['BETA PARTICLE','beta',true],['MUON TRACK','muon',true],['RESTART','restart']]);},
     action(name){

@@ -4,7 +4,7 @@ window.PocketOddities.register(['Pocket Espresso Dial-In','strategy','☕','Dial
  const orders=[{name:'RISTRETTO',grind:3,target:3.6},{name:'LUNGO',grind:7,target:4.8},{name:'HOUSE BLEND',grind:5,target:4.2}];
  const flow=g=>0.7+g*0.1;
  function resetShot(s){s.brewing=false;s.volume=0;s.shotTime=0;s.grind=5;}
- function reset(s){s.order=0;s.misses=0;s.timer=70;s.score=0;s.note='Set the grinder, then pull your shot.';s.done=false;resetShot(s);}
+ function reset(s){s.order=0;s.misses=0;s.timer=70;s.score=0;s.ended=false;s.note='Set the grinder, then pull your shot.';s.done=false;resetShot(s);}
  function spoil(s,why){s.misses++;s.note=why+' · '+s.misses+'/3 spoiled';api.beep(150);resetShot(s);if(s.misses>=3){s.done=true;api.finish(false,'Three spoiled shots. The morning rush got away.');}}
  function finishCup(s){const o=orders[s.order],error=Math.abs(s.volume-o.target);if(s.grind!==o.grind||error>0.12){spoil(s,s.grind!==o.grind?'Grind is off':'Extraction missed the target');return;}const points=Math.max(35,100-Math.round(error*250));api.addScore(points);s.note='Beautiful extraction · '+points+' points';api.beep(520+s.order*90);s.order++;resetShot(s);if(s.order===orders.length){s.done=true;api.finish(true,'Three balanced shots. Your espresso bar is ready!');}}
  return{

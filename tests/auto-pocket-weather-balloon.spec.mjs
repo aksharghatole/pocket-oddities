@@ -46,3 +46,4 @@ test('compact Android touchscreen completes the three sampling layers',async({pa
   }
   await expect(page.locator('#overlay-title')).toHaveText('You did it!');
 });
+test('wind drift is frame-time scaled instead of jumping once per frame',()=>{const g=boot();const before=g.state.altitude;g.game.update(.016);expect(Math.abs(g.state.altitude-before)).toBeLessThan(.1);});

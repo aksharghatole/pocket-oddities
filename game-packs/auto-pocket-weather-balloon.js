@@ -7,9 +7,9 @@
       const {base,R,O,L,T}=api.art;
       const clamp=api.helpers.clamp;
       const layers=[
-        {name:'CLOUD BASE',target:30,low:27,high:33,color:'#b8e3ed'},
-        {name:'JET STREAM',target:56,low:53,high:59,color:'#f4d18c'},
-        {name:'AURORA EDGE',target:78,low:75,high:81,color:'#a8e7c5'}
+        {name:'CLOUD BASE',target:30,low:25,high:35,color:'#b8e3ed'},
+        {name:'JET STREAM',target:56,low:51,high:61,color:'#f4d18c'},
+        {name:'AURORA EDGE',target:78,low:73,high:83,color:'#a8e7c5'}
       ];
       function reset(s){
         s.layer=0;s.altitude=18;s.adjustments=0;s.misses=0;s.samples=0;

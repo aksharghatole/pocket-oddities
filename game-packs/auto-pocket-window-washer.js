@@ -14,7 +14,7 @@
       function startScene(s){s.spots=scenes[s.scene].spots.map(([x,y])=>({x,y,clean:false}));s.cleaned=0;s.strokes=0;s.drawing=false;s.moved=false;s.last=null;s.tapHandled=false;s.note='Every mark must go.';}
       function segmentDistance(px,py,a,b){const dx=b.x-a.x,dy=b.y-a.y,den=dx*dx+dy*dy,t=den?Math.max(0,Math.min(1,((px-a.x)*dx+(py-a.y)*dy)/den)):0;return Math.hypot(px-a.x-t*dx,py-a.y-t*dy);}
       function wipe(s,a,b){
-        let count=0;for(const p of s.spots)if(!p.clean&&segmentDistance(p.x,p.y,a,b)<27){p.clean=true;s.cleaned++;count++;}
+        let count=0;for(const p of s.spots)if(!p.clean&&segmentDistance(p.x,p.y,a,b)<36){p.clean=true;s.cleaned++;count++;}
         if(count){api.addScore(count*12);s.note=count>1?'A lovely clean sweep!':'One mark polished away.';api.beep(540+count*65);}else s.note='That stroke missed the grime.';
         if(s.cleaned===s.spots.length){if(s.scene===scenes.length-1)api.finish(true,'Three spotless shopfronts. The whole street is shining.');else{s.scene++;startScene(s);s.note='Next window: '+scenes[s.scene].name;}}
       }

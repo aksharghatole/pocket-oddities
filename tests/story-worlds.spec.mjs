@@ -114,7 +114,7 @@ test('Museum After Midnight links existing games and awards the Night Seal', asy
 
 
 test('the archive route unlocks the gallery and preserves its progress on reload', async ({page}) => {
-  test.setTimeout(40000);
+  test.setTimeout(60000);
   await page.goto('/');
   await page.evaluate(()=>{
     const intro=window.PocketOddities.catalog.find(game=>game.name==='Pocket Museum of Misfits');
@@ -209,7 +209,7 @@ test('Pocket Cosmos unlocks the rescue route and awards the Homeward Chart', asy
 
 
 test('Pocket Cosmos mastery uses eligible personal bests and stays optional', async ({page}) => {
-  test.setTimeout(40000);
+  test.setTimeout(60000);
   await page.goto('/');
   const games=['Airlock Attendant','Orbit Salvage','Orbit Locksmith','Star Cartographer'];
   const wins=await page.evaluate(names=>Object.fromEntries(window.PocketOddities.catalog

@@ -45,7 +45,8 @@
           const m=api.state;
           if(m.ended)return;
           if(name==='left'||name==='right'){
-            m.lane=Math.max(0,Math.min(2,m.lane+(name==='left'?-1:1)));\n            m.craneX=lanes[m.lane];
+            m.lane=Math.max(0,Math.min(2,m.lane+(name==='left'?-1:1)));
+            m.craneX=lanes[m.lane];
             m.note='Crane at '+m.craneX+'. '+polarityLabel(m.polarity);
             spend(m);return;
           }

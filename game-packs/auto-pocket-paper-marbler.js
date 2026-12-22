@@ -10,7 +10,7 @@ api=>{
   {name:'MEADOW SWIRL',drops:[[1,3],[4,0],[0,2],[3,1]]}
  ];
  const centers=[[75,260],[180,260],[285,260],[75,355],[180,355],[285,355]];
- function finishSheet(s){s.sheet++;s.step=0;s.note='New sheet floated onto the tray.';if(s.sheet===sheets.length)api.finish(true,'Three marbled sheets dried beautifully. A tiny paper studio masterpiece!');}
+ function finishSheet(s){s.sheet++;s.step=0;s.placed=[];s.note='New sheet floated onto the tray.';if(s.sheet===sheets.length)api.finish(true,'Three marbled sheets dried beautifully. A tiny paper studio masterpiece!');}
  return{
   init(){const s=api.state;s.t=110;s.sheet=0;s.step=0;s.ink=0;s.misses=0;s.note='Choose an ink, then tap a paper cell.';s.placed=[];api.controls(inks.map((v,i)=>[v.name,'ink-'+i,true]));},
   action(name){const s=api.state;if(s.ended)return;const m=/^ink-([0-3])$/.exec(name);if(m){s.ink=Number(m[1]);s.note=inks[s.ink].name+' ink selected.';}},

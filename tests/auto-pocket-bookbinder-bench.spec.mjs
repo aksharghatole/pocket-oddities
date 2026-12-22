@@ -30,8 +30,8 @@ test('rejects the wrong thread and out-of-order binding steps',()=>{
  g.game.action('align');g.game.action('press');expect(g.outcome.value?.won).toBe(false);
 });
 test('restart clears errors and timeout ends the shift',()=>{
- const g=boot();g.game.action('waxed');g.game.action('restart');
- expect(g.state.volume).toBe(0);expect(g.state.mistakes).toBe(0);expect(g.state.thread).toBe(null);
+ const g=boot();bind(g,'linen');expect(g.state.score).toBe(76);g.game.action('restart');
+ expect(g.state.volume).toBe(0);expect(g.state.mistakes).toBe(0);expect(g.state.thread).toBe(null);expect(g.state.score).toBe(0);
  g.game.update(106);expect(g.outcome.value?.won).toBe(false);
 });
 test('Android compact touchscreen completes a volume using tap controls',async({page})=>{

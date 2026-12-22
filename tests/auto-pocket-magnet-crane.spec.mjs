@@ -73,7 +73,12 @@ test('Android compact touchscreen controls operate every crane action',async ({p
   const controls=page.locator('#game-controls .control-btn');
   await expect(controls).toHaveCount(4);
   await controls.filter({hasText:'LEFT'}).tap();
+  await controls.filter({hasText:'LOWER MAGNET'}).tap();
+  await expect(page.locator('#score')).toHaveText('10');
+  await controls.filter({hasText:'RIGHT'}).tap();
+  await controls.filter({hasText:'RIGHT'}).tap();
   await controls.filter({hasText:'FLIP POLARITY'}).tap();
   await controls.filter({hasText:'LOWER MAGNET'}).tap();
+  await expect(page.locator('#score')).toHaveText('20');
   await expect(page.locator('#game-controls')).toBeVisible();
 });

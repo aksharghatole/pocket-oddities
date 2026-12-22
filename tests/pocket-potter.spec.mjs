@@ -4,7 +4,7 @@ const profiles=[[2,4,3,2,1],[1,3,4,2,3],[3,2,4,3,1]];
 async function openGame(page){
  await page.goto('/');
  await page.getByRole('searchbox',{name:'Search games'}).fill('Pocket Potter');
- await page.getByRole('button',{name:'Play Pocket Potter'}).tap();
+ await page.getByRole('button',{name:'Play Pocket Potter',exact:true}).first().tap();
  await expect(page.locator('#game-title')).toHaveText('Pocket Potter');
 }
 async function selectBand(page,index){

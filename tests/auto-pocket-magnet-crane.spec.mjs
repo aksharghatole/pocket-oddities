@@ -69,7 +69,7 @@ test('move budget and tide timer stop play cleanly',()=>{
 test('Android compact touchscreen controls operate every crane action',async ({page})=>{
   await page.setViewportSize({width:360,height:740});
   await page.goto('/');
-  await page.getByRole('button',{name:'Play Pocket Magnet Crane',exact:true}).click();
+  await page.getByRole('button',{name:'Play Pocket Magnet Crane',exact:true}).first().tap();
   const controls=page.locator('#game-controls .control-btn');
   await expect(controls).toHaveCount(4);
   await controls.filter({hasText:'LEFT'}).tap();

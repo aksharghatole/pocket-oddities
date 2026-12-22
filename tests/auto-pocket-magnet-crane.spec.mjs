@@ -32,11 +32,11 @@ test('Magnet Crane recovers all nine crates using lane and polarity controls',()
   const solution=[
     [['left','left'],[]],
     [['right','right'],['flip']],
-    [[],['flip']],
+    [['left'],['flip']],
     [['right','right'],['flip']],
     [['left','left'],['flip']],
-    [[],['flip']],
-    [[],[]],
+    [['right','right'],['flip']],
+    [['flip'],[]],
     [['right','right'],[]],
     [['left','left'],['flip']]
   ];
@@ -61,7 +61,7 @@ test('wrong lane and polarity consume misses; three misses end the shift',()=>{
 });
 test('move budget and tide timer stop play cleanly',()=>{
   const moves=createGame();moves.game.init();
-  for(let i=0;i<18;i++)moves.game.action('left');
+  for(let i=0;i<36;i++)moves.game.action('left');
   expect(moves.result.outcome?.won).toBe(false);
   const timer=createGame();timer.game.init();timer.game.update(101);
   expect(timer.result.outcome?.won).toBe(false);

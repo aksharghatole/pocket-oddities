@@ -31,7 +31,7 @@
         init(){
           const m=api.state;
           m.deck=0;m.crate=0;m.craneX=180;m.polarity=1;
-          m.moves=0;m.moveLimit=18;m.misses=0;m.missLimit=3;
+          m.moves=0;m.moveLimit=36;m.misses=0;m.missLimit=3;
           m.remaining=100;m.note='Align the magnet with the first crate.';
           m.recovered=0;m.ended=false;m.t=100;
           api.controls([

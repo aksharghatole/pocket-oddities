@@ -55,7 +55,7 @@
               if(s.outerOpen){fail(s,'Both hatches cannot be open together.');return;}
               s.innerOpen=false;s.note='Inner hatch sealed. Adjust pressure for the exterior.';
             }else if(!s.outerOpen&&s.exited&&s.pressure>=90){
-              s.innerOpen=true;completeStage(s);return;
+              s.innerOpen=true;if(spend(s))return;completeStage(s);return;
             }else{
               fail(s,s.pressure<90?'Cabin pressure is still too high for the inner hatch.':'Complete the exterior transfer before returning inside.');
               return;

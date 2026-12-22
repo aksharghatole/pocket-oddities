@@ -50,3 +50,8 @@ test('compact Android touchscreen adjusts climate, turns a wheel and ages a day'
  await expect(page.locator('#arena')).toBeVisible();
  await expect(page.locator('#game-title')).toHaveText('Pocket Cheese Cellar');
 });
+
+test('a day without turning the wheel lowers maturity quality',()=>{
+ const g=setup();tune(g,cheeses[0]);g.game.action('age');
+ expect(g.state.misses).toBe(1);expect(g.state.quality).toBe(0);expect(g.state.day).toBe(2);
+});

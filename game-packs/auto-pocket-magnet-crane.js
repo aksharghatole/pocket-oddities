@@ -30,7 +30,7 @@
       return {
         init(){
           const m=api.state;
-          m.deck=0;m.crate=0;m.craneX=180;m.polarity=1;
+          m.deck=0;m.crate=0;m.lane=1;m.craneX=lanes[m.lane];m.polarity=1;
           m.moves=0;m.moveLimit=36;m.misses=0;m.missLimit=3;
           m.remaining=100;m.note='Align the magnet with the first crate.';
           m.recovered=0;m.ended=false;m.t=100;
@@ -45,7 +45,7 @@
           const m=api.state;
           if(m.ended)return;
           if(name==='left'||name==='right'){
-            m.craneX=Math.max(80,Math.min(280,m.craneX+(name==='left'?-50:50)));
+            m.lane=Math.max(0,Math.min(2,m.lane+(name==='left'?-1:1)));\n            m.craneX=lanes[m.lane];
             m.note='Crane at '+m.craneX+'. '+polarityLabel(m.polarity);
             spend(m);return;
           }

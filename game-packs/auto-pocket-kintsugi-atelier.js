@@ -10,7 +10,7 @@
    {name:'TEA BOWL',shape:'bowl',seams:[[3,2],[2,1],[1,0]]}
   ];
   const seamNames=['RIM','BODY','BASE'];
-  function reset(s){s.piece=0;s.step=0;s.blend=0;s.misses=0;s.repairs=[];s.note='Choose a lacquer blend, then repair the highlighted seam.';s.t=105;s.ended=false;}
+  function reset(s){s.score=0;s.elapsed=0;s.piece=0;s.step=0;s.blend=0;s.misses=0;s.repairs=[];s.note='Choose a lacquer blend, then repair the highlighted seam.';s.t=105;s.ended=false;}
   function repair(s,index){
    if(s.ended||index<0||index>2)return;
    const target=pieces[s.piece].seams[s.step];

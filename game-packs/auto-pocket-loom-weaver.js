@@ -15,7 +15,7 @@
       const totalRows=12;
       const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
       function reset(s){
-        s.level=1;s.row=0;s.picks=[0,0,0,0];s.errors=0;s.timer=120;
+        s.level=1;s.row=0;s.picks=[0,0,0,0];s.errors=0;s.timer=120;s.t=120;
         s.elapsed=0;s.note='Match the highlighted draft row.';s.score=0;s.ended=false;
       }
       function pattern(s){return drafts[s.level-1][Math.min(s.row,3)];}

@@ -58,17 +58,17 @@
           base('#102c3b');
           T('AQUARIUM CHEMIST',180,37,21,'#bcecf0');
           T('TANK '+(s.tank+1)+' / 3',180,65,12,'#f4d78b');
-          R(32,83,296,90,13,'#1d5261');
+          R(32,83,296,90,'#1d5261',13);
           O(180,127,28,tank.color);O(180,127,11,'#d5f5ef');
           T(tank.name,180,164,11,'#ffffff');
           T('TARGET',86,205,11,'#f4d78b');T('YOUR WATER',270,205,11,'#bcecf0');
           labels.forEach((label,i)=>{
-            const y=238+i*49;R(37,y-19,286,39,8,'#1b4351');
+            const y=238+i*49;R(37,y-19,286,39,'#1b4351',8);
             T(label,50,y+4,12,'#d2e9e8','left');
             T(String(tank.target[i]),166,y+4,16,'#f4d78b');
             T(String(s.values[i]),272,y+4,17,s.values[i]===tank.target[i]?'#9ce4ae':'#ffffff');
           });
-          R(37,394,286,27,8,'#1b4351');
+          R(37,394,286,27,'#1b4351',8);
           T('REJECTIONS '+s.mistakes+'/3',105,412,11,'#f4d78b');
           T('TIME '+Math.ceil(s.t)+'s',260,412,11,'#ffffff');
           T(s.note,180,443,10,'#bcecf0');

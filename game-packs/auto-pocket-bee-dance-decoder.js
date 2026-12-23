@@ -61,7 +61,7 @@
           T('SCOUT BEE SIGNAL',180,104,11,'#f4df9d');
           T('SUN  '+directions[f.sun],96,139,16,'#fff0bf');
           T('WAGGLE  +'+f.offset+' × 45°',251,139,13,'#f4df9d');
-          T('PULSES = FLIGHT DISTANCE',180,169,10,'#b8dfb3');
+          T('WAGGLE PULSES  '+f.distance,180,169,10,'#b8dfb3');
           R(24,201,312,141,'#243d34',13);
           O(180,269,55,'#315c47');O(180,269,43,'#20382f');
           for(let i=0;i<8;i++){

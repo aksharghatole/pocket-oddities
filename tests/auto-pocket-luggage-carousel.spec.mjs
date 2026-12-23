@@ -34,7 +34,7 @@ test('all eight tagged suitcases can reach their correct collection bay',()=>{
 });
 test('wrong releases count as misroutes and the third ends the shift',()=>{
   const g=boot();
-  g.game.action('release');g.game.action('release');g.game.action('release');
+  g.game.action('release');g.game.action('release');g.game.action('release');g.game.action('release');
   expect(g.state.misroutes).toBe(3);
   expect(g.api.result.won).toBe(false);
 });

@@ -8,7 +8,7 @@ async function start(page) {
 }
 
 async function flip(page, side) {
-  await page.waitForTimeout(420);
+  await page.waitForTimeout(220);
   await page.getByRole('button', { name: side.toUpperCase() + ' FLIP', exact: true }).tap();
 }
 

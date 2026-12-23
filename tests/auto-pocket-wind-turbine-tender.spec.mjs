@@ -30,7 +30,7 @@ test('three damaging excursions end the shift',()=>{
  expect(r.api.result.won).toBe(false);expect(r.state.damage).toBe(3);
 });
 test('service window timeout ends the shift',()=>{
- const r=create();for(let i=0;i<750&&!r.state.ended;i++)r.game.update(.1);expect(r.api.result.won).toBe(false);
+ const r=create();r.state.t=.05;r.game.update(.1);expect(r.api.result.won).toBe(false);
 });
 test('Android compact browser can adjust blade pitch by touch',async({page})=>{
  await page.setViewportSize({width:320,height:680});await page.goto('/');

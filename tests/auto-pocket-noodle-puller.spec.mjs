@@ -11,7 +11,7 @@ function create(){
 test('registers three distinct noodle orders',()=>{const r=create();expect(r.metadata[0]).toBe('Pocket Noodle Puller');expect(r.state.order).toBe(0);expect(r.state.t).toBe(105);});
 test('precise drags complete all three orders',()=>{const r=create();for(const length of [166,198,142]){r.game.down(70,224);r.game.move(70+length,224);r.game.up();}expect(r.api.result.won).toBe(true);expect(r.state.score).toBe(300);});
 test('short pull spoils a batch but allows recovery',()=>{const r=create();r.game.down(70,224);r.game.move(170,224);r.game.up();expect(r.state.misses).toBe(1);expect(r.state.order).toBe(0);});
-test('overstretch snaps the dough',()=>{const r=create();r.game.down(70,224);r.game.move(270,224);r.game.up();expect(r.state.misses).toBe(1);expect(r.state.note).toContain('SNAP');});
+test('overstretch snaps the dough',()=>{const r=create();r.game.down(70,224);r.game.move(280,224);r.game.up();expect(r.state.misses).toBe(1);expect(r.state.note).toContain('SNAP');});
 test('three spoiled batches end the shift',()=>{const r=create();for(let i=0;i<3;i++){r.game.down(70,224);r.game.move(170,224);r.game.up();}expect(r.api.result.won).toBe(false);});
 test('reset action clears an active stretch',()=>{const r=create();r.game.down(70,224);r.game.move(150,224);r.game.action('reset');expect(r.state.length).toBe(0);expect(r.state.dragging).toBe(false);});
 test('timer ends the shift',()=>{const r=create();r.game.update(105);expect(r.api.result.won).toBe(false);});

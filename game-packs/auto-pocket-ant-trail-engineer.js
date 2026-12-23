@@ -14,7 +14,7 @@
   window.PocketOddities.register(
     ['Pocket Ant Trail Engineer','strategy','🐜','Paint fading pheromone trails to guide a worker colony from its nest to food while routing around puddles.','DRAG across the ground to lay a scent trail from the nest to the flower. Ants follow the strongest nearby scent and prefer steps toward food. Pheromone fades, and ants weaken the trail as they walk, so refresh it when needed. Water blocks both scent and ants. Deliver three workers at each of three patches before the clock runs out. Use CLEAR TRAIL to erase your route and try again.'],
     api => {
-      const {base,R,O,L,T}=api.art,s=api.state;
+      const {base,R,O,L,T}=api.art;let s;
       function blocked(x,y){return rounds[s.round].water.some(([a,b])=>a===x&&b===y);}
       function valid(x,y){return inside(x,y)&&!blocked(x,y);}
       function resetRound(){
@@ -65,6 +65,7 @@
       }
       return {
         init(){
+          s=api.state||(api.state={});
           Object.assign(s,{t:105,round:0,level:1,delivered:0,ants:[],scent:Array(W*H).fill(0),clock:0,spawnClock:0,painting:false,lastPaint:null,ended:false,note:''});
           resetRound();
           api.controls([['CLEAR TRAIL','clear',true],['RESET COLONY','reset',true]]);

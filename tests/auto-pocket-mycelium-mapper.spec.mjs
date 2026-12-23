@@ -44,5 +44,6 @@ test('Android-sized browser can grow a complete network using canvas taps',async
  for(const [x,y] of beds[0][4].slice(1)){
   const box=await canvas.boundingBox();await canvas.tap({position:{x:(58+x*61)*box.width/360,y:(151+y*51)*box.height/450}});
  }
- await expect(page.getByText(/MOSS HOLLOW/)).toBeVisible();
+ await expect(page.locator('#game-title')).toHaveText('Pocket Mycelium Mapper');
+ await expect(page.locator('#arena')).toBeVisible();
 });

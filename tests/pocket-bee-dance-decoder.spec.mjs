@@ -7,7 +7,7 @@ function boot(){
   const window={PocketOddities:{register:(m,f)=>{metadata=m;factory=f;}}};
   vm.runInNewContext(source,{window},{timeout:1000});
   const state={score:0,ended:false};
-  const api={state,art:Object.fromEntries(['base','R','O','L','T'].map(k=>[k,()=>{}])),controls(rows){api.buttons=rows;},addScore(n=1){state.score+=n;},beep(){},finish(won,message){state.ended=true;api.result={won,message};}};
+  const api={state,texts:[],art:{base(){},R(){},O(){},L(){},T(text){api.texts.push(String(text));}},controls(rows){api.buttons=rows;},addScore(n=1){state.score+=n;},beep(){},finish(won,message){state.ended=true;api.result={won,message};}};
   const game=factory(api);game.init();return{game,state,api,metadata};
 }
 function setBearing(g,target){while(g.state.bearing!==target)g.game.action('right');}
@@ -16,6 +16,9 @@ const solutions=[{bearing:2,distance:2},{bearing:5,distance:4},{bearing:6,distan
 test('registers the bee-dance game with large directional and range controls',()=>{
   const g=boot();expect(g.metadata[0]).toBe('Pocket Bee Dance Decoder');
   expect(g.api.buttons.map(x=>x[1])).toEqual(['left','right','near','far','dispatch','restart']);
+});
+test('shows the actual waggle pulse count as the flight range clue',()=>{
+  const g=boot();g.game.draw();expect(g.api.texts).toContain('WAGGLE PULSES  2');
 });
 test('decodes all five scout dances and completes the hive map',()=>{
   const g=boot();

@@ -18,7 +18,7 @@
         s.level=1;s.row=0;s.picks=[0,0,0,0];s.errors=0;s.timer=120;
         s.elapsed=0;s.note='Match the highlighted draft row.';s.score=0;s.ended=false;
       }
-      function pattern(s){return drafts[s.level-1][s.row];}
+      function pattern(s){return drafts[s.level-1][Math.min(s.row,3)];}
       function toggle(s,col){if(s.ended||col<0||col>3)return;s.picks[col]=1-s.picks[col];}
       function weave(s){
         if(s.ended)return;

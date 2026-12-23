@@ -25,7 +25,7 @@ test('three misaligned joins spoil the grafting shift',async({page})=>{
 test('restart restores the first graft and touch controls',async({page})=>{
   await start(page);
   await press(page,'SHIFT RIGHT ▶');await press(page,'JOIN GRAFT');
-  await press(page,'RESTART');
+  await page.locator('#restart-btn').tap();
   await expect(page.locator('#game-overlay')).toBeHidden();
   await expect(page.locator('#score')).toHaveText('0');
 });

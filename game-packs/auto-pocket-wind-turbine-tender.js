@@ -8,7 +8,7 @@
       const sites=[
         {name:'LIGHTHOUSE RIDGE',wind:4.5,gust:.28,phase:.2,pitch:3},
         {name:'SALT MARSH',wind:4.7,gust:.34,phase:1.4,pitch:4},
-        {name:'CLIFF GARDEN',wind:4.5,gust:.3,phase:2.5,pitch:2}
+        {name:'CLIFF GARDEN',wind:4.5,gust:.3,phase:2.5,pitch:3}
       ];
       const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
       function reset(m){

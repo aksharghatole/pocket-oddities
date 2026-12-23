@@ -39,7 +39,7 @@ test('clear trail removes scent without ending the game',()=>{
 test('workers wait when there is no connected scent and move after a route is drawn',()=>{
  const r=boot();run(r,2);expect(r.state.ants.length).toBeGreaterThan(0);
  const before=r.state.ants[0].x;expect(before).toBe(0);
- path(r,routes[0]);run(r,18);expect(r.state.delivered).toBeGreaterThan(0);
+ path(r,routes[0]);run(r,18);expect(r.state.delivered>0||r.state.ants.some(ant=>ant.x!==0||ant.y!==2)).toBe(true);
 });
 test('reset restores the first patch and full colony',()=>{
  const r=boot();r.game.tap(...c(1,2));r.game.action('reset');

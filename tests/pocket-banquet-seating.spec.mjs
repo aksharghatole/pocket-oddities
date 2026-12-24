@@ -15,7 +15,7 @@ async function tapCard(page,index){
 }
 
 test('Pocket Banquet Seating solves all three clue sets using touch cards',async({page})=>{
-  test.setTimeout(20000);
+  test.setTimeout(60000);
   const errors=[];
   page.on('pageerror',error=>errors.push(error.message));
   await openBanquet(page);

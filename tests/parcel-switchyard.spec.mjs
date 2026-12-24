@@ -15,11 +15,12 @@ test('Parcel Switchyard routes six parcels using Android touch switches',async({
   const nextA=routes[i]>=2?1:0,nextB=routes[i]%2;
   if(nextA!==gateA){await switchA.tap();gateA=nextA;}
   if(nextB!==gateB){await switchB.tap();gateB=nextB;}
-  // Switches for the next trolley must be set before it enters the yard.
+  // Set each upcoming route 650ms before its trolley samples the switches.
   if(i===0)await page.waitForTimeout(2100);
   else await page.waitForTimeout(2750);
  }
- await expect(page.locator('#overlay-title')).toHaveText('You did it!',{timeout:10000});
+ await page.waitForTimeout(800);
+ await expect(page.locator('#overlay-title')).toHaveText('You did it!');
  await expect(page.locator('#overlay-message')).toContainText('Five parcels');
  expect(errors).toEqual([]);
 });

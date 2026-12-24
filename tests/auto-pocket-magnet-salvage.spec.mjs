@@ -68,7 +68,7 @@ test('Android compact touchscreen can move, flip polarity and grab',async({page}
   await page.getByRole('button',{name:'Play Pocket Magnet Salvage',exact:true}).first().tap();
   const controls=page.locator('#game-controls .control-btn');
   await expect(controls).toHaveCount(7);
-  await controls.filter({hasText:'FLIP N/S'}).tap();
-  await controls.filter({hasText:'GRAB'}).tap();
-  await expect(page.locator('#score')).toHaveText('0');
+  await controls.nth(5).tap();
+  await controls.nth(1).tap();await controls.nth(2).tap();await controls.nth(4).tap();await controls.nth(5).tap();
+  await expect(page.locator('#score')).toHaveText('20');
 });

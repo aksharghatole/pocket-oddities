@@ -8,7 +8,7 @@ function boot(){
   const state={score:0,ended:false};
   const api={state,art:Object.fromEntries(['base','R','O','S','L','T'].map(k=>[k,()=>{}])),
     controls(rows){buttons=rows??[];},addScore(n=1){state.score+=n;},beep(){},
-    finish(won,message){state.ended=true;api.result={won,message};}};
+    finish(won,message){if(state.ended)return;state.ended=true;api.result={won,message};}};
   vm.runInNewContext(source,{window:{PocketOddities:{register(m,f){metadata=m;factory=f;}}}},{timeout:1000});
   const game=factory(api);game.init();return{game,state,api,metadata,buttons};
 }

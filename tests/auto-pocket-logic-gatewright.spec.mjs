@@ -46,7 +46,7 @@ test('Android compact touchscreen repairs all three logic boards',async({page})=
   const controls=page.locator('#game-controls .control-btn');
   await expect(controls).toHaveCount(6);
   await controls.filter({hasText:'XOR'}).tap();await controls.filter({hasText:'CHECK'}).tap();
-  await controls.filter({hasText:'AND'}).tap();await controls.filter({hasText:'CHECK'}).tap();
+  await page.getByRole('button',{name:'AND',exact:true}).tap();await controls.filter({hasText:'CHECK'}).tap();
   await controls.filter({hasText:'NAND'}).tap();await controls.filter({hasText:'CHECK'}).tap();
   await expect(page.locator('#score')).toHaveText('60');
 });

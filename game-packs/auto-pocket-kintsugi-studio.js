@@ -36,9 +36,9 @@
             s.cracks++;s.note='The edges do not meet. Adjust the shard before fitting. '+s.cracks+'/3.';
             api.beep(145);if(s.cracks>=3)finish(false,'Three shards cracked. The ceramic restoration is over.');return;
           }
-          s.placed[s.piece]=true;api.beep(560);s.note='Shard '+String.fromCharCode(65+s.piece)+' fitted. Add the remaining pieces.';
+          s.placed[s.piece]=true;const fitted=s.piece;api.beep(560);s.note='Shard '+String.fromCharCode(65+fitted)+' fitted. Add the remaining pieces.';
           if(s.placed.every(Boolean)){api.addScore(20);nextVessel(s);return;}
-          const next=s.placed.findIndex(v=>!v);if(next>=0)s.piece=next;
+          s.slot=1;s.turn=0;const next=s.placed.findIndex(v=>!v);if(next>=0)s.piece=next;
         }
         if(name.startsWith('shard-'))s.note='Shard '+String.fromCharCode(65+s.piece)+' selected.';
         else if(name.startsWith('rotate-'))s.note='Shard rotated '+s.turn+' quarter-turns.';
@@ -80,6 +80,7 @@
           T('SELECTED SHARD '+String.fromCharCode(65+s.piece),180,320,11,'#f0d9c9');
           T('ROTATION '+s.turn+'/3 QUARTER-TURNS',180,343,10,'#d8c7e8');
           T('SLOT '+slots[s.slot]+'   ·   '+(s.placed[s.piece]?'ALREADY FITTED':'READY TO FIT'),180,367,10,'#f1d39a');
+          T('TARGET '+slots[p.slot]+' · ROTATION '+p.turn,180,386,9,'#f1d39a');
           T('A       B       C     ·     ROTATE / MOVE / FIT',180,413,9,'#d8c7e8');
           T(s.note,180,435,8,'#f4e7d9');
         }

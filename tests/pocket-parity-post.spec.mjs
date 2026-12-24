@@ -22,7 +22,7 @@ test('Android touch routes a parcel and returns home',async({page})=>{
   await page.goto('/');await page.getByRole('searchbox',{name:'Search games'}).fill('Pocket Parity Post');
   await page.getByRole('button',{name:'Play Pocket Parity Post',exact:true}).tap();
   const canvas=page.locator('#arena'),b=await canvas.boundingBox();
-  await canvas.tap({position:{x:b.width*100/360,y:b.height*327/450}});
+  await canvas.tap({position:{x:b.width*260/360,y:b.height*327/450}});
   await expect(page.locator('#score')).toHaveText('10');
   await page.locator('#back-btn').tap();
   await expect(page.getByRole('searchbox',{name:'Search games'})).toBeVisible();

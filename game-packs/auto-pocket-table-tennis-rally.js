@@ -56,7 +56,7 @@
       }
       function draw(){
         if(!s)return;
-        const a=api.art,r=rallies[Math.min(s.rally,rallies.length-1)],g=guard();
+        const a=api.art,r=rallies[Math.min(s.rally,rallies.length-1)],g=r.guards[Math.min(s.ball,2)];
         a.base('#102b37');a.R(0,0,360,450,'#102b37');
         a.T('POCKET TABLE TENNIS',180,25,18,'#f5d88b');
         a.T(r.name+'  ·  '+Math.min(s.rally+1,3)+'/3',180,49,10,'#c6e8df');

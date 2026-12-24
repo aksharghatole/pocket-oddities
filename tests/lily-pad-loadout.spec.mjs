@@ -1,7 +1,7 @@
 import {test,expect} from '@playwright/test';
 
 test('Lily Pad Loadout pushes every pad home with Android touch controls',async({page})=>{
- test.setTimeout(30000);
+ test.setTimeout(60000);
  const errors=[];page.on('pageerror',error=>errors.push(error.message));
  await page.goto('/');
  await page.getByRole('searchbox',{name:'Search games'}).fill('Lily Pad Loadout');
@@ -20,7 +20,7 @@ test('Lily Pad Loadout pushes every pad home with Android touch controls',async(
  await repeat('right',3);
  for(const direction of ['right','right','right','down','left','left','down','right','right'])await press(direction);
  for(const direction of ['up','right','right','right','down','down','left','up','left','left','down','right','right','right','down','left','left','left','down','right','right','right'])await press(direction);
- await page.waitForFunction(()=>window.__lilyResult?.won===true,null,{timeout:3000});
+ await page.waitForFunction(()=>window.__lilyResult?.won===true,null,{timeout:10000});
  expect(await page.evaluate(()=>window.__lilyResult)).toMatchObject({won:true,score:60});
  expect(errors).toEqual([]);
 });

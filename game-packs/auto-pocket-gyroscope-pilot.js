@@ -44,7 +44,7 @@
       init() {
         const s = api.state;
         s.pass = 0; s.heading = 0; s.spin = 0; s.fuel = 16;
-        s.stabilizers = 5; s.errors = 0; s.ended = false;
+        s.stabilizers = 5; s.errors = 0; s.remaining = 120; s.ended = false;
         s.note = 'Target ' + headingName(targets[0]) + '. Pulse, damp, then lock.';
         api.controls([
           ['PULSE LEFT','left',true],
@@ -65,6 +65,12 @@
           s.note = 'Angular momentum cancelled. Safe to lock.';
           api.beep(280);
         } else if (name === 'lock') lock(s);
+      },
+      update(dt) {
+        const s = api.state;
+        if (s.ended) return;
+        s.remaining = Math.max(0, s.remaining - dt);
+        if (s.remaining <= 0) finish(false, 'The orbital window closed before all five locks were secured.');
       },
       timeout() {
         if (!api.state.ended) finish(false, 'The orbital window closed before all five locks were secured.');
@@ -94,6 +100,7 @@
         T('HEADING  '+headingName(s.heading),180,302,11,'#f3f5ff');
         panel(28,329,304,47,'#1d3347');
         T('FUEL '+s.fuel+'    DAMPERS '+s.stabilizers+'    ERRORS '+s.errors+'/3',180,348,10,'#d6e5f2');
+        T('MISSION WINDOW  '+Math.ceil(s.remaining)+'s',180,383,9,'#9fc9df');
         T(s.spin===0?'GYROSCOPE STABLE':'ANGULAR SPIN '+(s.spin>0?'+':'−'),180,366,9,s.spin===0?'#69e2bd':'#ffad86');
         T(s.note,180,402,10,s.ended?'#ffe18d':'#f3f5ff');
         T('PULSE  ·  DAMP  ·  LOCK',180,433,10,'#9fc9df');

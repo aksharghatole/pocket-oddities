@@ -58,14 +58,19 @@ test('three unsafe locks abort the mission',()=>{
   expect(run.result.outcome?.won).toBe(false);
   expect(run.state.ended).toBe(true);
 });
-test('timeout ends the mission and restart restores all resources',()=>{
-  const run=create();run.game.action('right');run.game.action('damp');run.game.timeout();
+test('timeout ends the mission',()=>{
+  const run=create();run.game.update(121);
   expect(run.result.outcome?.won).toBe(false);
+});
+test('restart restores all resources and clears the score',()=>{
+  const run=create();solvePass(run,2);
+  expect(run.state.score).toBe(10);
   run.game.init();
   expect(run.state.heading).toBe(0);
   expect(run.state.fuel).toBe(16);
   expect(run.state.stabilizers).toBe(5);
   expect(run.state.errors).toBe(0);
+  expect(run.state.remaining).toBe(120);
   expect(run.state.score).toBe(0);
 });
 test('drawing remains valid before and after the final orbital lock',()=>{

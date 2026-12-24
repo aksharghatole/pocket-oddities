@@ -43,7 +43,7 @@
       }
     }
     return {
-      init(){reset(api.state);api.controls([['LOWER GUARD','lower',true],['RAISE GUARD','raise',true],['CHECK CUT','check',true],['RESTART','restart']]);},
+      init(){reset(api.state);api.controls([['NAPE','zone-0',true],['LOW','zone-1',true],['MID','zone-2',true],['HIGH','zone-3',true],['CROWN','zone-4',true],['LOWER GUARD','lower',true],['RAISE GUARD','raise',true],['CHECK CUT','check',true],['RESTART','restart']]);},
       action:act,
       tap(x,y){if(y>=245&&y<=385){const z=Math.max(0,Math.min(4,Math.floor((x-20)/64)));act('zone-'+z);}},
       update(dt){const s=api.state;if(s.ended)return;s.elapsed+=Math.max(0,Number(dt)||0);s.remaining=Math.max(0,110-s.elapsed);if(s.remaining<=0)finish(false,'The barber shift ended before the last fade was finished.');},

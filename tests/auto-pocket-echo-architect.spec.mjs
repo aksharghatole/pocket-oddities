@@ -28,6 +28,7 @@ test('registers the three acoustic materials and restart control',()=>{
   expect(g.buttons.map(b=>b[1])).toEqual(['felt','foam','diffuser','restart']);
   expect(g.state.room).toBe(0);
 });
+test('draws the next panel instruction and remains drawable after victory',()=>{const g=boot();g.game.draw();for(const room of plans)solveRoom(g,room);g.game.draw();expect(g.outcome.value?.won).toBe(true);});
 test('balances all three rooms with nine correct panel placements',()=>{
   const g=boot();for(const room of plans)solveRoom(g,room);
   expect(g.outcome.value?.won).toBe(true);expect(g.state.score).toBe(90);

@@ -14,7 +14,7 @@ function boot(){
 test('all three acoustic rooms can be quieted with the designed panel placements',()=>{
  const g=boot();expect(g.metadata[0]).toBe('Pocket Quietroom Designer');
  for(const plan of plans){for(const [x,y] of plan)g.game.tap(36+x*72+35,126+y*62+29);g.game.action('submit');}
- expect(g.api.result.won).toBe(true);expect(g.state.score).toBe(60);
+ expect(g.api.result.won).toBe(true);expect(g.state.score).toBe(60);g.game.draw();
 });
 test('incomplete design cannot be submitted',()=>{const g=boot();g.game.tap(71,155);g.game.action('submit');expect(g.state.room).toBe(0);expect(g.state.misses).toBe(0);});
 test('failed inspection clears panels and three failures end the shift',()=>{

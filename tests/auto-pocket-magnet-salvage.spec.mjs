@@ -36,7 +36,7 @@ test('registers the magnetic crane and touch controls',()=>{
 test('recovers all nine components across three bays',()=>{
   const g=boot();for(const bay of plans)solve(g,bay);
   expect(g.outcome.value?.won).toBe(true);expect(g.state.score).toBe(90);
-  expect(g.state.bay).toBe(2);expect(g.state.step).toBe(3);
+  expect(g.state.bay).toBe(2);expect(g.state.step).toBe(3);g.game.draw();
 });
 test('rejects a component when column, depth or polarity is wrong',()=>{
   const g=boot();g.game.action('right');g.game.action('grab');

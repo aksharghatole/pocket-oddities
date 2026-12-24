@@ -6,7 +6,7 @@ window.PocketOddities.register(
   const {base,R,O,S,L,T}=api.art;
   const jobs=[{word:'MINT',tray:'TNIM',pressure:3},{word:'COVE',tray:'EVOC',pressure:4},{word:'DASH',tray:'HSAD',pressure:2}];
   const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-  function reset(s){Object.assign(s,{job:0,slots:[null,null,null,null],used:[],selected:-1,inked:false,pressure:3,misprints:0,elapsed:0,remaining:90,note:'Pick a type block, then place it in a slot.',ended:false});}
+  function reset(s){Object.assign(s,{score:0,job:0,slots:[null,null,null,null],used:[],selected:-1,inked:false,pressure:3,misprints:0,elapsed:0,remaining:90,note:'Pick a type block, then place it in a slot.',ended:false});}
   function finish(s,won,message){if(s.ended)return;api.finish(won,message);}
   function action(name){
    const s=api.state;if(s.ended)return;

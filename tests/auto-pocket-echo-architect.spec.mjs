@@ -9,7 +9,7 @@ function boot(){
   vm.runInNewContext(source,{window},{timeout:1000});
   const state={score:0,ended:false},outcome={value:null};
   const api={state,colors:{yellow:'#ff0',mint:'#0f0',white:'#fff',muted:'#888'},
-    art:{base(){},R(){},O(){},L(){},T(){}},
+    art:{base(){},R(){},O(){},S(){},L(){},T(){}},
     controls(value){buttons=value??[];},addScore(n=1){state.score+=n;},beep(){},
     finish(won,message){state.ended=true;outcome.value={won,message};}};
   const game=factory(api);game.init();return{metadata,state,game,buttons,outcome};

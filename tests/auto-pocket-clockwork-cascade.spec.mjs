@@ -34,7 +34,7 @@ test('requires all three shafts to be filled before testing',()=>{
 });
 test('rejects a mismatched gear train and allows correction',()=>{
  const g=boot();place(g,[8,8,8]);expect(g.state.misses).toBe(1);expect(g.state.round).toBe(0);
- g.game.action('medium');g.game.tap(180,180);g.game.action('large');g.game.tap(246,180);g.game.action('test');
+ g.game.action('large');g.game.tap(180,180);g.game.action('medium');g.game.tap(246,180);g.game.action('test');
  expect(g.state.round).toBe(1);
 });
 test('three jammed trains end the shift',()=>{

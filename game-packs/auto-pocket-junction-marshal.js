@@ -12,7 +12,6 @@
       }
       function end(s,won,message){
         if(s.ended)return;
-        s.ended=true;
         api.finish(won,message);
       }
       function violation(s,message){

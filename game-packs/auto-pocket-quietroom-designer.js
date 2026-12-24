@@ -25,8 +25,8 @@
         if(s.room===rooms.length){api.finish(true,'Three peaceful rooms. The sound inspector approves!');return;}
         resetRoom();
       }
-      function init(){s=api.state;s.room=0;s.misses=0;s.panels=[];s.score=0;s.ended=false;resetRoom();
-        api.controls([['UNDO PANEL','undo',true],['TEST ROOM','submit',true]]);
+      function init(){s=api.state;reset();
+        api.controls([['UNDO PANEL','undo',true],['TEST ROOM','submit',true],['RESTART','restart']]);
       }
       function tap(x,y){
         if(s.ended||s.panels.length>=3)return;
@@ -51,7 +51,8 @@
         a.T('RED = NOISE     GOLD = PANEL',180,402,10,'#d9d5c5');
         a.T(s.note,180,426,9,'#f2e9d4');
       }
-      return {init,draw,tap,action(name){if(name==='undo'&&s.panels.length){s.panels.pop();s.note='Last panel removed.';}if(name==='submit')submit();},
+      return {init,draw,tap,action(name){if(name==='restart'){reset();return;}if(s.ended)return;if(name==='undo'&&s.panels.length){s.panels.pop();s.note='Last panel removed.';}if(name==='submit')submit();},
+        update(dt){if(s.ended)return;s.remaining=Math.max(0,s.remaining-Math.max(0,Number(dt)||0));if(s.remaining<=0)api.finish(false,'The acoustic inspection window closed.');},
         timeout(){api.finish(false,'The acoustic inspection window closed.');}};
     }
   );

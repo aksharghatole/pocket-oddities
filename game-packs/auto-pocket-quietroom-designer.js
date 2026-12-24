@@ -10,7 +10,6 @@
         { name: 'STUDIO', hot: [[0,0],[1,3],[3,2]], target: [[0,1],[2,3],[3,3]] }
       ];
       let s;
-      const key=(x,y)=>x+','+y;
       const near=(a,b)=>Math.abs(a[0]-b[0])+Math.abs(a[1]-b[1])<=1;
       function covered(room, panels, spot){ return panels.some(p=>near(p,spot)); }
       function resetRoom(){ s.panels=[]; s.note='Place three panels beside the noise hotspots.'; }
@@ -36,7 +35,7 @@
         s.panels.push([col,row]);s.note='Panels '+s.panels.length+'/3. Test when all three are placed.';
       }
       function draw(){
-        const a=api.art,r=rooms[s.room];
+        const a=api.art,r=rooms[Math.min(s.room,rooms.length-1)];
         a.base('#202b35');a.R(0,0,360,450,'#202b35');
         a.T('QUIETROOM DESIGNER',180,27,17,'#e8e2ce');
         a.T(r.name+'  /  ROOM '+(s.room+1)+' OF 3',180,52,10,'#a9c9c8');

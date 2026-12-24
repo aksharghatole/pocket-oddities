@@ -28,7 +28,7 @@ test('Android touch fills a cell and returns home',async({page})=>{
   await page.getByRole('searchbox',{name:'Search games'}).fill('Pocket Nonogram');
   await page.getByRole('button',{name:'Play Pocket Nonogram',exact:true}).tap();
   const canvas=page.locator('#arena'),b=await canvas.boundingBox();
-  await canvas.tap({position:{x:b.width*125/360,y:b.height*185/450}});
+  await canvas.tap({position:{x:b.width*125/360,y:b.height*255/450}});
   await canvas.tap({position:{x:b.width*195/360,y:b.height*185/450}});
   await canvas.tap({position:{x:b.width*195/360,y:b.height*255/450}});
   await canvas.tap({position:{x:b.width*265/360,y:b.height*255/450}});

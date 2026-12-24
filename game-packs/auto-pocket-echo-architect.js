@@ -4,7 +4,7 @@
   window.PocketOddities.register(
     ['Pocket Echo Architect','puzzle','🔉','Treat three lively rooms by placing the right acoustic panel at each reflection point.','Choose felt, foam, or diffuser, then tap the matching wall position. Calm all three rooms before the studio shift ends.'],
     api => {
-      const {base,R,O,L,T}=api.art,U=api.colors;
+      const {base,R,O,S,L,T}=api.art,U=api.colors;
       const rooms=[
         {name:'TILE ATRIUM',panels:[{slot:0,mat:'felt'},{slot:2,mat:'foam'},{slot:4,mat:'diffuser'}]},
         {name:'WOOD HALL',panels:[{slot:1,mat:'foam'},{slot:3,mat:'felt'},{slot:2,mat:'diffuser'}]},
@@ -54,13 +54,14 @@
           if(s.remaining<=0)api.finish(false,'Studio time is up. The rooms still need acoustic treatment.');
         },
         draw(){
-          const s=api.state,room=rooms[s.room];
+          const s=api.state,room=rooms[s.room],target=room.panels[s.step];
           base('#172338');
           T('POCKET ECHO ARCHITECT',180,31,19,U.yellow);
           T('ROOM '+(s.room+1)+' / 3  ·  '+room.name,180,59,12,U.mint);
           R(18,82,324,252,'#24374b',15);
           R(38,104,284,195,'#182c40',10);
           T('SPEAKER',180,126,11,U.white);
+          T(target?'NEXT: '+materials[target.mat].label+' AT W'+(target.slot+1):'ROOM COMPLETE',180,190,9,U.yellow);
           O(180,151,12,'#f5c66b');O(180,151,5,'#172338');
           L(180,165,180,188,'#f5c66b',2);
           xs.forEach((x,i)=>{
@@ -69,7 +70,7 @@
             T('W'+(i+1),x,292,10,U.white);
             const p=s.placed.find(v=>v.slot===i);
             if(p){R(x-17,218,34,48,materials[p.mat].color,5);T('✓',x,249,18,'#172338');}
-            else if(room.panels[s.step]?.slot===i){O(x,240,24,'#f4d36a44');S(x,240,25,U.yellow,2);}
+            else if(target&&target.slot===i){O(x,240,24,'#f4d36a44');S(x,240,25,U.yellow,2);}
           });
           R(30,310,300,12,'#101b2a',6);
           R(30,310,300*(s.step/3),12,U.mint,6);

@@ -82,7 +82,6 @@ test('compact Android players can complete the orbital mission with touch contro
   const damp=page.getByRole('button',{name:'DAMP',exact:true});
   const lock=page.getByRole('button',{name:'LOCK',exact:true});
   for(const target of [2,5,1,4,7]){
-    const heading=await page.locator('canvas').getAttribute('data-heading');
     // Follow the deterministic route from the initial heading using the visible controls.
     const targets=[2,5,1,4,7];
     const pass=targets.indexOf(target);

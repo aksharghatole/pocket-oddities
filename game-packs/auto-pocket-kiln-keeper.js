@@ -88,7 +88,6 @@
       }
       return {
         init,action,draw,
-        update(dt){if(!s.ended&&s.t>0)s.t=Math.max(0,s.t-Math.max(0,Number(dt)||0));},
         timeout(){if(!s.ended)api.finish(false,'The kiln cooled before the firing schedule was complete.');}
       };
     }

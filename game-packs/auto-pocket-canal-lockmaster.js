@@ -100,7 +100,7 @@
         update(dt){
           const s=api.state;
           if(s.ended)return;
-          s.elapsed+=Math.max(0,Math.min(.25,dt));
+          s.elapsed+=Math.max(0,dt);
           s.remaining=Math.max(0,120-s.elapsed);
           if(s.remaining<=0)end(s,false,'The canal shift ended before the cargo reached the sea.');
         },

@@ -16,7 +16,7 @@
         s.mistakes=0;s.remaining=100;s.t=100;s.ended=false;s.recovered=[];
         s.note='Match the target column, depth and magnetic polarity.';
       }
-      function finish(s,won,message){if(s.ended)return;s.ended=true;api.finish(won,message);}
+      function finish(s,won,message){if(s.ended)return;api.finish(won,message);}
       function grab(s){
         if(s.ended)return;
         const target=bays[s.bay].parts[s.step];
@@ -64,7 +64,7 @@
           T('BAY '+(s.bay+1)+'/3 · '+bay.name,180,58,12,U.mint);
           R(22,82,316,272,'#24364c',14);
           T('TARGET COMPONENT',180,103,11,U.white);
-          T('COLUMN '+(target.c+1)+' · DEPTH '+target.d+' · POLARITY '+target.p,180,126,12,U.yellow);
+          T(target?'COLUMN '+(target.c+1)+' · DEPTH '+target.d+' · POLARITY '+target.p:'BAY COMPLETE',180,126,12,U.yellow);
           for(let d=0;d<3;d++)for(let c=0;c<3;c++){
             const x=xs[c],y=ys[d];R(x-35,y-22,70,44,'#344b63',8);
             O(x,y,10,'#8295a8');L(x-9,y-9,x+9,y+9,'#c4d4e4',2);

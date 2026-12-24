@@ -33,8 +33,8 @@ test('wrong treatment fails an inspection but allows another attempt',()=>{
  expect(g.state.misses).toBe(1);expect(g.state.room).toBe(0);expect(g.state.score).toBe(0);
 });
 test('three failed inspections end the contract',()=>{
- const g=boot();for(let i=0;i<3;i++){g.game.action('panel-1');g.game.action('panel-2');g.game.action('panel-3');g.game.action('inspect');g.game.action('restart');}
- expect(g.state.ended).toBe(false);
+ const g=boot();for(let i=0;i<3;i++){g.game.action('panel-1');g.game.action('panel-2');g.game.action('panel-3');g.game.action('inspect');if(i<2)for(let n=1;n<=3;n++)g.game.action('panel-'+n);}
+ expect(g.state.ended).toBe(true);expect(g.api.result.won).toBe(false);expect(g.state.misses).toBe(3);
 });
 test('restarting clears placements, score, failures and timer',()=>{
  const g=boot();g.game.action('panel-1');g.game.action('panel-2');g.game.action('panel-3');g.game.action('inspect');

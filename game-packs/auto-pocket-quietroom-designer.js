@@ -5,14 +5,14 @@
     ['Pocket Quietroom Designer', 'puzzle', '🔇', 'Place acoustic panels to quiet three rooms without wasting a single panel.', 'Tap cells to place three panels. A panel quiets its cell and its orthogonal neighbours. Cover every glowing noise hotspot, then submit the room. Three failed designs end the shift.'],
     api => {
       const rooms = [
-        { name: 'CAFE', hot: [[0,0],[2,1],[3,3]], target: [[0,1],[2,2],[3,2]] },
-        { name: 'LIBRARY', hot: [[0,3],[1,1],[3,0]], target: [[0,2],[2,1],[3,1]] },
-        { name: 'STUDIO', hot: [[0,0],[1,3],[3,2]], target: [[0,1],[2,3],[3,3]] }
+        { name: 'CAFE', hot: [[0,0],[2,1],[3,3]] },
+        { name: 'LIBRARY', hot: [[0,3],[1,1],[3,0]] },
+        { name: 'STUDIO', hot: [[0,0],[1,3],[3,2]] }
       ];
       let s;
       const near=(a,b)=>Math.abs(a[0]-b[0])+Math.abs(a[1]-b[1])<=1;
       function covered(room, panels, spot){ return panels.some(p=>near(p,spot)); }
-      function resetRoom(){ s.panels=[]; s.note='Place three panels beside the noise hotspots.'; }
+      function reset(){ s.room=0; s.misses=0; s.score=0; s.elapsed=0; s.remaining=110; s.ended=false; s.panels=[]; s.note='Place three panels beside the noise hotspots.'; }\n      function resetRoom(){ s.panels=[]; s.note='Place three panels beside the noise hotspots.'; }
       function submit(){
         if(s.panels.length!==3){s.note='Place all three acoustic panels first.';return;}
         const r=rooms[s.room], missed=r.hot.filter(h=>!covered(r,s.panels,h));
@@ -39,7 +39,7 @@
         a.base('#202b35');a.R(0,0,360,450,'#202b35');
         a.T('QUIETROOM DESIGNER',180,27,17,'#e8e2ce');
         a.T(r.name+'  /  ROOM '+(s.room+1)+' OF 3',180,52,10,'#a9c9c8');
-        a.T('MISSED INSPECTIONS '+s.misses+'/3',180,77,10,'#e4ad83');
+        a.T('MISSED '+s.misses+'/3   '+Math.ceil(s.remaining)+'s',180,77,10,'#e4ad83');
         a.R(30,100,300,282,'#35454c',10);
         for(let y=0;y<4;y++)for(let x=0;x<4;x++){
           const px=36+x*72,py=126+y*62;

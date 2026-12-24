@@ -1,3 +1,4 @@
+// Kiln Keeper regression and compact Android touch coverage.
 import {test,expect} from '@playwright/test';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';

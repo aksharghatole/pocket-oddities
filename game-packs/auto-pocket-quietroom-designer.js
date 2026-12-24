@@ -12,7 +12,8 @@
       let s;
       const near=(a,b)=>Math.abs(a[0]-b[0])+Math.abs(a[1]-b[1])<=1;
       function covered(room, panels, spot){ return panels.some(p=>near(p,spot)); }
-      function reset(){ s.room=0; s.misses=0; s.score=0; s.elapsed=0; s.remaining=110; s.ended=false; s.panels=[]; s.note='Place three panels beside the noise hotspots.'; }\n      function resetRoom(){ s.panels=[]; s.note='Place three panels beside the noise hotspots.'; }
+      function reset(){ s.room=0; s.misses=0; s.score=0; s.elapsed=0; s.remaining=110; s.ended=false; s.panels=[]; s.note='Place three panels beside the noise hotspots.'; }
+      function resetRoom(){ s.panels=[]; s.note='Place three panels beside the noise hotspots.'; }
       function submit(){
         if(s.panels.length!==3){s.note='Place all three acoustic panels first.';return;}
         const r=rooms[s.room], missed=r.hot.filter(h=>!covered(r,s.panels,h));

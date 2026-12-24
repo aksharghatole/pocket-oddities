@@ -43,7 +43,7 @@
     return {
       init() {
         const s = api.state;
-        s.pass = 0; s.heading = 0; s.spin = 0; s.fuel = 16;
+        s.score = 0; s.pass = 0; s.heading = 0; s.spin = 0; s.fuel = 16;
         s.stabilizers = 5; s.errors = 0; s.remaining = 120; s.ended = false;
         s.note = 'Target ' + headingName(targets[0]) + '. Pulse, damp, then lock.';
         api.controls([

@@ -15,7 +15,9 @@
         s.job=0;s.step=0;s.misses=0;s.score=0;s.remaining=120;
         s.ended=false;s.note='Choose the first tool shown on the service card.';
       }
-      function finish(won,message){if(s&&!s.ended){s.ended=true;api.finish(won,message);}}
+      // The host owns state.ended: set it only through api.finish(), which also
+      // opens the terminal overlay and persists the result.
+      function finish(won,message){if(s&&!s.ended)api.finish(won,message);}
       function act(name){
         if(!s)return;
         if(name==='restart'){reset();return;}

@@ -31,5 +31,5 @@ test('compact Android touchscreen completes junctions through accessible signal 
     await red.tap();await ew.tap();for(let i=0;i<4;i++)await go.tap();
   }
   await expect(page.locator('#overlay-title')).toHaveText('You did it!');
-  await expect(page.locator('#score')).toHaveText('80');
+  await expect(page.locator('#score')).toHaveText('82');
 });

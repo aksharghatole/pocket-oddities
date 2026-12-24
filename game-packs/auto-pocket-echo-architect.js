@@ -13,7 +13,7 @@
       const materials={felt:{label:'FELT',color:'#e7a7c5'},foam:{label:'FOAM',color:'#8ed9b5'},diffuser:{label:'DIFFUSER',color:'#9bb9f2'}};
       const xs=[52,116,180,244,308];
       function reset(s){
-        s.room=0;s.step=0;s.material='felt';s.mistakes=0;s.mistakeLimit=3;
+        s.score=0;s.room=0;s.step=0;s.material='felt';s.mistakes=0;s.mistakeLimit=3;
         s.remaining=100;s.t=100;s.ended=false;s.note='Choose a panel, then tap a reflection point.';
         s.placed=[];s.echo=5;
       }

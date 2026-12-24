@@ -59,6 +59,6 @@ test('Android compact touchscreen can select material and treat a reflection poi
   const controls=page.locator('#game-controls .control-btn');
   await expect(controls).toHaveCount(4);
   await controls.filter({hasText:'FELT'}).tap();
-  await page.locator('canvas').click({position:{x:52,y:240}});
+  await page.locator('#arena').click({position:{x:52,y:240}});
   await expect(page.locator('#score')).toHaveText('10');
 });

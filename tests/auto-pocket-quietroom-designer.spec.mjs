@@ -22,7 +22,8 @@ test('failed inspection clears panels and three failures end the shift',()=>{
  expect(g.api.result.won).toBe(false);expect(g.state.misses).toBe(3);
 });
 test('undo removes the most recently placed panel',()=>{const g=boot();g.game.tap(71,155);g.game.tap(143,155);g.game.action('undo');expect(g.state.panels.length).toBe(1);});
-test('restart clears room progress, score, misses and timer',()=>{const g=boot();for(const [x,y] of plans[0])g.game.tap(36+x*72+35,126+y*62+29);g.game.action('submit');g.game.action('restart');expect(g.state.room).toBe(0);expect(g.state.panels).toEqual([]);expect(g.state.score).toBe(0);expect(g.state.misses).toBe(0);expect(g.state.remaining).toBe(110);});\ntest('timeout ends the inspection',()=>{const g=boot();g.game.update(111);expect(g.api.result.won).toBe(false);});
+test('restart clears room progress, score, misses and timer',()=>{const g=boot();for(const [x,y] of plans[0])g.game.tap(36+x*72+35,126+y*62+29);g.game.action('submit');g.game.action('restart');expect(g.state.room).toBe(0);expect(g.state.panels).toEqual([]);expect(g.state.score).toBe(0);expect(g.state.misses).toBe(0);expect(g.state.remaining).toBe(110);});
+test('timeout ends the inspection',()=>{const g=boot();g.game.update(111);expect(g.api.result.won).toBe(false);});
 test('touchscreen can place and submit the complete three-room design',async({page})=>{
  test.setTimeout(60000);await page.setViewportSize({width:360,height:740});await page.goto('/');
  await page.getByRole('searchbox',{name:'Search games'}).fill('Pocket Quietroom Designer');

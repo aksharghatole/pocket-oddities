@@ -54,7 +54,7 @@ window.PocketOddities.register(
     L(x0,y0,x1,y0,'#526783',1);
     for(let i=0;i<=10;i++)L(x0+i*27,y0-3,x0+i*27,y0+3,'#526783',1);
     const points=[[0,0],[18,0],[24,-8],[30,9],[36,-4],[42,5],[48,0],[58,0],[66,-st.amp*7],[72,st.amp*9],[78,-st.amp*6],[84,st.amp*4],[90,-st.amp*3],[96,0],[115,0],[140,0],[170,0],[205,0],[235,0],[270,0]];
-    ctxLine(points,x0,y0);
+    for(let i=1;i<points.length;i++)L(x0+points[i-1][0],y0+points[i-1][1],x0+points[i][0],y0+points[i][1],'#91baff',2);
     T('P',x0+st.p*18,y0+30,12,'#79efc4');
     T('S',x0+st.s*18,y0+30,12,'#f589ac');
     T('P–S GAP  '+st.gap.toFixed(1)+' s',180,276,13,'#ffe18d');
@@ -65,13 +65,6 @@ window.PocketOddities.register(
     T(s.note,180,429,10,'#c4d1e7');
    }
   };
-  function ctxLine(points,x,y){
-   const canvas=document.getElementById('arena'),c=canvas?.getContext?.('2d');
-   if(!c)return;
-   c.save();c.strokeStyle='#91baff';c.lineWidth=2;c.beginPath();
-   points.forEach(([dx,dy],i)=>{if(i===0)c.moveTo(x+dx,y+dy);else c.lineTo(x+dx,y+dy);});
-   c.stroke();c.restore();
-  }
  }
 );
 })();

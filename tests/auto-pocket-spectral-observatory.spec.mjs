@@ -1,0 +1,80 @@
+import {test,expect} from '@playwright/test';
+import {readFileSync} from 'node:fs';
+import vm from 'node:vm';
+
+const source=readFileSync(new URL('../game-packs/auto-pocket-spectral-observatory.js',import.meta.url),'utf8');
+function createGame(){
+  let factory,metadata,buttons=[];
+  const window={PocketOddities:{register:(meta,create)=>{metadata=meta;factory=create;}}};
+  vm.runInNewContext(source,{window},{timeout:1000});
+  const state={score:0,ended:false,elapsed:0};
+  const result={draws:[],outcome:null};
+  const api={
+    state,
+    colors:{yellow:'#ffff00',white:'#ffffff',mint:'#00ff00',muted:'#888888'},
+    art:{base(){},R(){},O(){},S(){},L(){},T(){},wrap(){}},
+    controls(value){buttons=value??[];},
+    addScore(value=1){state.score+=value;},
+    finish(won,message){state.ended=true;result.outcome={won,message};},
+    beep(){}
+  };
+  result.metadata=metadata;
+  result.game=factory(api);
+  result.state=state;
+  result.buttons=()=>buttons;
+  return result;
+}
+
+test('Spectral Observatory identifies all three deterministic emission fingerprints',()=>{
+  const run=createGame();
+  run.game.init();
+  expect(run.metadata[0]).toBe('Pocket Spectral Observatory');
+  expect(run.state.t).toBe(105);
+  expect(run.buttons().map(x=>x[0])).toEqual(['HYDROGEN','HELIUM','SODIUM','NEON']);
+  run.game.action('hydrogen');
+  expect(run.state.stage).toBe(1);
+  run.game.action('sodium');
+  expect(run.state.stage).toBe(2);
+  run.game.action('neon');
+  expect(run.state.score).toBe(60);
+  expect(run.result.outcome?.won).toBe(true);
+});
+
+test('wrong fingerprints cost a strike and three mistakes end the observation',()=>{
+  const run=createGame();
+  run.game.init();
+  run.game.action('helium');
+  run.game.action('sodium');
+  run.game.action('helium');
+  expect(run.state.mistakes).toBe(3);
+  expect(run.result.outcome?.won).toBe(false);
+});
+
+test('canvas cards accept taps and ignore taps outside the four reference cards',()=>{
+  const run=createGame();
+  run.game.init();
+  run.game.tap(8,8);
+  expect(run.state.mistakes).toBe(0);
+  run.game.tap(100,260);
+  expect(run.state.stage).toBe(1);
+});
+
+test('timeout ends the observation cleanly',()=>{
+  const run=createGame();
+  run.game.init();
+  run.game.timeout();
+  expect(run.result.outcome?.won).toBe(false);
+  expect(run.result.outcome?.message).toMatch(/window closed/i);
+});
+
+test('compact Android touchscreen can identify all three stars through the large controls',async({page})=>{
+  await page.setViewportSize({width:320,height:700});
+  await page.goto('/');
+  await page.getByRole('button',{name:'Play Pocket Spectral Observatory',exact:true}).tap();
+  const controls=page.locator('#game-controls .control-btn');
+  await expect(controls).toHaveCount(4);
+  await controls.filter({hasText:'HYDROGEN'}).tap();
+  await controls.filter({hasText:'SODIUM'}).tap();
+  await controls.filter({hasText:'NEON'}).tap();
+  await expect(page.locator('#game-overlay')).toContainText(/stellar fingerprints identified/i);
+});

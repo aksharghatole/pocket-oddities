@@ -2,7 +2,7 @@ import {test,expect} from '@playwright/test';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 
-const source=readFileSync(new URL('../game-packs/auto-pocket-sushi-belt-chef.js',import.meta.url),'utf8');
+const source=readFileSync(new URL('../game-packs/auto-pocket-sushi-rollwright.js',import.meta.url),'utf8');
 const plans=[{index:2,time:6.5},{index:3,time:9.15},{index:1,time:3.9}];
 function setup(){
   let metadata,factory,outcome=null;

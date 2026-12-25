@@ -49,7 +49,8 @@ test('compact Android touchscreen can set all three fields using canvas taps',as
  await page.getByRole('button',{name:'Play Pocket Cricket Field Captain',exact:true}).tap();
  const plans=[{line:'OFF LINE',field:[0,1,2]},{line:'MIDDLE LINE',field:[3,4,5]},{line:'LEG LINE',field:[0,4,5]}];
  for(const p of plans){
-  for(const i of p.field)await page.locator('#arena').tap({position:{x:positions[i][0],y:positions[i][1]}});
+  const arena=page.locator('#arena');const box=await arena.boundingBox();
+  for(const i of p.field)await arena.tap({position:{x:positions[i][0]*box.width/360,y:positions[i][1]*box.height/450}});
   await page.getByRole('button',{name:p.line,exact:true}).tap();
   await page.getByRole('button',{name:'SET FIELD',exact:true}).tap();
  }

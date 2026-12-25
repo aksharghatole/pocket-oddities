@@ -10,7 +10,7 @@
       'Each scan hides one faulty die among nine. Read the diagnostic clue, inspect the trace patterns, and tap the suspect die. Find all three faults before time runs out. Three wrong inspections end the lab shift.'
     ],
     api => {
-      const {base,R,O,S,L,T}=api.art;
+      const {base,R,O,L,T}=api.art;
       const U=api.colors;
       const scans=[
         {fault:4,type:'OPEN TRACE',clue:'Find the die with a severed signal trace.',detail:'OPEN'},
@@ -99,7 +99,7 @@
               }else{
                 O(p.x,p.y,13,'#f06c62');
                 O(p.x,p.y,7,'#ffd17d');
-                S(p.x,p.y,17,'#f58d65',2);
+                O(p.x,p.y,17,'#f58d65');
               }
             }else{
               T('D'+(i+1),p.x,p.y+1,8,'#d5e8ef');

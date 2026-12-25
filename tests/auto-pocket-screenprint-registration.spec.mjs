@@ -17,7 +17,7 @@ function align(g){
   const solve=[
     [['x-left',2],['y-down',1],['plate-1'],['x-right',1],['y-up',2],['plate-2'],['x-left',1],['y-up',1]],
     [['plate-0'],['x-right',2],['y-up',1],['plate-1'],['x-left',1],['y-down',2],['plate-2'],['x-left',2],['y-up',1]],
-    [['plate-0'],['x-left',1],['y-up',2],['plate-1'],['x-right',2],['y-down',1],['plate-2'],['x-left',2],['y-up',2]]
+    [['plate-0'],['x-left',1],['y-up',2],['plate-1'],['x-right',2],['y-down',1],['plate-2'],['x-left',2],['y-down',2]]
   ];
   for(const round of solve){
     for(const [name,count=1] of round) for(let i=0;i<count;i++) g.game.action(name);
@@ -78,7 +78,7 @@ test('compact Android touchscreen can align plates and print all editions',async
   await tap('PULL PROOF');
   await move('CYAN PLATE',[['X LEFT',1],['Y UP',2]]);
   await move('MAGENTA PLATE',[['X RIGHT',2],['Y DOWN',1]]);
-  await move('YELLOW PLATE',[['X LEFT',2],['Y UP',2]]);
+  await move('YELLOW PLATE',[['X LEFT',2],['Y DOWN',2]]);
   await tap('PULL PROOF');
   await expect(page.locator('#score')).toHaveText('60');
 });

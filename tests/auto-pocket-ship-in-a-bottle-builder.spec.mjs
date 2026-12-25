@@ -55,13 +55,15 @@ test('three jams end the workshop',()=>{
 });
 test('prevents selecting a part that is already inside the bottle',()=>{
   const g=boot();g.game.action('part-hull');g.game.action('insert');
-  g.game.action('part-hull');
-  expect(g.state.selected).toBe('hull');
+  g.game.action('part-mast');g.game.action('part-hull');
+  expect(g.state.selected).toBe('mast');
   expect(g.state.step).toBe(1);
   expect(g.state.placed).toEqual(['hull']);
 });
-test('restart resets the build, score, strikes and rotation',()=>{
-  const g=boot();g.game.action('part-hull');g.game.action('turn');g.game.action('restart');
+test('restart restores the initial build after failure',()=>{
+  const g=boot();for(let i=0;i<3;i++)g.game.action('insert');
+  g.game.action('restart');
+  expect(g.state.ended).toBe(false);
   expect(g.state.build).toBe(0);expect(g.state.step).toBe(0);
   expect(g.state.score).toBe(0);expect(g.state.mistakes).toBe(0);
   expect(g.state.rotations).toEqual({hull:0,mast:0,sail:0});

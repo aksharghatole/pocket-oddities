@@ -11,7 +11,7 @@
     api=>{
       const {base,R,O,L,T}=api.art;
       function reset(s){
-        Object.assign(s,{site:0,revealed:[],brushes:8,cracks:0,elapsed:0,remaining:110,ended:false,note:'Brush carefully. Each square can be excavated once.'});
+        Object.assign(s,{score:0,site:0,revealed:[],brushes:8,cracks:0,elapsed:0,remaining:110,ended:false,note:'Brush carefully. Each square can be excavated once.'});
       }
       function finish(won,message){if(!api.state.ended)api.finish(won,message);}
       function excavate(index){

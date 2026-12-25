@@ -26,7 +26,7 @@
       }
       function finish(s,won,message){
         if(s.ended)return;
-        s.ended=true;s.won=won;api.finish(won,message);
+        s.won=won;api.finish(won,message);
       }
       function setField(s){
         if(s.selected.length!==3){s.note='Choose exactly three fielders before setting the field.';return;}

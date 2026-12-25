@@ -8,7 +8,7 @@ function createGame(){
   const window={PocketOddities:{register:(meta,create)=>{metadata=meta;factory=create;}}};
   vm.runInNewContext(source,{window},{timeout:1000});
   const state={score:0,ended:false,elapsed:0};
-  const result={draws:[],outcome:null};
+  const result={outcome:null};
   const api={
     state,
     colors:{yellow:'#ffff00',white:'#ffffff',mint:'#00ff00',muted:'#888888'},
@@ -44,7 +44,7 @@ test('wrong fingerprints cost a strike and three mistakes end the observation',(
   const run=createGame();
   run.game.init();
   run.game.action('helium');
-  run.game.action('sodium');
+  run.game.action('helium');
   run.game.action('helium');
   expect(run.state.mistakes).toBe(3);
   expect(run.result.outcome?.won).toBe(false);
@@ -70,11 +70,12 @@ test('timeout ends the observation cleanly',()=>{
 test('compact Android touchscreen can identify all three stars through the large controls',async({page})=>{
   await page.setViewportSize({width:320,height:700});
   await page.goto('/');
+  await page.getByRole('searchbox',{name:'Search games'}).fill('Pocket Spectral Observatory');
   await page.getByRole('button',{name:'Play Pocket Spectral Observatory',exact:true}).tap();
   const controls=page.locator('#game-controls .control-btn');
   await expect(controls).toHaveCount(4);
   await controls.filter({hasText:'HYDROGEN'}).tap();
   await controls.filter({hasText:'SODIUM'}).tap();
   await controls.filter({hasText:'NEON'}).tap();
-  await expect(page.locator('#game-overlay')).toContainText(/stellar fingerprints identified/i);
+  await expect(page.locator('#overlay-message')).toContainText(/stellar fingerprints identified/i);
 });

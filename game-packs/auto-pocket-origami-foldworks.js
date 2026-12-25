@@ -63,7 +63,7 @@
           T('CREASE PLAN',180,378,12,U.mint);
           T(plan.marks.map((mark,i)=>i<m.step?'✓':mark).join('   '),180,402,20,U.white);
           T(m.note,180,433,11,m.misses?U.pink:U.muted);
-          T('MISTAKES '+m.misses+'/3',180,459,10,U.muted);
+          T('MISTAKES '+m.misses+'/3',180,447,10,U.muted);
         }
       };
     }

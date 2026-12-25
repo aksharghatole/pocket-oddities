@@ -25,8 +25,7 @@
           if(m.ended||!labels[name]||m.stage>=plans.length)return;
           const plan=plans[m.stage];
           if(name!==plan.seq[m.step]){
-            m.misses++;m.note='Wrong crease. Unfold and follow the sequence.';api.beep(165);
-            resetRound(m);
+            resetRound(m);m.misses++;m.note='Wrong crease. Unfold and follow the sequence.';api.beep(165);
             if(m.misses>=3)api.finish(false,'Three crease mistakes. The paper workshop is closed.');
             return;
           }

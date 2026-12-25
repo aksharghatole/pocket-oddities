@@ -1,118 +1,87 @@
-/* Pocket Sushi Rollwright — assemble each maki order in the right rice, filling and finish sequence. */
+/* Pocket Sushi Belt Chef — catch the requested plate as it crosses the serving window. */
 (() => {
   'use strict';
   const orders = [
-    {name:'SUNSET MAKI',guest:'MIRA',clue:'A soft white-rice roll with ocean salmon and bright roe.',rice:'white',filling:'salmon',finish:'roe'},
-    {name:'GARDEN CRUNCH',guest:'REN',clue:'Nutty brown rice, cool cucumber and a sesame finish.',rice:'brown',filling:'cucumber',finish:'sesame'},
-    {name:'HARBOR CLASSIC',guest:'SOL',clue:'White rice, rich tuna and a fresh scallion finish.',rice:'white',filling:'tuna',finish:'scallion'}
+    {guest:'MIRA',name:'SUNSET MAKI',target:'salmon',queue:['egg','tuna','salmon','eel','cucumber']},
+    {guest:'REN',name:'GARDEN CRUNCH',target:'avocado',queue:['tuna','salmon','cucumber','avocado','roe']},
+    {guest:'SOL',name:'HARBOR CLASSIC',target:'eel',queue:['salmon','eel','tuna','egg','cucumber']}
   ];
-  const labels = {
-    rice:{white:'WHITE RICE',brown:'BROWN RICE'},
-    filling:{salmon:'SALMON',tuna:'TUNA',cucumber:'CUCUMBER',avocado:'AVOCADO'},
-    finish:{roe:'ROE',sesame:'SESAME',scallion:'SCALLION'}
+  const plates = {
+    egg:{label:'TAMAGO',color:'#efc75f'},tuna:{label:'TUNA',color:'#dc7770'},
+    salmon:{label:'SALMON',color:'#ef936f'},eel:{label:'EEL',color:'#9a806c'},
+    cucumber:{label:'CUCUMBER',color:'#76bd82'},avocado:{label:'AVOCADO',color:'#a4c77b'},
+    roe:{label:'ROE',color:'#e88baf'}
   };
+  const speed=120,startX=25,endX=340;
   function reset(s) {
-    Object.assign(s,{order:0,recipe:{rice:'',filling:'',finish:''},errors:0,score:0,elapsed:0,remaining:105,ended:false,note:'Build the guest order, then roll and cut.'});
+    Object.assign(s,{order:0,plateIndex:0,x:startX,errors:0,score:0,elapsed:0,remaining:100,ended:false,note:'Watch the belt. Tap the requested plate in the serving window.'});
   }
   window.PocketOddities.register(
-    ['Pocket Sushi Rollwright','strategy','🍣','Prepare three maki orders by choosing the right rice, centre filling and finishing topping.','Read each guest ticket. Choose one rice, one filling and one topping in that order, then tap ROLL & CUT. A wrong finished roll costs an error; three errors end the shift. Clear resets the current roll and restart begins the service again.'],
+    ['Pocket Sushi Belt Chef','reflex','🍣','Serve the exact sushi plate from a moving conveyor as it passes the counter window.','Read the guest ticket and watch the moving belt. Tap SERVE when the requested plate reaches the highlighted centre window. Wrong plates and missed tickets cost errors. Serve all three guests before time runs out; three errors end the shift.'],
     api => {
       const {base,R,O,L,T}=api.art;
-      const U=api.colors;
-      function finish(won,message) {
-        if(!api.state.ended)api.finish(won,message);
-      }
-      function choose(stage,value) {
-        const s=api.state;
-        if(s.ended)return;
-        s.recipe[stage]=value;
-        s.note=labels[stage][value]+' selected.';
-      }
-      function roll() {
-        const s=api.state;
-        if(s.ended)return;
-        const order=orders[s.order];
-        if(!s.recipe.rice||!s.recipe.filling||!s.recipe.finish) {
-          s.note='Choose rice, filling and topping before rolling.';
-          return;
-        }
-        if(s.recipe.rice===order.rice&&s.recipe.filling===order.filling&&s.recipe.finish===order.finish) {
-          api.addScore(20);api.beep(620+s.order*80);
-          s.order++;
-          if(s.order===orders.length) {
-            finish(true,'Three perfect rolls served. The sushi train is delighted!');
-            return;
-          }
-          s.recipe={rice:'',filling:'',finish:''};
-          s.note='Order served! Read the next guest ticket.';
-        } else {
-          s.errors++;api.beep(150);
-          s.note='That roll missed the ticket. Clear it and check the three ingredients.';
-          s.recipe={rice:'',filling:'',finish:''};
-          if(s.errors>=3)finish(false,'Three incorrect rolls. The dinner rush has passed.');
+      function finish(won,message){if(!api.state.ended)api.finish(won,message);}
+      function serve(){
+        const s=api.state;if(s.ended)return;
+        if(s.x<145||s.x>215){s.note='Wait until a plate reaches the highlighted serving window.';return;}
+        const order=orders[s.order],plate=order.queue[s.plateIndex];
+        if(plate===order.target){
+          api.addScore(20);api.beep(650+s.order*70);s.order++;
+          if(s.order===orders.length){finish(true,'Three perfect plates served. The sushi train is delighted!');return;}
+          s.plateIndex=0;s.x=startX;s.note='Perfect serve! The next guest is ready.';
+        }else{
+          s.errors++;api.beep(160);s.note='Wrong plate for this ticket. Let the belt carry it on.';
+          if(s.errors>=3)finish(false,'Three wrong plates reached the counter. Service is over.');
         }
       }
-      function action(name) {
-        const map={
-          'rice-white':['rice','white'],'rice-brown':['rice','brown'],
-          'fill-salmon':['filling','salmon'],'fill-tuna':['filling','tuna'],
-          'fill-cucumber':['filling','cucumber'],'fill-avocado':['filling','avocado'],
-          'finish-roe':['finish','roe'],'finish-sesame':['finish','sesame'],
-          'finish-scallion':['finish','scallion']
-        };
-        const s=api.state;
-        if(name==='restart'){reset(s);return;}
-        if(name==='clear'){if(!s.ended){s.recipe={rice:'',filling:'',finish:''};s.note='Roll cleared. Start this ticket again.';}return;}
-        if(s.ended)return;
-        if(name==='roll'){roll();return;}
-        if(map[name])choose(...map[name]);
-      }
+      function action(name){if(name==='restart')reset(api.state);else if(name==='serve')serve();}
       return {
-        init() {
-          reset(api.state);
-          api.controls([
-            ['WHITE RICE','rice-white'],['BROWN RICE','rice-brown'],
-            ['SALMON','fill-salmon'],['TUNA','fill-tuna'],['CUCUMBER','fill-cucumber'],['AVOCADO','fill-avocado'],
-            ['ROE','finish-roe'],['SESAME','finish-sesame'],['SCALLION','finish-scallion'],
-            ['ROLL & CUT','roll',true],['CLEAR ROLL','clear'],['RESTART','restart']
-          ]);
-        },
+        init(){reset(api.state);api.controls([['SERVE PLATE','serve',true],['RESTART','restart']]);},
         action,
-        update(dt) {
+        tap(x,y){
+          const s=api.state;
+          if(s.ended||y<190||y>325||Math.abs(x-s.x)>38)return;
+          serve();
+        },
+        update(dt){
           const s=api.state;if(s.ended)return;
-          s.elapsed+=Math.max(0,Number(dt)||0);
-          s.remaining=Math.max(0,105-s.elapsed);
-          if(s.remaining<=0)finish(false,'The dinner rush ended before all three orders were served.');
+          const step=Math.max(0,Number(dt)||0);
+          s.elapsed+=step;s.remaining=Math.max(0,100-s.elapsed);
+          s.x+=speed*step;
+          while(s.x>endX&&!s.ended){
+            s.x-=endX-startX;s.plateIndex++;
+            if(s.plateIndex>=orders[s.order].queue.length){
+              s.errors++;s.plateIndex=0;
+              s.note='Ticket missed. The next belt lap is a fresh chance.';
+              if(s.errors>=3)finish(false,'Three guest tickets passed without the right plate.');
+            }
+          }
+          if(s.remaining<=0)finish(false,'The dinner rush ended before all three guests were served.');
         },
-        timeout(){finish(false,'The dinner rush ended before all three orders were served.');},
-        tap(x,y) {
-          if(api.state.ended)return;
-          if(x>=24&&x<=336&&y>=365&&y<=430)action('roll');
-        },
-        draw() {
-          const s=api.state,o=orders[Math.min(s.order,orders.length-1)],r=s.recipe;
+        timeout(){finish(false,'The dinner rush ended before all three guests were served.');},
+        draw(){
+          const s=api.state,o=orders[Math.min(s.order,orders.length-1)],kind=o.queue[Math.min(s.plateIndex,o.queue.length-1)],plate=plates[kind];
           base('#172a35');R(0,0,360,450,'#172a35');
-          T('SUSHI ROLLWRIGHT',180,27,19,'#f5dfb5');
-          T('TICKET '+Math.min(s.order+1,3)+' / 3',90,53,10,'#a9d8cb');
-          T('ERRORS '+s.errors+' / 3',270,53,10,s.errors?U.pink:U.white);
-          R(20,69,320,76,'#28424b',10);
+          T('SUSHI BELT CHEF',180,27,20,'#f5dfb5');
+          T('TICKET '+Math.min(s.order+1,3)+' / 3',88,53,10,'#a9d8cb');
+          T('ERRORS '+s.errors+' / 3',270,53,10,s.errors?'#ff9aaa':'#fff');
+          R(20,70,320,67,'#28424b',10);
           T(o.guest+'  ·  '+o.name,180,91,13,'#f7e8cc');
-          T(o.clue,180,116,9,'#c5d9d2');
-          T('BUILD YOUR ROLL',180,164,12,'#f5dfb5');
-          const stages=[['RICE',r.rice?labels.rice[r.rice]:'CHOOSE'],['FILLING',r.filling?labels.filling[r.filling]:'CHOOSE'],['FINISH',r.finish?labels.finish[r.finish]:'CHOOSE']];
-          stages.forEach((item,i)=>{
-            const x=25+i*106;
-            R(x,184,98,93,r[item[0].toLowerCase()]?'#527b70':'#2a4651',9);
-            O(x+49,216,22,i===0?'#f0e6cf':i===1?'#e58b75':'#f2c96f');
-            T(item[0],x+49,251,9,'#f6e9d4');
-            T(item[1],x+49,266,7,'#f6e9d4');
-          });
-          R(25,294,310,49,'#28424b',9);
-          T('WHITE / BROWN  ·  4 FILLINGS  ·  3 TOPPINGS',180,313,8,'#c8dcd3');
-          T('SCORE '+s.score+'   ·   '+Math.ceil(s.remaining)+'s',180,330,10,'#f5dfb5');
-          R(25,365,310,48,'#416e60',10);
-          T('ROLL & CUT',180,394,15,'#fff3dc');
-          T(s.note,180,440,8,s.errors?U.pink:U.mint);
+          T('REQUEST: '+plates[o.target].label,180,117,12,'#f3c96b');
+          T('TAP THE MATCHING PLATE AT THE WINDOW',180,166,9,'#c5d9d2');
+          R(24,190,312,135,'#263e45',13);
+          R(24,235,312,42,'#405b58',8);
+          for(let i=0;i<7;i++)L(36+i*48,240,58+i*48,272,'#617c72',2);
+          R(145,198,70,119,'#e8c979',7);
+          R(152,205,56,105,'#172a35',5);
+          T('SERVE',180,218,9,'#f4d98e');
+          O(s.x,255,27,plate.color);
+          O(s.x,255,17,'#f8ead0');
+          O(s.x,255,9,plate.color);
+          T(plate.label,s.x,296,8,'#fff');
+          R(20,344,320,47,'#28424b',9);
+          T('BELT '+(s.plateIndex+1)+' / '+o.queue.length+'  ·  SCORE '+s.score+'  ·  '+Math.ceil(s.remaining)+'s',180,363,9,'#f5dfb5');
+          T(s.note,180,428,8,s.errors?'#ffb5a8':'#a9d8cb');
         }
       };
     }

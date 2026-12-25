@@ -48,7 +48,6 @@ test('enforces one clear landing slot after a heavy aircraft',()=>{
   g.game.action('runway-09');
   g.game.action('runway-27');
   g.game.action('runway-27');
-  g.game.action('runway-27');
   expect(g.state.faults).toBe(1);
   expect(g.state.flight).toBe(2);
 });

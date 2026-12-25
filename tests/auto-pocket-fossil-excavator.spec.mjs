@@ -25,9 +25,11 @@ test('compact Android touchscreen completes the three fossil sites',async({page}
   await page.getByRole('searchbox',{name:'Search games'}).fill('Pocket Fossil Excavator');
   await page.getByRole('button',{name:'Play Pocket Fossil Excavator',exact:true}).tap();
   const cells=[[1,5,6],[4,8,12],[2,6,10]];
+  const canvas=page.locator('canvas');
+  const box=await canvas.boundingBox();
   for(const site of cells)for(const index of site){
     const x=62+(index%4)*77,y=168+Math.floor(index/4)*65;
-    await page.locator('canvas').tap({position:{x,y}});
+    await canvas.tap({position:{x:x*box.width/360,y:y*box.height/450}});
   }
   await expect(page.locator('#score')).toHaveText('60');
 });

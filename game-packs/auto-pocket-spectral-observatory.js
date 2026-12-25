@@ -50,6 +50,7 @@
       }
       return {
         init() {
+          const m = api.state;
           m.t = 105; m.stage = 0; m.mistakes = 0; m.note = 'Match the unknown star to a reference.';
           api.controls(names.map(name => [name, name.toLowerCase()]));
         },

@@ -5,7 +5,7 @@ await page.getByRole('searchbox',{name:'Search games'}).fill('Pocket Magnetic Fi
 await page.getByRole('button',{name:'Play Pocket Magnetic Field Mapper'}).tap();
 await expect(page.locator('#game-title')).toHaveText('Pocket Magnetic Field Mapper');
 const arena=page.locator('#arena'),box=await arena.boundingBox(),tap=(x,y)=>arena.tap({position:{x:x*box.width/360,y:y*box.height/450}});
-for(const [turns] of [[6],[9],[22]]){for(let i=0;i<turns;i++)await tap(289,368);await tap(180,368);}
+for(const [turns] of [[6],[15],[22]]){for(let i=0;i<turns;i++)await tap(289,368);await tap(180,368);}
 await expect(page.locator('#overlay-title')).toHaveText('You did it!');await expect(page.locator('#overlay-message')).toContainText('All three magnetic field');expect(errors).toEqual([]);
 });
 test('Magnetic Field Mapper ends after three incorrect bearings',async({page})=>{

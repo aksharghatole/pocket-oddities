@@ -49,7 +49,7 @@ test('rejects an incorrect rotation without placing the part',()=>{
   expect(g.state.placed).toEqual([]);
 });
 test('three jams end the workshop',()=>{
-  const g=boot();for(let i=0;i<3;i++)g.game.action('insert');
+  const g=boot();g.game.action('part-sail');for(let i=0;i<3;i++)g.game.action('insert');
   expect(g.outcome()?.won).toBe(false);
   expect(g.state.mistakes).toBe(3);
 });
@@ -61,7 +61,7 @@ test('prevents selecting a part that is already inside the bottle',()=>{
   expect(g.state.placed).toEqual(['hull']);
 });
 test('restart restores the initial build after failure',()=>{
-  const g=boot();for(let i=0;i<3;i++)g.game.action('insert');
+  const g=boot();g.game.action('part-sail');for(let i=0;i<3;i++)g.game.action('insert');
   g.game.action('restart');
   expect(g.state.ended).toBe(false);
   expect(g.state.build).toBe(0);expect(g.state.step).toBe(0);

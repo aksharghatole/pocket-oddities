@@ -16,7 +16,7 @@ window.PocketOddities.register(
    ['LOW','low',true],['MODERATE','moderate',true],['HIGH','high',true],
    ['READ TRACE','submit',true],['RESTART','restart',true]
   ]);}
-  function reset(s){s.station=0;s.lives=3;s.t=100;s.score=0;s.distance=null;s.magnitude=null;s.note='Read the P–S gap and amplitude.';s.done=false;s.readings=0;}
+  function reset(s){s.station=0;s.lives=3;s.t=100;s.score=0;s.distance=null;s.magnitude=null;s.note='Read the P–S gap and amplitude.';s.done=false;s.ended=false;s.elapsed=0;s.readings=0;}
   function restart(s){reset(s);controls();}
   function finish(s,won,message){if(s.done)return;s.done=true;api.finish(won,message);}
   return{

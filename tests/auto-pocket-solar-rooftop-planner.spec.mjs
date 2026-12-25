@@ -67,7 +67,12 @@ test('compact Android touchscreen flow installs all three arrays',async({page})=
   await page.getByRole('searchbox',{name:'Search games'}).fill('Pocket Solar Rooftop Planner');
   await page.getByRole('button',{name:'Play Pocket Solar Rooftop Planner',exact:true}).tap();
   for(const row of picks){
-    for(const i of row)await page.locator('canvas').tap({position:{x:72+(i%3)*104,y:179+Math.floor(i/3)*78}});
+    const canvas=page.locator('canvas');
+    const box=await canvas.boundingBox();
+    for(const i of row){
+      const logicalX=72+(i%3)*104,logicalY=179+Math.floor(i/3)*78;
+      await canvas.tap({position:{x:logicalX*box.width/360,y:logicalY*box.height/450}});
+    }
     await page.getByRole('button',{name:'INSPECT ARRAY',exact:true}).tap();
   }
   await expect(page.locator('#score')).toHaveText('60');

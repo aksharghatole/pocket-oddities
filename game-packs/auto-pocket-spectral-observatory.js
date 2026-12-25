@@ -15,9 +15,10 @@
       'Identify distant elements by matching their bright emission-line fingerprints.',
       'Compare the unknown star spectrum with the four element reference cards. Tap the matching fingerprint. Three stars, three chances, and a ticking observation window.'],
     api => {
-      const m = api.state, U = api.colors, A = api.art;
+      const U = api.colors, A = api.art;
       function choose(name) {
-        if (m.ended || !names.includes(name)) return;
+        const m = api.state;
+        if (!m || m.ended || !names.includes(name)) return;
         if (name === rounds[m.stage]) {
           api.addScore(20);
           m.note = name + ' confirmed — fingerprint matched.';
@@ -59,6 +60,8 @@
         },
         timeout() { api.finish(false, 'The observation window closed before all three stars were identified.'); },
         draw() {
+          const m = api.state;
+          if (!m) return;
           A.base('#111a31');
           A.T('SPECTRAL OBSERVATORY', 180, 34, 19, U.yellow);
           A.T('STAR '+(m.stage + 1)+' / 3  ·  MISTAKES '+m.mistakes+'/3', 180, 61, 12, U.white);

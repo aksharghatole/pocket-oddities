@@ -2,70 +2,74 @@ import {test,expect} from '@playwright/test';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 
-const source=readFileSync(new URL('../game-packs/auto-pocket-sushi-rollwright.js',import.meta.url),'utf8');
-const recipes=[
-  ['rice-white','fill-salmon','finish-roe'],
-  ['rice-brown','fill-cucumber','finish-sesame'],
-  ['rice-white','fill-tuna','finish-scallion']
-];
+const source=readFileSync(new URL('../game-packs/auto-pocket-sushi-belt-chef.js',import.meta.url),'utf8');
+const plans=[{index:2,time:6.5},{index:3,time:9.15},{index:1,time:3.9}];
 function setup(){
   let metadata,factory,outcome=null;
   const state={score:0,ended:false};
   const api={
-    state,
-    colors:{pink:'#ff9aaa',white:'#fff',mint:'#8fe0c2'},
-    art:Object.fromEntries(['base','R','O','L','T'].map(k=>[k,()=>{}])),
-    controls(rows){api.buttons=rows;},
-    addScore(n=1){state.score+=n;},
-    beep(){},
+    state,colors:{},art:Object.fromEntries(['base','R','O','L','T'].map(k=>[k,()=>{}])),
+    controls(rows){api.buttons=rows;},addScore(n=1){state.score+=n;},beep(){},
     finish(won,message){if(state.ended)return;state.ended=true;outcome={won,message};}
   };
   vm.runInNewContext(source,{window:{PocketOddities:{register(m,f){metadata=m;factory=f;}}}},{timeout:1000});
   const game=factory(api);game.init();
   return{game,state,api,metadata,outcome:()=>outcome};
 }
-function serve(g,recipe){for(const step of recipe)g.game.action(step);g.game.action('roll');}
-test('registers a sushi assembly strategy with accessible ingredient and service controls',()=>{
+function serveAtTarget(g,index){
+  const time=1.29+index*(315/120);
+  g.game.update(time);
+  g.game.action('serve');
+}
+test('registers a moving conveyor reflex game with serve and restart controls',()=>{
   const g=setup();g.game.draw();
-  expect(g.metadata.slice(0,2)).toEqual(['Pocket Sushi Rollwright','strategy']);
-  expect(g.api.buttons.map(x=>x[1])).toContain('roll');
-  expect(g.api.buttons).toHaveLength(12);
+  expect(g.metadata.slice(0,2)).toEqual(['Pocket Sushi Belt Chef','reflex']);
+  expect(g.api.buttons.map(x=>x[1])).toEqual(['serve','restart']);
 });
-test('serves all three exact maki recipes for a perfect 60-point shift',()=>{
-  const g=setup();for(const recipe of recipes)serve(g,recipe);
+test('serves the requested plate in each of the three windows for 60 points',()=>{
+  const g=setup();
+  for(const p of plans)serveAtTarget(g,p.index);
   expect(g.outcome()?.won).toBe(true);expect(g.state.order).toBe(3);expect(g.state.score).toBe(60);
 });
-test('requires all three recipe stages before rolling',()=>{
-  const g=setup();g.game.action('rice-white');g.game.action('roll');
-  expect(g.state.errors).toBe(0);expect(g.state.order).toBe(0);expect(g.state.score).toBe(0);
+test('serving outside the window does not consume a mistake',()=>{
+  const g=setup();g.game.action('serve');
+  expect(g.state.errors).toBe(0);expect(g.state.order).toBe(0);
 });
-test('rejects an incorrect roll and clears its ingredients for a retry',()=>{
-  const g=setup();serve(g,['rice-brown','fill-salmon','finish-roe']);
+test('a wrong plate in the serving window costs one error',()=>{
+  const g=setup();g.game.update(1.29);g.game.action('serve');
   expect(g.state.errors).toBe(1);expect(g.state.order).toBe(0);
-  expect(g.state.recipe).toEqual({rice:'',filling:'',finish:''});
 });
-test('three incorrect rolls end the dinner shift',()=>{
-  const g=setup();
-  for(let i=0;i<3;i++)serve(g,['rice-brown','fill-avocado','finish-scallion']);
+test('three wrong plates end the shift',()=>{
+  const g=setup();g.game.update(1.29);
+  for(let i=0;i<3;i++)g.game.action('serve');
   expect(g.outcome()?.won).toBe(false);expect(g.state.errors).toBe(3);
 });
-test('clear and restart reset the recipe without losing the current ticket',()=>{
-  const g=setup();g.game.action('rice-white');g.game.action('fill-salmon');g.game.action('clear');
-  expect(g.state.recipe).toEqual({rice:'',filling:'',finish:''});
-  serve(g,recipes[0]);g.game.action('restart');
-  expect(g.state.order).toBe(0);expect(g.state.score).toBe(0);expect(g.state.errors).toBe(0);
-  expect(g.state.remaining).toBe(105);expect(g.state.ended).toBe(false);
+test('missing a full belt lap costs an error and cycles the ticket queue',()=>{
+  const g=setup();g.game.update(20);
+  expect(g.state.errors).toBeGreaterThan(0);expect(g.state.plateIndex).toBeLessThan(5);
 });
-test('timeout ends an unfinished service',()=>{
-  const g=setup();g.game.update(106);
+test('restart resets ticket, belt position, score, errors and timer',()=>{
+  const g=setup();serveAtTarget(g,2);g.game.action('restart');
+  expect(g.state.order).toBe(0);expect(g.state.plateIndex).toBe(0);expect(g.state.x).toBe(25);
+  expect(g.state.score).toBe(0);expect(g.state.errors).toBe(0);expect(g.state.remaining).toBe(100);
+});
+test('timeout ends an unfinished dinner rush',()=>{
+  const g=setup();g.game.update(101);
   expect(g.outcome()?.won).toBe(false);expect(g.state.remaining).toBe(0);
 });
-test('compact Android touchscreen serves all three rolls using actual control taps',async({page})=>{
+test('compact Android touchscreen serves three moving plates by tapping the conveyor window',async({page})=>{
   await page.setViewportSize({width:320,height:680});
   await page.goto('/');
-  await page.getByRole('searchbox',{name:'Search games'}).fill('Pocket Sushi Rollwright');
-  await page.getByRole('button',{name:'Play Pocket Sushi Rollwright',exact:true}).tap();
-  const controls=['WHITE RICE','SALMON','ROE','ROLL & CUT','BROWN RICE','CUCUMBER','SESAME','ROLL & CUT','WHITE RICE','TUNA','SCALLION','ROLL & CUT'];
-  for(const label of controls)await page.getByRole('button',{name:label,exact:true}).tap();
+  await page.getByRole('searchbox',{name:'Search games'}).fill('Pocket Sushi Belt Chef');
+  await page.getByRole('button',{name:'Play Pocket Sushi Belt Chef',exact:true}).tap();
+  const arena=page.locator('#arena');
+  const tapWindow=async(waitMs)=>{
+    await page.waitForTimeout(waitMs);
+    const box=await arena.boundingBox();
+    await arena.tap({position:{x:180*box.width/360,y:255*box.height/450}});
+  };
+  await tapWindow(6500);
+  await tapWindow(9150);
+  await tapWindow(3900);
   await expect(page.locator('#score')).toHaveText('60');
 });

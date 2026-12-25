@@ -31,6 +31,7 @@ test('Spectral Observatory identifies all three deterministic emission fingerpri
   expect(run.metadata[0]).toBe('Pocket Spectral Observatory');
   expect(run.state.t).toBe(105);
   expect(run.buttons().map(x=>x[0])).toEqual(['HYDROGEN','HELIUM','SODIUM','NEON']);
+  run.game.draw();
   run.game.action('hydrogen');
   expect(run.state.stage).toBe(1);
   run.game.action('sodium');
@@ -67,15 +68,16 @@ test('timeout ends the observation cleanly',()=>{
   expect(run.result.outcome?.message).toMatch(/window closed/i);
 });
 
-test('compact Android touchscreen can identify all three stars through the large controls',async({page})=>{
+test('compact Android touchscreen can identify the stars by tapping the reference cards',async({page})=>{
   await page.setViewportSize({width:320,height:700});
   await page.goto('/');
   await page.getByRole('searchbox',{name:'Search games'}).fill('Pocket Spectral Observatory');
   await page.getByRole('button',{name:'Play Pocket Spectral Observatory',exact:true}).tap();
-  const controls=page.locator('#game-controls .control-btn');
-  await expect(controls).toHaveCount(4);
-  await controls.filter({hasText:'HYDROGEN'}).tap();
-  await controls.filter({hasText:'SODIUM'}).tap();
-  await controls.filter({hasText:'NEON'}).tap();
+  const canvas=page.locator('#arena');
+  const box=await canvas.boundingBox();
+  for(const [x,y] of [[100,260],[100,355],[260,355]]){
+    await canvas.tap({position:{x:box.width*x/360,y:box.height*y/450}});
+  }
+  await expect(page.locator('#score')).toHaveText('60');
   await expect(page.locator('#overlay-message')).toContainText(/stellar fingerprints identified/i);
 });

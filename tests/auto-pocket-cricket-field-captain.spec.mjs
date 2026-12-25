@@ -33,7 +33,7 @@ test('a wrong bowling line or field costs one review but keeps the same batter',
  expect(g.state.errors).toBe(1);expect(g.state.inning).toBe(0);expect(g.state.score).toBe(0);
 });
 test('three exposed fields end the innings',()=>{
- const g=setup();place(g,[0,1,2]);for(let i=0;i<3;i++){g.game.action('middle');g.game.action('set');}
+ const g=setup();place(g,[0,1,2]);g.game.action('middle');for(let i=0;i<3;i++)g.game.action('set');
  expect(g.result()?.won).toBe(false);expect(g.state.errors).toBe(3);
 });
 test('clear removes placed fielders and restart restores the first plan',()=>{

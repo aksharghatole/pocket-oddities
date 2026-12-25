@@ -48,7 +48,7 @@ test('blocked ground cannot be selected and layout can be cleared',()=>{
   choose(g,[0,5]);g.game.action('clear');expect(g.state.selected).toEqual([]);
 });
 test('three underpowered arrays end the planning shift',()=>{
-  const g=boot();
+  const g=boot();choose(g,[1,2,3]);
   for(let i=0;i<3;i++)g.game.action('inspect');
   expect(g.outcome()?.won).toBe(false);
   expect(g.state.mistakes).toBe(3);

@@ -25,6 +25,7 @@ test('opponent-covered lane costs a miss and does not score',()=>{
  const g=boot();g.game.update(.82);g.game.action('center');
  expect(g.state.misses).toBe(1);expect(g.state.score).toBe(0);
 });
+test('a slightly delayed but still visible return-window tap remains valid',()=>{const g=boot();g.game.update(.66);g.game.action('left');expect(g.state.hits).toBe(1);expect(g.state.misses).toBe(0);});
 test('early return is penalized',()=>{
  const g=boot();g.game.action('left');expect(g.state.misses).toBe(1);expect(g.state.hits).toBe(0);
 });

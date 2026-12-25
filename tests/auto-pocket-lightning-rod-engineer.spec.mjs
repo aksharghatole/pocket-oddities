@@ -25,7 +25,7 @@ test('compact Android touch flow completes all three grids',async({page})=>{
  const canvas=page.locator('#arena');
  for(const plan of plans){
   const box=await canvas.boundingBox();expect(box).not.toBeNull();
-  for(const index of plan){const row=Math.floor(index/5),col=index%5;await page.touchscreen.tap(box.x+box.width*(60+col*60)/360,box.y+box.height*(156+row*52)/450);}
+  for(const index of plan){const row=Math.floor(index/5),col=index%5;await canvas.tap({position:{x:box.width*(60+col*60)/360,y:box.height*(156+row*52)/450}});}
   await page.getByRole('button',{name:'TEST GRID',exact:true}).tap();
  }
  await expect(page.locator('#score')).toHaveText('60');

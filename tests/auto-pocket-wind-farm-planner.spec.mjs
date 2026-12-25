@@ -20,7 +20,7 @@ function boot(){
 }
 function choose(g,indices){for(const i of indices)g.game.action('site-'+i);}
 function complete(g){
-  choose(g,[0,5,7]);g.game.action('inspect');
+  choose(g,[0,5,8]);g.game.action('inspect');
   choose(g,[0,4,8]);g.game.action('inspect');
   choose(g,[1,3,8]);g.game.action('inspect');
 }
@@ -39,7 +39,7 @@ test('wake interference reduces output and can be corrected',()=>{
   const g=boot();choose(g,[0,1,5]);g.game.action('inspect');
   expect(g.state.mistakes).toBe(1);
   expect(g.state.lastOutput).toBe(21);
-  g.game.action('site-1');g.game.action('site-7');g.game.action('inspect');
+  g.game.action('site-1');g.game.action('site-8');g.game.action('inspect');
   expect(g.state.stage).toBe(1);
   expect(g.state.score).toBe(20);
 });
@@ -67,13 +67,13 @@ test('compact Android touchscreen completes all three layouts',async({page})=>{
   await page.goto('/');
   await page.getByRole('searchbox',{name:'Search games'}).fill('Pocket Wind Farm Planner');
   await page.getByRole('button',{name:'Play Pocket Wind Farm Planner',exact:true}).tap();
-  const canvas=page.locator('canvas').first();
+  const canvas=page.locator('#arena');
   const tapSite=async(index)=>{
     const box=await canvas.boundingBox();
     const row=Math.floor(index/3),col=index%3;
     await page.touchscreen.tap(box.x+(71+col*104)*box.width/360,box.y+(164+row*86)*box.height/450);
   };
-  for(const [sites] of [[[0,5,7]],[[0,4,8]],[[1,3,8]]]){
+  for(const [sites] of [[[0,5,8]],[[0,4,8]],[[1,3,8]]]){
     for(const site of sites)await tapSite(site);
     await page.getByRole('button',{name:'INSPECT ARRAY',exact:true}).tap();
   }

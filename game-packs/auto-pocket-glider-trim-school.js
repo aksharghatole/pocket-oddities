@@ -14,7 +14,7 @@
       const pitchNames=['NOSE DOWN','PITCH LEVEL','NOSE UP'];
       const ballastNames=['BALLAST FORWARD','BALLAST CENTER','BALLAST AFT'];
       function reset(m){
-        m.stage=0;m.pitch=0;m.ballast=0;m.lives=3;m.landed=0;
+        m.stage=0;m.pitch=0;m.ballast=0;m.lives=3;m.landed=0;m.score=0;
         m.t=110;m.elapsed=0;m.ended=false;m.won=false;
         m.note='Read the wind. Set your trim, then fly.';
         m.lastFlight='';m.flightQuality=0;

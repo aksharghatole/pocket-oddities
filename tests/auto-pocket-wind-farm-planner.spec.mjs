@@ -71,7 +71,7 @@ test('compact Android touchscreen completes all three layouts',async({page})=>{
   const tapSite=async(index)=>{
     const box=await canvas.boundingBox();
     const row=Math.floor(index/3),col=index%3;
-    await canvas.tap({position:{x:(71+col*104)*box.width/360,y:(164+row*86)*box.height/450}});
+    await canvas.tap({position:{x:(74+col*104)*box.width/360,y:(164+row*86)*box.height/450}});
   };
   for(const [sites] of [[[0,5,8]],[[0,4,8]],[[1,3,8]]]){
     for(const site of sites)await tapSite(site);

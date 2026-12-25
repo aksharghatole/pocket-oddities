@@ -12,5 +12,5 @@ test('Magnetic Field Mapper ends after three incorrect bearings',async({page})=>
 await page.goto('/');await page.getByRole('searchbox',{name:'Search games'}).fill('Pocket Magnetic Field Mapper');await page.getByRole('button',{name:'Play Pocket Magnetic Field Mapper'}).tap();
 const arena=page.locator('#arena'),box=await arena.boundingBox(),tap=(x,y)=>arena.tap({position:{x:x*box.width/360,y:y*box.height/450}});
 for(let i=0;i<3;i++)await tap(180,368);
-await expect(page.locator('#overlay-title')).toHaveText('Game over');
+await expect(page.locator('#overlay-title')).toHaveText('Round over');
 });

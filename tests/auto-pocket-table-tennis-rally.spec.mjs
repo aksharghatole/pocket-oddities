@@ -13,7 +13,7 @@ function boot(){
   const game=factory(api);game.init();return{game,state,api,metadata,buttons};
 }
 function returnShot(g,lane,guard){g.game.update(.82);g.game.action(['left','center','right'][(guard+1)%3]);}
-function solve(g){for(const rally of guards){for(const guard of rally){g.game.update(.82);g.game.action(['left','center','right'][(guard+1)%3]);g.game.update(.38);}}}
+function solve(g){for(const rally of guards){for(const guard of rally){g.game.update(.82);g.game.action(['left','center','right'][(guard+1)%3]);g.game.update(.5);}}}
 test('registers the table tennis game and four touch controls',()=>{
  const g=boot();expect(g.metadata[0]).toBe('Pocket Table Tennis Rally');
  expect(g.buttons.map(b=>b[1])).toEqual(['left','center','right','restart']);

@@ -11,7 +11,6 @@
     { name: 'THE GLASSFINCH', steps: [{part:'mast',turns:2},{part:'hull',turns:1},{part:'sail',turns:0}] },
     { name: 'THE LITTLE ORBIT', steps: [{part:'hull',turns:3},{part:'sail',turns:2},{part:'mast',turns:1}] }
   ];
-  const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
   window.PocketOddities.register(
     ['Pocket Ship-in-a-Bottle Builder','puzzle','⛵',
       'Build tiny sailing ships inside glass bottles by turning each part to fit through the neck.',
@@ -26,7 +25,7 @@
         s.note = 'Choose the first part, turn it, then insert.';
       }
       function reset(s) {
-        Object.assign(s, { build: 0, mistakes: 0, score: 0, elapsed: 0, remaining: 110 });
+        Object.assign(s, { build: 0, mistakes: 0, score: 0, elapsed: 0, remaining: 110, ended: false });
         loadBuild(s);
       }
       function finish(won, message) {
@@ -107,38 +106,34 @@
           T('SCORE '+s.score+'   JAMMED '+s.mistakes+'/3   '+Math.ceil(s.remaining)+'s',180,72,9,'#f1c98c');
           R(28,91,304,220,'#233d4a',13);
           T('GLASS BOTTLE WORKBENCH',180,111,10,'#d8e7e3');
-          // Bottle silhouette and narrow neck.
           R(70,171,220,105,'#456b78',42);
           R(257,190,62,66,'#456b78',13);
-          R(306,203,24,40,'#8fc4cc',5);
+          R(306,203,24,40,'#456b78',5);
           R(76,177,205,93,'#b7d9d5',35);
           R(262,196,54,52,'#b7d9d5',10);
           R(310,208,16,28,'#d7eee6',3);
-          // Placed ship parts are shown inside the bottle.
-          const placed = s.placed;
-          if (placed.includes('hull')) {
+          if (s.placed.includes('hull')) {
             R(113,235,125,12,'#b77c4c',5);
             O(117,241,5,'#754d39'); O(234,241,5,'#754d39');
           }
-          if (placed.includes('mast')) {
+          if (s.placed.includes('mast')) {
             R(174,156,5,82,'#8b684b',2);
             L(178,164,215,197,'#e7d6a8',2);
           }
-          if (placed.includes('sail')) {
+          if (s.placed.includes('sail')) {
             L(181,169,181,219,'#f0e1bb',2);
             L(184,174,220,205,'#8ec9d7',2);
             L(184,174,184,220,'#8ec9d7',2);
           }
-          // Current selected part preview above the bottle.
           T('NEXT: '+target.part.toUpperCase()+'  ·  TURN '+target.turns,180,135,10,'#f5d99e');
           T('SELECTED: '+s.selected.toUpperCase()+'  ·  ROTATION '+s.rotations[s.selected]+'/3',180,294,9,'#d8e7e3');
           R(34,326,292,52,'#233d4a',9);
           for (let i=0;i<3;i++) {
-            const x=84+i*96, id=parts[i].id, done=placed.includes(id);
+            const x=84+i*96, id=parts[i].id, done=s.placed.includes(id);
             O(x,350,13,done?parts[i].color:(id===s.selected?'#f2d28c':'#55727d'));
             T(done?'✓':parts[i].label.slice(0,1),x,354,11,'#172a36');
           }
-          T('STEP '+(s.step+1)+'/3  ·  PARTS FITTED '+placed.length+'/3',180,397,10,'#a8d8df');
+          T('STEP '+(s.step+1)+'/3  ·  PARTS FITTED '+s.placed.length+'/3',180,397,10,'#a8d8df');
           T(s.note,180,420,9,'#f3e5c4');
           T('TURN CLOCKWISE · INSERT THROUGH THE NECK',180,440,8,'#91b5bd');
         }

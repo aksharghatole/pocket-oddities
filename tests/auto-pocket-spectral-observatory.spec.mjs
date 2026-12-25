@@ -24,6 +24,7 @@ function createGame(){
   result.state=state;
   result.game.init();
   result.buttons=()=>buttons;
+  result.result=result;
   return result;
 }
 

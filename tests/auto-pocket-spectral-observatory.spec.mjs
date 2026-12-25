@@ -7,10 +7,10 @@ function createGame(){
   let factory,metadata,buttons=[];
   const window={PocketOddities:{register:(meta,create)=>{metadata=meta;factory=create;}}};
   vm.runInNewContext(source,{window},{timeout:1000});
-  const state={score:0,ended:false,elapsed:0};
+  let state=null;
   const result={outcome:null};
   const api={
-    state,
+    get state(){return state;},
     colors:{yellow:'#ffff00',white:'#ffffff',mint:'#00ff00',muted:'#888888'},
     art:{base(){},R(){},O(){},S(){},L(){},T(){},wrap(){}},
     controls(value){buttons=value??[];},
@@ -20,14 +20,15 @@ function createGame(){
   };
   result.metadata=metadata;
   result.game=factory(api);
+  state={score:0,ended:false,elapsed:0};
   result.state=state;
+  result.game.init();
   result.buttons=()=>buttons;
   return result;
 }
 
 test('Spectral Observatory identifies all three deterministic emission fingerprints',()=>{
   const run=createGame();
-  run.game.init();
   expect(run.metadata[0]).toBe('Pocket Spectral Observatory');
   expect(run.state.t).toBe(105);
   expect(run.buttons().map(x=>x[0])).toEqual(['HYDROGEN','HELIUM','SODIUM','NEON']);

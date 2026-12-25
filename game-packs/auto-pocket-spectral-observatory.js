@@ -36,8 +36,7 @@
           }
         }
       }
-      function drawSpectrum(lines, y, color, scale = 1) {
-        const left = 74, step = 53;
+      function drawSpectrum(lines, y, color, scale = 1, left = 74, step = 53) {
         A.L(left - 13, y + 15, left + 4 * step + 13, y + 15, '#52617c', 2);
         for (let i = 0; i < 5; i++) {
           const x = left + i * step;
@@ -72,8 +71,7 @@
             const [cx, cy] = centers[i];
             A.R(cx - 69, cy - 36, 138, 72, '#263653', 10);
             A.T(name, cx, cy - 17, 11, colors[i]);
-            drawSpectrum(spectra[name], cy + 9, colors[i], .78);
-            A.S(cx, cy, 70, '#50617e', 1);
+            drawSpectrum(spectra[name], cy + 9, colors[i], .78, cx - 40, 20);
           });
           A.T('TAP A CARD OR USE THE LARGE BUTTONS', 180, 423, 11, U.muted);
           A.T(m.note, 180, 443, 10, U.white);

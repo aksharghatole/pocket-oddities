@@ -65,7 +65,6 @@ test('compact Android touchscreen bowls three perfect frames using actual taps',
   await expect(page.locator('#score')).toHaveText('40');
   await page.getByRole('button',{name:'AIM RIGHT',exact:true}).tap();
   await page.getByRole('button',{name:'POWER −',exact:true}).tap();
-  await page.getByRole('button',{name:'POWER −',exact:true}).tap();
   await page.getByRole('button',{name:'ROLL',exact:true}).tap();
   await expect(page.locator('#overlay-title')).toHaveText('You did it!');
   await expect(page.locator('#score')).toHaveText('60');

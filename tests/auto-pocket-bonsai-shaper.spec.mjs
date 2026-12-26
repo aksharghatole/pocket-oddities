@@ -11,10 +11,10 @@ async function play(page) {
 }
 
 async function tapTip(page,index) {
-  const canvas=page.locator('canvas').last();
+  const canvas=page.locator('#arena');
   const box=await canvas.boundingBox();
   const [x,y]=tips[index];
-  await page.touchscreen.tap(box.x+box.width*x/360,box.y+box.height*y/450);
+  await canvas.tap({position:{x:box.width*x/360,y:box.height*y/450}});
 }
 
 async function completeAll(page) {

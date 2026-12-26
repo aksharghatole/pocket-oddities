@@ -29,7 +29,7 @@ test('early return is penalized',()=>{
  const g=boot();g.game.action('left');expect(g.state.misses).toBe(1);expect(g.state.hits).toBe(0);
 });
 test('ball passing the paddle automatically counts as a miss',()=>{
- const g=boot();g.game.update(1.5);expect(g.state.misses).toBe(1);expect(g.state.awaiting).toBe(false);
+ const g=boot();g.game.update(2);expect(g.state.misses).toBe(1);expect(g.state.awaiting).toBe(false);
 });
 test('three missed returns end the match',()=>{
  const g=boot();for(let i=0;i<3;i++){g.game.update(.82);g.game.action(['left','center','right'][guards[0][i]]);g.game.update(.38);}

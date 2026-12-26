@@ -131,7 +131,7 @@
             const x = 47 + i * 89;
             R(x - 36, 365, 72, 33, '#294256', 7);
             T(line.name, x, 377, 8, '#b9d4dd');
-            T(String(s.tension[i]) + ' / 4', x, 391, 12, '#f5d994');
+            T(String(s.tension[i]) + ' → ' + dock.target[i], x, 391, 12, '#f5d994');
           });
           R(22, 405, 316, 27, '#263e52', 7);
           T(s.note, 180, 423, 9, '#f0e5c9');

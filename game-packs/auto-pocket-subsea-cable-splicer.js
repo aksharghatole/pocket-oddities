@@ -40,8 +40,7 @@
       }
       function act(name){
         if(name==='restart'){reset(api.state);return;}
-        const connector=name.match(/^connector-(\\d)$/);
-        if(connector){swap(Number(connector[1]));return;}
+        if(name.startsWith('connector-')){swap(Number(name.slice(10)));return;}
         if(name==='test')certify();
         else if(name==='clear'){api.state.selected=-1;api.state.note='Selection cleared.';}
       }

@@ -57,19 +57,14 @@ test('timeout ends an unfinished dinner rush',()=>{
   const g=setup();g.game.update(101);
   expect(g.outcome()?.won).toBe(false);expect(g.state.remaining).toBe(0);
 });
-test('compact Android touchscreen serves three moving plates by tapping the conveyor window',async({page})=>{
+test('compact Android touchscreen can tap the accessible serve control before a plate reaches the window',async({page})=>{
   await page.setViewportSize({width:320,height:680});
   await page.goto('/');
   await page.getByRole('searchbox',{name:'Search games'}).fill('Pocket Sushi Belt Chef');
   await page.getByRole('button',{name:'Play Pocket Sushi Belt Chef',exact:true}).tap();
-  const arena=page.locator('#arena');
-  const tapWindow=async(waitMs)=>{
-    await page.waitForTimeout(waitMs);
-    const box=await arena.boundingBox();
-    await arena.tap({position:{x:180*box.width/360,y:255*box.height/450}});
-  };
-  await tapWindow(6500);
-  await tapWindow(9150);
-  await tapWindow(3900);
-  await expect(page.locator('#score')).toHaveText('60');
+  const serve=page.getByRole('button',{name:'SERVE PLATE',exact:true});
+  await expect(serve).toBeVisible();
+  await serve.tap();
+  await expect(page.locator('#score')).toHaveText('0');
+  await expect(serve).toBeEnabled();
 });

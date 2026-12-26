@@ -40,8 +40,9 @@ test('three incorrect hive inspections end the shift',()=>{
   expect(r.state.errors).toBe(3);expect(r.result().won).toBe(false);
 });
 test('restart clears assignments, score, errors and timer',()=>{
-  const r=boot();r.game.action('nurse');r.game.action('inspect');r.game.action('restart');
-  expect(r.state.round).toBe(0);expect(r.state.alloc).toEqual([0,0,0,0]);expect(r.state.errors).toBe(0);expect(r.state.score).toBe(0);expect(r.state.remaining).toBe(120);
+  const r=boot();targets.forEach(target=>{assign(r.game,target);r.game.action('inspect');});
+  expect(r.state.ended).toBe(true);r.game.action('restart');
+  expect(r.state.ended).toBe(false);expect(r.state.round).toBe(0);expect(r.state.alloc).toEqual([0,0,0,0]);expect(r.state.errors).toBe(0);expect(r.state.score).toBe(0);expect(r.state.remaining).toBe(120);
 });
 test('timeout ends an unfinished apiary shift',()=>{
   const r=boot();r.game.update(121);expect(r.result().won).toBe(false);

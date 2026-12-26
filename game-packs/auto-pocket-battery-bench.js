@@ -13,7 +13,7 @@
       function reset(s){
         Object.assign(s,{round:0,series:1,errors:0,elapsed:0,remaining:105,score:0,ended:false,note:'Choose a wiring layout for the field sensor.'});
       }
-      function finish(s,won,message){if(s.ended)return;s.ended=true;api.finish(won,message);}
+      function finish(s,won,message){if(s.ended)return;api.finish(won,message);}
       function act(name){
         const s=api.state;
         if(name==='restart'){reset(s);return;}

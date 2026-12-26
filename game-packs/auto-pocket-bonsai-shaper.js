@@ -42,6 +42,7 @@
           cuts: [false, false, false, false, false, false],
           mistakes: 0,
           elapsed: 0,
+          t: 110,
           score: 0,
           ended: false,
           note: 'Tap the three branches shown as cut marks in the guide.'

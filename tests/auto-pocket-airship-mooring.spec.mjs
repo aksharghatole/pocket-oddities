@@ -5,8 +5,8 @@ import vm from 'node:vm';
 const source = readFileSync(new URL('../game-packs/auto-pocket-airship-mooring.js', import.meta.url), 'utf8');
 const plans = [
   [['bow-up'], ['stern-down']],
-  [['bow-down', 'bow-down'], ['stern-up', 'stern-up'], ['port-up'], ['starboard-down']],
-  [['port-down'], ['port-down'], ['starboard-up'], ['starboard-up']]
+  [['bow-down'], ['stern-up'], ['port-up'], ['starboard-down']],
+  [['port-down'], ['starboard-up']]
 ];
 
 function boot() {
@@ -87,8 +87,8 @@ test('compact Android touchscreen completes every docking using actual taps', as
   const tap = async name => page.getByRole('button', { name, exact: true }).tap();
   for (const plan of [
     [['BOW +'], ['STERN −']],
-    [['BOW −', 'BOW −'], ['STERN +', 'STERN +'], ['PORT +'], ['STARBOARD −']],
-    [['PORT −', 'PORT −'], ['STARBOARD +', 'STARBOARD +']]
+    [['BOW −'], ['STERN +'], ['PORT +'], ['STARBOARD −']],
+    [['PORT −'], ['STARBOARD +']]
   ]) {
     for (const group of plan) for (const name of group) await tap(name);
     await tap('TEST MOORING');

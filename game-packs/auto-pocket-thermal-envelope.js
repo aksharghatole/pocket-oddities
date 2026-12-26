@@ -25,7 +25,7 @@
           if(s.stack.some(x=>x<0)){s.note='Every layer needs a material before testing.';api.beep(180);return;}
           const target=rooms[s.room].target;
           if(s.stack.every((x,i)=>x===target[i])){
-            s.score+=20;api.addScore(20);api.beep(660+s.room*90);
+            api.addScore(20);api.beep(660+s.room*90);
             s.room++;
             if(s.room===rooms.length){api.finish(true,'All three cargo rooms are protected. The thermal envelope is certified.');return;}
             s.stack=[-1,-1,-1];s.layer=0;s.note='Passed. New room: '+rooms[s.room].name+'.';

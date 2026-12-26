@@ -13,7 +13,7 @@ function boot(){
   const game=factory(api);game.init();return{game,state,api,metadata,buttons};
 }
 function returnShot(g,lane,guard){g.game.update(.82);g.game.action(['left','center','right'][(guard+1)%3]);}
-function solve(g){for(const rally of guards){for(const guard of rally){g.game.update(.82);g.game.action(['left','center','right'][(guard+1)%3]);g.game.update(.38);}}}
+function solve(g){for(const rally of guards){for(const guard of rally){g.game.update(.82);g.game.action(['left','center','right'][(guard+1)%3]);g.game.update(.5);}}}
 test('registers the table tennis game and four touch controls',()=>{
  const g=boot();expect(g.metadata[0]).toBe('Pocket Table Tennis Rally');
  expect(g.buttons.map(b=>b[1])).toEqual(['left','center','right','restart']);
@@ -25,11 +25,12 @@ test('opponent-covered lane costs a miss and does not score',()=>{
  const g=boot();g.game.update(.82);g.game.action('center');
  expect(g.state.misses).toBe(1);expect(g.state.score).toBe(0);
 });
+test('a slightly delayed but still visible return-window tap remains valid',()=>{const g=boot();g.game.update(.66);g.game.action('left');expect(g.state.hits).toBe(1);expect(g.state.misses).toBe(0);});
 test('early return is penalized',()=>{
  const g=boot();g.game.action('left');expect(g.state.misses).toBe(1);expect(g.state.hits).toBe(0);
 });
 test('ball passing the paddle automatically counts as a miss',()=>{
- const g=boot();g.game.update(2);expect(g.state.misses).toBe(1);expect(g.state.awaiting).toBe(false);
+ const g=boot();g.game.update(1.5);expect(g.state.misses).toBe(1);expect(g.state.awaiting).toBe(false);
 });
 test('three missed returns end the match',()=>{
  const g=boot();for(let i=0;i<3;i++){g.game.update(.82);g.game.action(['left','center','right'][guards[0][i]]);g.game.update(.38);}

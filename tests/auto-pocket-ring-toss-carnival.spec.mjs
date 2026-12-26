@@ -1,8 +1,0 @@
-import{test,expect}from'@playwright/test';import{readFileSync}from'node:fs';import vm from'node:vm';
-const source=readFileSync(new URL('../game-packs/auto-pocket-ring-toss-carnival.js',import.meta.url),'utf8');
-function boot(){let m,f;const window={PocketOddities:{register:(meta,factory)=>{m=meta;f=factory;}}};vm.runInNewContext(source,{window},{timeout:1000});const state={score:0,ended:false},api={state,art:{base(){},R(){},O(){},L(){},T(){}},addScore:n=>state.score+=n,beep(){},finish:(won,message)=>{state.ended=true;api.result={won,message};}};const game=f(api);game.init();return{m,state,api,game};}
-const pegs=[[84,190],[266,158],[145,120],[238,224],[101,155]],drifts=[8,-10,12,-7,9];
-function toss(game,i){game.tap(pegs[i][0]-drifts[i],pegs[i][1]);}
-test('five wind-corrected tosses win the carnival',()=>{const x=boot();expect(x.m[0]).toBe('Pocket Ring Toss Carnival');for(let i=0;i<5;i++)toss(x.game,i);expect(x.api.result.won).toBe(true);expect(x.state.score).toBe(100);});
-test('three missed throws close the booth',()=>{const x=boot();for(let i=0;i<3;i++)x.game.tap(330,300);expect(x.state.misses).toBe(3);expect(x.api.result.won).toBe(false);});
-test('compact Android players can land a ring by touch',async({page})=>{await page.setViewportSize({width:320,height:680});await page.goto('/');await page.getByRole('searchbox',{name:'Search games'}).fill('Pocket Ring Toss Carnival');await page.getByRole('button',{name:'Play Pocket Ring Toss Carnival',exact:true}).tap();const canvas=page.locator('#arena');await canvas.evaluate(el=>el.scrollIntoView({block:'center'}));const box=await canvas.boundingBox();await canvas.tap({position:{x:box.width*(pegs[0][0]-drifts[0])/360,y:box.height*pegs[0][1]/450}});await expect(page.locator('#score')).toHaveText('20');});

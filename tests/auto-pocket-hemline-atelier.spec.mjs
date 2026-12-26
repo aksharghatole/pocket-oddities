@@ -78,7 +78,7 @@ test('canvas controls adjust fabric length and cut the panel', () => {
   const r = setup();
   r.game.tap(220, 320);
   r.game.tap(220, 320);
-  r.game.game?.tap?.(180, 380);
+  
   expect(r.state.cutLength).toBe(44);
   r.game.tap(180, 400);
   expect(r.state.mistakes).toBe(1);
@@ -89,16 +89,13 @@ test('compact Android touchscreen completes three tailored orders', async ({ pag
   await page.getByRole('searchbox', { name: 'Search games' }).fill('Pocket Hemline Atelier');
   await page.getByRole('button', { name: 'Play Pocket Hemline Atelier', exact: true }).tap();
   await expect(page.getByRole('button', { name: 'CUT PANEL' })).toBeVisible();
-  for (const [plus, minus, count] of [
-    ['+1 CM', '−1 CM', 3],
-    ['+5 CM', '−1 CM', 1],
-    ['+5 CM', '−1 CM', 2]
+  for (const [plus, plusCount, minus, minusCount] of [
+    ['+1 CM', 3, '−1 CM', 0],
+    ['+5 CM', 1, '−1 CM', 1],
+    ['+5 CM', 2, '−1 CM', 0]
   ]) {
-    for (let i = 0; i < count; i++) await page.getByRole('button', { name: plus, exact: true }).tap();
-    if (minus === '−1 CM' && plus === '+5 CM') {
-      const downs = plus === '+5 CM' ? 1 : 0;
-      for (let i = 0; i < downs; i++) await page.getByRole('button', { name: minus, exact: true }).tap();
-    }
+    for (let i = 0; i < plusCount; i++) await page.getByRole('button', { name: plus, exact: true }).tap();
+    for (let i = 0; i < minusCount; i++) await page.getByRole('button', { name: minus, exact: true }).tap();
     await page.getByRole('button', { name: 'CUT PANEL', exact: true }).tap();
   }
   await expect(page.locator('#score')).toHaveText('60');

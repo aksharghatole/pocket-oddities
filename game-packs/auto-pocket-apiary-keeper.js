@@ -17,13 +17,12 @@
         {name:'MITES WATCH',target:[3,2,1,2],clue:'Brood recovery · steady forage · guarded entrance'}
       ];
       function reset(s){
-        Object.assign(s,{round:0,alloc:[0,0,0,0],history:[],errors:0,elapsed:0,remaining:120,t:120,ended:false,note:'Assign eight workers, then inspect the hive.'});
+        Object.assign(s,{score:0,round:0,alloc:[0,0,0,0],history:[],errors:0,elapsed:0,remaining:120,t:120,ended:false,note:'Assign eight workers, then inspect the hive.'});
       }
       function total(s){return s.alloc.reduce((a,b)=>a+b,0);}
       function finish(won,message){if(!api.state.ended)api.finish(won,message);}
       function act(name){
-        const s=api.state;if(s.ended)return;
-        if(name==='restart'){reset(s);return;}
+        const s=api.state;if(name==='restart'){reset(s);return;}if(s.ended)return;
         if(name==='clear'){s.alloc=[0,0,0,0];s.history=[];s.note='All assignments cleared.';return;}
         if(name==='undo'){const last=s.history.pop();if(last!==undefined){s.alloc[last]--;s.note=roles[last].label+' worker returned to the pool.';}return;}
         if(name==='inspect'){

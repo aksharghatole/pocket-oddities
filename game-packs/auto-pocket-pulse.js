@@ -4,7 +4,7 @@
 api=>{
  const{base,R,O,S,L,T}=api.art;
  const notes=[0,1,1,0,1,0];
- const firstBeat=1.1,interval=1.5,windowSize=.8;
+ const firstBeat=1.1,interval=1.5,windowSize=.95;
  function beatTime(step){return firstBeat+step*interval;}
  function markMiss(s,message){
   s.misses++;s.chain=0;s.note=message;
@@ -13,7 +13,7 @@ api=>{
  }
  function play(lane){
   const s=api.state;if(s.ended||s.step>=notes.length)return;
-  const target=beatTime(s.step),delta=s.elapsed-target;
+  const target=beatTime(s.step),delta=s.pulseClock-target;
   if(delta < -windowSize){s.note='Hold that tap. Wait for the center ring.';return;}
   if(delta > windowSize){return;}
   if(lane!==notes[s.step]){
@@ -27,7 +27,7 @@ api=>{
  }
  return{
   init(){
-   const s=api.state;s.t=30;s.elapsed=0;s.step=0;s.hits=0;s.misses=0;s.chain=0;s.note='The first pulse is warming up.';
+   const s=api.state;s.t=30;s.elapsed=0;s.pulseClock=0;s.step=0;s.hits=0;s.misses=0;s.chain=0;s.note='The first pulse is warming up.';
    api.controls([['SUN LANE','pulse0',true],['MOON LANE','pulse1',true]]);
   },
   action(name){if(name==='pulse0')play(0);else if(name==='pulse1')play(1);},
@@ -37,7 +37,8 @@ api=>{
   },
   update(dt){
    const s=api.state;if(s.ended)return;
-   while(s.step<notes.length&&s.elapsed>beatTime(s.step)+windowSize){
+   s.pulseClock+=dt;
+   while(s.step<notes.length&&s.pulseClock>beatTime(s.step)+windowSize){
     markMiss(s,'The pulse passed · follow the next glow.');
     s.step++;
    }
@@ -52,8 +53,8 @@ api=>{
    const lane=notes[Math.min(s.step,notes.length-1)]||0;
    const pulseX=lane===0?111:249;
    const targetTime=beatTime(s.step);
-   const phase=s.elapsed-targetTime,breath=.5+.5*Math.cos(phase*Math.PI*2/interval);
-   const approach=Math.max(0,Math.min(1,(s.elapsed-(targetTime-.8))/.8));
+   const phase=s.pulseClock-targetTime,breath=.5+.5*Math.cos(phase*Math.PI*2/interval);
+   const approach=Math.max(0,Math.min(1,(s.pulseClock-(targetTime-.8))/.8));
    const markerX=pulseX+(180-pulseX)*approach;
    const glow=lane===0?'#ffd37a':'#a9c5ff';
    O(pulseX,184,31+breath*10,glow+'26');

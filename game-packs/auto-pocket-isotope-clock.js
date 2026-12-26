@@ -18,7 +18,7 @@
         if(name==='restart'){reset(s);return;}
         if(s.ended)return;
         if(name==='half-up')s.halfLives=Math.min(6,s.halfLives+1);
-        else if(name==='half-down)s.halfLives=Math.max(0,s.halfLives-1);
+        else if(name==='half-down')s.halfLives=Math.max(0,s.halfLives-1);
         else if(name==='assay'){
           const sample=samples[s.sample];
           if(s.halfLives!==sample.halfLives){

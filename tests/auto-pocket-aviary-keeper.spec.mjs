@@ -1,0 +1,16 @@
+import {test,expect} from '@playwright/test';
+import {readFileSync} from 'node:fs';
+import vm from 'node:vm';
+const source=readFileSync(new URL('../game-packs/auto-pocket-aviary-keeper.js',import.meta.url),'utf8');
+const plans=[[0,1,2,3],[2,1,4,3],[0,2,5,4]],birdX=[48,136,224,312],perchXY=[[90,282],[180,282],[270,282],[90,365],[180,365],[270,365]];
+function boot(){let metadata,factory,buttons=[],result=null;const state={score:0,ended:false};const api={state,art:Object.fromEntries(['base','R','O','L','T'].map(k=>[k,()=>{}])),controls(v){buttons=v;},addScore(n=1){state.score+=n;},beep(){},finish(won,message){if(state.ended)return;state.ended=true;result={won,message};}};vm.runInNewContext(source,{window:{PocketOddities:{register:(m,f)=>{metadata=m;factory=f;}}}},{timeout:1000});const game=factory(api);game.init();return{game,state,metadata,buttons,result:()=>result};}
+function tapBird(g,i){g.game.tap(birdX[i],165);}function tapPerch(g,i){g.game.tap(perchXY[i][0],perchXY[i][1]);}
+function solve(g){for(const plan of plans)for(let i=0;i<4;i++){tapBird(g,i);tapPerch(g,plan[i]);}}
+test('registers an aviary placement game with undo and restart controls',()=>{const g=boot();g.game.draw();expect(g.metadata.slice(0,2)).toEqual(['Pocket Aviary Keeper','strategy']);expect(g.buttons.map(x=>x[1])).toEqual(['undo','restart']);});
+test('places all twelve birds in their habitat perches for 60 points',()=>{const g=boot();solve(g);expect(g.result()?.won).toBe(true);expect(g.state.score).toBe(60);expect(g.state.round).toBe(3);});
+test('rejects a perch that does not match the selected bird habitat',()=>{const g=boot();tapBird(g,0);tapPerch(g,1);expect(g.state.faults).toBe(1);expect(g.state.placed).toEqual([null,null,null,null]);});
+test('three unsuitable placements end the sanctuary shift',()=>{const g=boot();for(let i=0;i<3;i++){tapBird(g,0);tapPerch(g,1);}expect(g.result()?.won).toBe(false);expect(g.state.faults).toBe(3);});
+test('undo removes the last bird placement and restores its points',()=>{const g=boot();tapBird(g,0);tapPerch(g,0);g.game.action('undo');expect(g.state.placed).toEqual([null,null,null,null]);expect(g.state.score).toBe(0);});
+test('timeout ends an unfinished sanctuary shift',()=>{const g=boot();g.game.update(111);expect(g.result()?.won).toBe(false);expect(g.state.remaining).toBe(0);});
+test('restart clears placements, score and faults after a mistake',()=>{const g=boot();tapBird(g,0);tapPerch(g,1);g.game.action('restart');expect(g.state.round).toBe(0);expect(g.state.faults).toBe(0);expect(g.state.placed).toEqual([null,null,null,null]);expect(g.state.score).toBe(0);});
+test('compact Android touchscreen places all twelve birds with real canvas taps',async({page})=>{await page.setViewportSize({width:320,height:680});await page.goto('/');await page.getByRole('searchbox',{name:'Search games'}).fill('Pocket Aviary Keeper');await page.getByRole('button',{name:'Play Pocket Aviary Keeper',exact:true}).tap();const arena=page.locator('#arena');const tapCanvas=async(x,y)=>{const box=await arena.boundingBox();await arena.tap({position:{x:x*box.width/360,y:y*box.height/450}});};for(const plan of plans)for(let i=0;i<4;i++){await tapCanvas(birdX[i],165);await tapCanvas(perchXY[plan[i]][0],perchXY[plan[i]][1]);}await expect(page.locator('#score')).toHaveText('60');});

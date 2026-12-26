@@ -40,21 +40,23 @@
       }
       function act(name){
         if(name==='restart'){reset(api.state);return;}
+        const connector=name.match(/^connector-(\\d)$/);
+        if(connector){swap(Number(connector[1]));return;}
         if(name==='test')certify();
         else if(name==='clear'){api.state.selected=-1;api.state.note='Selection cleared.';}
       }
       return {
-        init(){reset(api.state);api.controls([['TEST SPLICE','test',true],['CLEAR SELECTION','clear'],['RESTART','restart']]);},
+        init(){reset(api.state);api.controls([['CONNECTOR 1','connector-0',true],['CONNECTOR 2','connector-1',true],['CONNECTOR 3','connector-2',true],['CONNECTOR 4','connector-3',true],['TEST SPLICE','test',true],['CLEAR SELECTION','clear'],['RESTART','restart']]);},
         action:act,
         tap(x,y){
-          if(y>=250&&y<365){
-            const index=Math.floor((x-22)/79);
+          if(x>=200&&x<=340&&y>=175&&y<375){
+            const index=Math.round((y-198)/51);
             if(index>=0&&index<4)swap(index);
           }else if(y>=390)certify();
         },
         update(dt){
           const s=api.state;if(s.ended)return;
-          s.elapsed+=Math.max(0,Math.min(.25,Number(dt)||0));
+          s.elapsed+=Math.max(0,Number(dt)||0);
           s.remaining=Math.max(0,105-s.elapsed);
           if(s.remaining<=0)finish(false,'The subsea maintenance window expired before the network was restored.');
         },

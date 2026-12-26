@@ -37,9 +37,9 @@ test('prevents overfilling the siding and ends after three bad moves',()=>{
   run(g,['send','send']);expect(g.result().won).toBe(false);expect(g.state.faults).toBe(3);
 });
 test('restart restores the first job and clears the siding and faults',()=>{
-  const g=boot();run(g,['shunt','send']);expect(g.state.faults).toBe(1);
+  const g=boot();run(g,['send','send','send']);expect(g.state.ended).toBe(true);
   g.game.action('restart');
-  expect(g.state.job).toBe(0);expect(g.state.inIndex).toBe(0);expect(g.state.siding).toEqual([]);
+  expect(g.state.ended).toBe(false);expect(g.state.job).toBe(0);expect(g.state.inIndex).toBe(0);expect(g.state.siding).toEqual([]);
   expect(g.state.out).toEqual([]);expect(g.state.faults).toBe(0);expect(g.state.score).toBe(0);
 });
 test('timeout ends an unfinished shunting shift',()=>{

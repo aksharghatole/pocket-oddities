@@ -1,0 +1,13 @@
+/* Pocket Tidal Dial — steer each ferry through the right tide window. */
+(()=>{'use strict';window.PocketOddities.register(
+ ['Pocket Tidal Dial','puzzle','🧭','Set a turning tide dial to guide five ferries through their safe channels.','Drag anywhere on the dial to aim its needle at the glowing tide mark, then lift to guide the ferry. Five safe crossings win; three wrong releases lose the harbor.'],api=>{
+  let s,dragging=false;const cx=180,cy=238,r=112,targets=[0,225,90,315,180],labels=['EAST','SOUTHWEST','NORTH','SOUTHEAST','WEST'];
+  const norm=a=>(a+360)%360;
+  function aim(x,y){s.angle=norm(Math.atan2(cy-y,x-cx)*180/Math.PI);}
+  function init(){s=api.state;s.score=0;s.crossing=0;s.misses=0;s.angle=0;s.ended=false;s.note='Drag the needle to the glowing tide mark.';dragging=false;}
+  function down(x,y){if(s.ended)return;const d=Math.hypot(x-cx,y-cy);if(d<38||d>r+24){dragging=false;s.note='Touch inside the compass ring to turn it.';return;}dragging=true;aim(x,y);}
+  function move(x,y){if(dragging&&!s.ended)aim(x,y);}
+  function up(){if(!dragging||s.ended){dragging=false;return;}dragging=false;const target=targets[s.crossing],delta=Math.abs(((s.angle-target+540)%360)-180);if(delta<=22.5){s.crossing++;api.addScore(15);api.beep(510+s.crossing*45);if(s.crossing===targets.length){api.finish(true,'Five ferries crossed on the safe tide. Harbor clear!');return;}s.note='Safe crossing! Next tide: '+labels[s.crossing]+'.';return;}s.misses++;s.note='The channel was too rough. Aim for '+labels[s.crossing]+'.';if(s.misses>=3)api.finish(false,'Three ferries missed the tide window. The harbor closes.');}
+  function point(angle,length){const a=angle*Math.PI/180;return[cx+Math.cos(a)*length,cy-Math.sin(a)*length];}
+  function draw(){if(!s)return;const a=api.art,{base,R,O,S,L,T}=a;base('#142633');R(0,0,360,450,'#142633');T('POCKET TIDAL DIAL',180,29,17,'#eaf1dd');T('FERRY '+Math.min(s.crossing+1,5)+' / 5   ·   MISSED '+s.misses+' / 3',180,54,10,'#98bdba');O(cx,cy,r,'#244553');O(cx,cy,r-8,'#183744');for(let i=0;i<8;i++){const p=point(i*45,r-12),q=point(i*45,r-22);L(p[0],p[1],q[0],q[1],'#73999a',3);}const target=point(targets[s.crossing]||0,r-34);O(target[0],target[1],13,'#f5c86a');O(target[0],target[1],5,'#fff2c5');const tip=point(s.angle,r-30);L(cx,cy,tip[0],tip[1],'#f2eee0',6);O(tip[0],tip[1],10,'#df8065');O(cx,cy,12,'#f2eee0');T(labels[s.crossing]||'HARBOR CLEAR',180,cy+r+25,12,'#e9c975');T('SAFE TIDES  '+s.crossing+' / 5',180,397,11,'#c6dbd0');R(52,414,256,10,'#344c57',5);R(52,414,256*s.crossing/5,10,'#80c7aa',5);T(s.note,180,444,9,'#f0e5cd');}
+  return{init,down,move,up,draw};});})();

@@ -1,0 +1,10 @@
+/* Fountain Tuner — balance four streams to fill each stone basin. */
+(()=>{'use strict';window.PocketOddities.register(
+['Fountain Tuner','puzzle','⛲','Set four fountain jets to fill each basin exactly without spilling a drop.','Tap a jet to raise its flow by one. Match the basin total shown at the top, then tap TEST. Flow wraps from 4 back to 0 if you overshoot. Balance all five basins before the spring runs dry.'],
+api=>{const{base,R,O,T}=api.art;const targets=[8,10,7,9,6];const centers=[62,141,219,298];
+function total(s){return s.flow.reduce((a,b)=>a+b,0);}
+function testBasin(){const s=api.state;if(total(s)===targets[s.level-1]){api.addScore(20);api.beep(600);if(s.level===targets.length){api.finish(true,'All five basins are flowing perfectly!');return;}s.level++;s.flow=[0,0,0,0];s.note='New basin. Set the streams, then test.';}else{s.spills++;s.note='Too much or too little water. '+(3-s.spills)+' tests left.';api.beep(170);if(s.spills>=3)api.finish(false,'The spring ran low before the basins balanced.');}}
+return{init(){const s=api.state;s.level=1;s.t=75;s.flow=[0,0,0,0];s.spills=0;s.note='Tap each jet to change its flow.';api.controls([]);},
+tap(x,y){const s=api.state;if(s.ended)return;if(y>=350){testBasin();return;}if(y>=150&&y<330){let i=centers.findIndex(c=>Math.abs(x-c)<34);if(i>=0){s.flow[i]=(s.flow[i]+1)%5;s.note='Combined flow: '+total(s)+' / '+targets[s.level-1];api.beep(300+s.flow[i]*55);}}},
+timeout(){if(!api.state.ended)api.finish(false,'The spring ran dry. Try balancing the streams sooner.');},
+draw(){const s=api.state;base('#142b35');T('FOUNTAIN TUNER',180,31,23,'#d9f4e8');T('BASIN '+s.level+'/5  ·  SPILLS '+s.spills+'/3',180,60,12,'#f2d294');R(35,82,290,48,'#284954',12);T('TARGET FLOW  '+targets[s.level-1],180,112,17,'#fff0c1');R(28,145,304,194,'#1c3d49',15);for(let i=0;i<4;i++){const x=centers[i],h=s.flow[i];R(x-24,274-h*22,48,61+h*22,'#345969',9);R(x-8,275-h*22,16,25+h*22,'#79d7d0',8);O(x,269-h*22,9,'#b8fff3');T('JET '+(i+1),x,325,10,'#d9f4e8');T(String(h),x,245-h*22,12,'#fff0c1');}R(95,364,170,54,'#986c45',13);T('TEST BASIN',180,398,15,'#fff0c1');T(s.note,180,440,11,'#ffffff');}};});})();

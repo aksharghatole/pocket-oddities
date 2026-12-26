@@ -1,0 +1,93 @@
+name: Test every Pocket Oddities game
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: '20 3 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: arcade-browser-tests-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  browser-shards:
+    name: Browser tests (${{ matrix.project }}, shard ${{ matrix.shard }}/3)
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [android-pixel, android-compact]
+        shard: [1, 2, 3]
+    env:
+      TEST_PROJECT: ${{ matrix.project }}
+      TEST_SHARD: ${{ matrix.shard }}/3
+      REPORT_ARTIFACT: pocket-oddities-game-test-report-${{ matrix.project }}-${{ matrix.shard }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Install Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify JavaScript and library structure
+        run: |
+          npm test
+          for file in games.js achievements.js sw.js game-packs/*.js; do node --check "$file"; done
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Exercise every game on Android-sized screens
+        run: npm run test:games -- --project "$TEST_PROJECT" --shard "$TEST_SHARD"
+      - name: Publish mobile test summary
+        if: always()
+        run: |
+          echo "## Pocket Oddities Android mobile-browser tests" >> "$GITHUB_STEP_SUMMARY"
+          echo "Profile: $TEST_PROJECT · Shard: $TEST_SHARD" >> "$GITHUB_STEP_SUMMARY"
+          if [ -f test-results/results.xml ]; then
+            python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import os
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+
+          report = ET.parse('test-results/results.xml').getroot()
+          fields = {
+              'Tests': 'tests',
+              'Failures': 'failures',
+              'Errors': 'errors',
+              'Skipped': 'skipped',
+              'Duration (seconds)': 'time',
+          }
+          print(' · '.join(f'{label}: **{report.get(key, "0")}**' for label, key in fields.items()))
+          if Path('playwright-report/index.html').is_file():
+              artifact = os.environ['REPORT_ARTIFACT']
+              print(f'\nDownload the `{artifact}` artifact and run `npx playwright show-report playwright-report` from its extracted directory.')
+          PY
+          else
+            echo "No browser test results were produced. Check the failed step in the job log." >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Save screenshots, traces, and HTML report
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ env.REPORT_ARTIFACT }}
+          path: |
+            playwright-report/
+            test-results/
+          if-no-files-found: warn
+          retention-days: 14
+
+  game-tests:
+    name: Arcade on Pixel 5 and compact Android
+    needs: browser-shards
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require all six browser shards to pass
+        env:
+          SHARD_RESULT: ${{ needs.browser-shards.result }}
+        run: test "$SHARD_RESULT" = success

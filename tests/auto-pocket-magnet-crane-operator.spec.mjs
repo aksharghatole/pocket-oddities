@@ -66,13 +66,6 @@ test('compact Android touchscreen can complete all three yards using real contro
   await page.getByRole('searchbox',{name:'Search games'}).fill('Pocket Magnet Crane Operator');
   await page.getByRole('button',{name:'Play Pocket Magnet Crane Operator',exact:true}).tap();
   const move=async(name)=>page.getByRole('button',{name,exact:true}).tap();
-  const route=async(x,y)=>{
-    const current=await page.locator('#arena').getAttribute('data-unused').catch(()=>null);
-    void current;
-    // Deterministic action routes are exercised through the visible directional touch controls.
-    for(let i=0;i<x;i++)await move('RIGHT');
-    for(let i=0;i<y;i++)await move('DOWN');
-  };
   const paths=[[[1,0],[3,1],[2,3]],[[0,2],[2,1],[3,3]],[[2,0],[0,1],[3,2]]];
   let pos=[0,0];
   for(const shift of paths){

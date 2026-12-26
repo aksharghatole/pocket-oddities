@@ -41,7 +41,7 @@ test('Firehouse Dispatch registers, completes all calls and awards 60 points',()
   expect(run.state.score).toBe(40);
   dispatch(run,'hazmat','north');
   expect(run.state.score).toBe(60);
-  expect(run.result.outcome?.won).toBe(true);
+  expect(run.outcome?.won).toBe(true);
 });
 test('Unsafe crew-route pairings count toward the three-strike limit',()=>{
   const run=createGame();run.game.init();
@@ -52,7 +52,7 @@ test('Unsafe crew-route pairings count toward the three-strike limit',()=>{
   expect(run.state.strikes).toBe(2);
   dispatch(run,'engine','north');
   expect(run.state.ended).toBe(true);
-  expect(run.result.outcome?.won).toBe(false);
+  expect(run.outcome?.won).toBe(false);
   expect(run.result.beeps).toHaveLength(3);
 });
 test('Changing the crew or route does not consume a mistake',()=>{
@@ -71,7 +71,7 @@ test('Timeout and restart restore a fresh shift',()=>{
   const run=createGame();run.game.init();
   dispatch(run,'engine','river');
   run.game.timeout();
-  expect(run.result.outcome?.won).toBe(false);
+  expect(run.outcome?.won).toBe(false);
   run.state.ended=false;run.state.score=0;run.game.init();
   expect(run.state.score).toBe(0);
   expect(run.state.round).toBe(0);

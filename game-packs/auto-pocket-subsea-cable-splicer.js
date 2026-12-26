@@ -4,7 +4,7 @@
   window.PocketOddities.register(
     ['Pocket Subsea Cable Splicer','puzzle','🪢','Repair a damaged subsea data cable by pairing each fiber with its matching shore-side connector before the service window closes.','Each tray has four colored fiber pairs. Tap two shore-side connectors to swap their positions until every color matches the left-hand reference. Press TEST SPLICE to certify the tray. Three failed tests end the repair shift.'],
     api => {
-      const {base,R,T,L}=api.art;
+      const {base,R,O,T,L}=api.art;
       const colors=['#ef6b63','#f0c85c','#55b7a5','#75a7e8'];
       const names=['CORAL','GOLD','MINT','BLUE'];
       const trays=[

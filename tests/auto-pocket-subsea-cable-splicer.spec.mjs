@@ -24,6 +24,7 @@ function solve(game,layout){
   }
   game.action('test');
 }
+test('draws the cable tray without runtime errors',()=>{ const r=boot(); expect(()=>r.game.draw()).not.toThrow(); });
 test('repairs all three fiber trays for a perfect score',()=>{
   const r=boot();
   for(const layout of layouts)solve(r.game,layout);

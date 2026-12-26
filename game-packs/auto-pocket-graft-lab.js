@@ -11,15 +11,11 @@
         {name:'THE CITRUS HOUSE',fruit:'Meyer lemon',root:'Trifoliate orange',key:'lemon-trifoliate',hint:'Pick the cold-hardy citrus rootstock.'}
       ];
       const choices=[
-        ['apple-m26','Honeycrisp × M.26','🍎'],
-        ['apple-quince','Honeycrisp × Quince','🍎'],
-        ['pear-quince','Conference × Quince A','🍐'],
-        ['pear-m26','Conference × M.26','🍐'],
-        ['lemon-trifoliate','Meyer lemon × Trifoliate','🍋'],
-        ['lemon-quince','Meyer lemon × Quince','🍋'],
-        ['apple-trifoliate','Honeycrisp × Trifoliate','🍎'],
-        ['pear-trifoliate','Conference × Trifoliate','🍐'],
-        ['lemon-m26','Meyer lemon × M.26','🍋']
+        ['apple-m26','Honeycrisp × M.26'],['apple-quince','Honeycrisp × Quince'],
+        ['pear-quince','Conference × Quince A'],['pear-m26','Conference × M.26'],
+        ['lemon-trifoliate','Meyer lemon × Trifoliate'],['lemon-quince','Meyer lemon × Quince'],
+        ['apple-trifoliate','Honeycrisp × Trifoliate'],['pear-trifoliate','Conference × Trifoliate'],
+        ['lemon-m26','Meyer lemon × M.26']
       ];
       const labels=choices.map(([key,label])=>[label,'graft-'+key,true]);
       function reset(){
@@ -28,35 +24,34 @@
         s.feedback='Choose the right graft for the nursery order.';
         s.ended=false;s.score=0;
       }
+      function finish(won,message){if(!api.state.ended)api.finish(won,message);}
       return {
         init(){reset();api.controls([...labels,['RESTART ORCHARD','restart',true]]);},
         action(name){
           const s=api.state;
-          if(s.ended)return;
           if(name==='restart'){reset();return;}
-          if(!name.startsWith('graft-'))return;
+          if(s.ended||!name.startsWith('graft-'))return;
           const selected=name.slice(6),order=rounds[s.round];
           if(!order)return;
           if(selected===order.key){
             s.feedback='Successful graft! '+order.fruit+' is thriving.';
             api.addScore(20);
             s.round++;
-            if(s.round===rounds.length){
-              s.ended=true;api.finish(true,'Three compatible grafts. Your orchard is flourishing!');return;
-            }
+            if(s.round===rounds.length){finish(true,'Three compatible grafts. Your orchard is flourishing!');return;}
           }else{
             s.mistakes++;
             s.feedback='That pairing is incompatible. Check the nursery order.';
             api.beep(180);
-            if(s.mistakes>=3){s.ended=true;api.finish(false,'Three failed grafts. Review rootstock compatibility and try again.');}
+            if(s.mistakes>=3)finish(false,'Three failed grafts. Review rootstock compatibility and try again.');
           }
         },
         update(dt){
           const s=api.state;
           if(s.ended)return;
-          s.elapsed+=dt;s.remaining=Math.max(0,100-s.elapsed);s.t=s.remaining;
-          if(s.remaining<=0){s.ended=true;api.finish(false,'The nursery shift ended before all grafts were completed.');}
+          s.elapsed+=Math.max(0,Number(dt)||0);s.remaining=Math.max(0,100-s.elapsed);s.t=s.remaining;
+          if(s.remaining<=0)finish(false,'The nursery shift ended before all grafts were completed.');
         },
+        timeout(){finish(false,'The nursery shift ended before all grafts were completed.');},
         draw(){
           const s=api.state,order=rounds[Math.min(s.round,2)];
           base('#142b25');

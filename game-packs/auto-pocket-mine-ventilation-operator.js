@@ -109,7 +109,7 @@
         },
         update(dt) {
           if (!s || s.ended) return;
-          s.elapsed += Math.max(0, Math.min(1, Number(dt) || 0));
+          s.elapsed += Math.max(0, Number(dt) || 0);
           s.remaining = Math.max(0, 105 - s.elapsed);
           if (s.remaining <= 0) finish(false, 'The ventilation inspection window expired.');
         },

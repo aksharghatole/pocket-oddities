@@ -17,27 +17,40 @@ async function tapTip(page,index) {
   await page.touchscreen.tap(box.x+box.width*x/360,box.y+box.height*y/450);
 }
 
-test('three bonsai silhouettes can be shaped with real compact Android taps',async({page})=>{
-  const errors=[];page.on('pageerror',e=>errors.push(e.message));
-  await page.setViewportSize({width:320,height:720});
-  await play(page);
+async function completeAll(page) {
   for(let tree=0;tree<3;tree++){
     for(const index of cuts[tree]) await tapTip(page,index);
     await page.getByRole('button',{name:'CHECK SHAPE'}).tap();
   }
+}
+
+test('three bonsai silhouettes can be shaped with real compact Android taps',async({page})=>{
+  const errors=[];page.on('pageerror',e=>errors.push(e.message));
+  await page.setViewportSize({width:320,height:720});
+  await play(page);
+  await completeAll(page);
   await expect(page.locator('#game-overlay')).toBeVisible();
   await expect(page.locator('#game-overlay')).toContainText('All three bonsai');
   expect(errors).toEqual([]);
 });
 
-test('three wrong silhouettes end the workshop and restart restores the first tree',async({page})=>{
+test('reset cuts and restart restore a clean first tree',async({page})=>{
+  await page.setViewportSize({width:320,height:720});
+  await play(page);
+  await tapTip(page,0);
+  await page.getByRole('button',{name:'RESET CUTS'}).tap();
+  await tapTip(page,1);
+  await page.getByRole('button',{name:'RESTART WORKSHOP'}).tap();
+  await completeAll(page);
+  await expect(page.locator('#game-overlay')).toContainText('All three bonsai');
+});
+
+test('three wrong silhouettes end the workshop',async({page})=>{
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.setViewportSize({width:320,height:720});
   await play(page);
   for(let i=0;i<3;i++) await page.getByRole('button',{name:'CHECK SHAPE'}).tap();
   await expect(page.locator('#game-overlay')).toBeVisible();
-  await page.getByRole('button',{name:'RESTART'}).tap();
-  await expect(page.locator('#game-overlay')).toBeHidden();
-  await expect(page.locator('#game-title')).toHaveText('Pocket Bonsai Shaper');
+  await expect(page.locator('#game-overlay')).toContainText('Three incorrect silhouettes');
   expect(errors).toEqual([]);
 });

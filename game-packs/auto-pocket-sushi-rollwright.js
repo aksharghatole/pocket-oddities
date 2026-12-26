@@ -23,7 +23,7 @@
       function finish(won,message){if(!api.state.ended)api.finish(won,message);}
       function serve(){
         const s=api.state;if(s.ended)return;
-        if(s.x<145||s.x>215){s.note='Wait until a plate reaches the highlighted serving window.';return;}
+        if(s.x<130||s.x>230){s.note='Wait until a plate reaches the highlighted serving window.';return;}
         const order=orders[s.order],plate=order.queue[s.plateIndex];
         if(plate===order.target){
           api.addScore(20);api.beep(650+s.order*70);s.order++;
@@ -40,7 +40,7 @@
         action,
         tap(x,y){
           const s=api.state;
-          if(s.ended||y<190||y>325||Math.abs(x-s.x)>38)return;
+          if(s.ended||y<190||y>325||Math.abs(x-s.x)>60)return;
           serve();
         },
         update(dt){

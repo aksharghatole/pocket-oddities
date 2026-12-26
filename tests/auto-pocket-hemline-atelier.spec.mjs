@@ -70,7 +70,7 @@ test('restart restores the first order, score, mistakes and timer', () => {
 });
 test('timer ends the shift at 110 seconds', () => {
   const r = setup();
-  r.game.update(110);
+  for (let i = 0; i < 440; i++) r.game.update(0.25);
   expect(r.api.result.won).toBe(false);
   expect(r.state.remaining).toBe(0);
 });

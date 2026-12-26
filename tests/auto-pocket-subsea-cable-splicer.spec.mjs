@@ -18,8 +18,8 @@ function solve(game,layout){
   for(let i=0;i<4;i++){
     if(current[i]===i)continue;
     const j=current.indexOf(i,i+1);
-    game.tap(50+i*79,280);
-    game.tap(50+j*79,280);
+    game.action('connector-'+i);
+    game.action('connector-'+j);
     [current[i],current[j]]=[current[j],current[i]];
   }
   game.action('test');
@@ -36,11 +36,11 @@ test('three mismatched splice tests end the shift',()=>{
   expect(r.result().won).toBe(false);
 });
 test('swapping the same connector clears the selection',()=>{
-  const r=boot();r.game.tap(50,280);r.game.tap(50,280);
+  const r=boot();r.game.action('connector-0');r.game.action('connector-0');
   expect(r.state.selected).toBe(-1);
 });
 test('restart restores the first damaged tray and timer',()=>{
-  const r=boot();r.game.tap(50,280);r.game.action('test');r.game.action('restart');
+  const r=boot();r.game.action('connector-0');r.game.action('test');r.game.action('restart');
   expect(r.state.tray).toBe(0);expect(r.state.errors).toBe(0);expect(r.state.remaining).toBe(105);
 });
 test('timeout ends an unfinished repair',()=>{
@@ -50,14 +50,14 @@ test('Android touchscreen completes all three trays',async({page})=>{
   await page.goto('/');
   await page.getByRole('searchbox',{name:'Search games'}).fill('Pocket Subsea Cable Splicer');
   await page.getByRole('button',{name:'Play Pocket Subsea Cable Splicer',exact:true}).tap();
-  const canvas=page.locator('#arena');
+  const connector=async(index)=>page.getByRole('button',{name:'CONNECTOR '+(index+1),exact:true}).tap();
   for(const layout of layouts){
     const current=layout.slice();
     for(let i=0;i<4;i++){
       if(current[i]===i)continue;
       const j=current.indexOf(i,i+1);
-      await canvas.tap({position:{x:50+i*79,y:280}});
-      await canvas.tap({position:{x:50+j*79,y:280}});
+      await connector(i);
+      await connector(j);
       [current[i],current[j]]=[current[j],current[i]];
     }
     await page.getByRole('button',{name:'TEST SPLICE',exact:true}).tap();

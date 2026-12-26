@@ -28,7 +28,7 @@ test('registers a drone navigation game with five touch controls',()=>{
 });
 test('delivers all three survey tags with a 60 point score',()=>{
   const g=boot();
-  for(let i=0;i<3;i++)completeMission(g);
+  for(let i=0;i<3;i++)completeMission(g.game);
   expect(g.result().won).toBe(true);
   expect(g.state.score).toBe(60);
   expect(g.state.round).toBe(3);

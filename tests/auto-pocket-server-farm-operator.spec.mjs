@@ -20,7 +20,7 @@ async function start(page){
   await page.goto('/');
   await page.getByRole('searchbox',{name:'Search games'}).fill('Pocket Server Farm Operator');
   await page.getByRole('button',{name:'Play Pocket Server Farm Operator',exact:true}).tap();
-  await expect(page.locator('#game-title')).toHaveText('Server Farm Operator');
+  await expect(page.locator('#game-title')).toHaveText('Pocket Server Farm Operator');
 }
 
 test('registers three server choices and a restart action',()=>{

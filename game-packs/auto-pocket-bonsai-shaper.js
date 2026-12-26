@@ -31,7 +31,7 @@
         api.controls([
           ['CHECK SHAPE', 'check', true],
           ['RESET CUTS', 'clear', false],
-          ['RESTART', 'restart', false]
+          ['RESTART WORKSHOP', 'restart', false]
         ]);
       }
 

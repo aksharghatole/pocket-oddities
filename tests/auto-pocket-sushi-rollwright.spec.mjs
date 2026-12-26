@@ -65,8 +65,9 @@ test('compact Android touchscreen serves three moving plates by tapping the conv
   const arena=page.locator('#arena');
   const tapWindow=async(waitMs)=>{
     await page.waitForTimeout(waitMs);
-    const box=await arena.boundingBox();
-    await arena.tap({position:{x:180*box.width/360,y:255*box.height/450}});
+    const canvas=page.locator('canvas').last();
+    const box=await canvas.boundingBox();
+    await page.touchscreen.tap(box.x+box.width*180/360,box.y+box.height*255/450);
   };
   await tapWindow(6500);
   await tapWindow(9150);

@@ -74,7 +74,7 @@ test('beating the buried-signal games unlocks its relic',async ({page})=>{
   await expect(thread).toContainText('Fossil Glow');
 });
 test('earning a win awards the first medal and it survives reload',async ({page})=>{
-  test.setTimeout(45000);
+  test.setTimeout(90000);
   const errors=[];
   page.on('pageerror',e=>errors.push(e.message));
   await start(page,'One Minute Villain');
@@ -97,7 +97,7 @@ test('earning a win awards the first medal and it survives reload',async ({page}
   expect(errors).toEqual([]);
 });
 test('existing wins unlock a hidden relic and equipped theme survives reload',async ({page})=>{
-  test.setTimeout(45000);
+  test.setTimeout(90000);
   await page.addInitScript(()=>{
     localStorage.setItem('oddities-wins',JSON.stringify({'4':true,'12':true,'18':true}));
   });

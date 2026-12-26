@@ -41,7 +41,7 @@
       }
       function strike(lane){
         if(!s||s.ended||!s.awaiting)return;
-        if(s.phase<.55||s.phase>.94){miss('Mistimed! Hit while the ball is inside the bright return window.');return;}
+        if(s.phase<.45||s.phase>.98){miss('Mistimed! Hit while the ball is inside the bright return window.');return;}
         if(lane===guard()){miss('The opponent covered '+lanes[lane]+'. Aim for an open lane.');return;}
         s.hits++;s.clean++;api.addScore(6);api.beep(520+s.hits*18);
         s.note='Clean return to '+lanes[lane]+'. '+s.clean+'/3 in this rally.';
@@ -71,9 +71,9 @@
         const bx=180+Math.sin(s.phase*Math.PI)*45,by=122+s.phase*176;
         a.L(180,132,bx,by,'#f5d88b',2);a.O(bx,by,9,'#fff4c8');a.O(bx-2,by-2,3,'#ffffff');
         a.R(42,355,276,12,'#355761',5);
-        a.R(42+276*.55,355,276*.39,12,'#6ad8b0',5);
+        a.R(42+276*.45,355,276*.53,12,'#6ad8b0',5);
         a.O(42+276*Math.min(1,s.phase),361,7,'#f5d88b');
-        a.T(s.phase>=.55&&s.phase<=.94?'RETURN NOW':'WAIT FOR THE BRIGHT WINDOW',180,389,11,s.phase>=.55&&s.phase<=.94?'#8ff0c7':'#f5d88b');
+        a.T(s.phase>=.45&&s.phase<=.98?'RETURN NOW':'WAIT FOR THE BRIGHT WINDOW',180,389,11,s.phase>=.55&&s.phase<=.94?'#8ff0c7':'#f5d88b');
         a.T('BALL '+(s.ball+1)+'/3  ·  CLEAN '+s.clean+'/3',180,414,10,'#d8e9df');
         a.T(s.note,180,439,8,'#f4ead3');
       }

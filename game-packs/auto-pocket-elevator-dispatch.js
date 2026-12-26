@@ -40,9 +40,9 @@
         if(s.ended||index<0||index>=s.cars.length||s.call>=requests.length)return;
         const request=requests[s.call],chosen=s.cars[index],options=eligible(s.cars,request),best=bestChoice(s.cars,request);
         if(chosen.capacity<request.riders) {
-          s.faults++;s.note=chosen.name+' holds '+chosen.capacity+' riders; this group has '+request.riders+'.';
+          s.faults++;s.note=chosen.name+' holds '+chosen.capacity+' riders; this group has '+request.riders+'.';api.beep(155);
         } else if(index!==best.index) {
-          s.faults++;s.note=chosen.name+' is not the closest eligible lift. '+best.car.name+' is '+best.eta+' floor(s) away.';
+          s.faults++;s.note=chosen.name+' is not the closest eligible lift. '+best.car.name+' is '+best.eta+' floor(s) away.';api.beep(155);
         } else {
           chosen.floor=request.to;
           s.call++;
@@ -55,7 +55,6 @@
           }
         }
         if(s.faults>=3)finish(false,'Three incorrect elevator assignments. The building manager has stopped dispatch.');
-        else api.beep(155);
       }
       function action(name) {
         if(name==='restart'){reset(api.state);return;}

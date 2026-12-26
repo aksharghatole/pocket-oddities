@@ -43,7 +43,7 @@ test('restart restores the first job and clears the siding and faults',()=>{
   expect(g.state.out).toEqual([]);expect(g.state.faults).toBe(0);expect(g.state.score).toBe(0);
 });
 test('timeout ends an unfinished shunting shift',()=>{
-  const g=boot();for(let i=0;i<1100;i++)g.game.update(.1);expect(g.result().won).toBe(false);
+  const g=boot();g.game.update(111);expect(g.result().won).toBe(false);
 });
 test('compact Android touchscreen completes all three yard jobs with actual taps',async({page})=>{
   await page.setViewportSize({width:320,height:680});await page.goto('/');

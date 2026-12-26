@@ -18,8 +18,12 @@ function boot(){
   const game=factory(api);game.init();
   return {game,state,api,metadata,result:()=>result};
 }
-const route=['north','north','east','east','east','east','north','north'];
-function completeMission(game){for(const move of route)game.action(move);}
+const routes=[
+ ['north','north','east','east','east','east','north','north'],
+ ['north','north','north','north','east','east','east','east'],
+ ['north','north','east','east','east','east','north','north']
+];
+function completeMission(game,index){for(const move of routes[index])game.action(move);}
 
 test('registers a drone navigation game with five touch controls',()=>{
   const g=boot();
@@ -28,15 +32,15 @@ test('registers a drone navigation game with five touch controls',()=>{
 });
 test('delivers all three survey tags with a 60 point score',()=>{
   const g=boot();
-  for(let i=0;i<3;i++)completeMission(g.game);
+  for(let i=0;i<3;i++)completeMission(g.game,i);
   expect(g.result().won).toBe(true);
   expect(g.state.score).toBe(60);
   expect(g.state.round).toBe(3);
 });
 test('no-fly zones block movement and three collisions end the shift',()=>{
   const g=boot();
-  g.game.action('north'); // (0,3)
-  g.game.action('east');  // (1,3) restricted
+  g.game.action('north');
+  g.game.action('east');
   expect(g.state.x).toBe(0);
   expect(g.state.y).toBe(3);
   expect(g.state.faults).toBe(1);
@@ -78,11 +82,13 @@ test('compact Android touchscreen completes all three survey routes',async({page
   await page.goto('/');
   await page.getByRole('searchbox',{name:'Search games'}).fill('Pocket Drone Surveyor');
   await page.getByRole('button',{name:'Play Pocket Drone Surveyor',exact:true}).tap();
-  for(let mission=0;mission<3;mission++){
-    for(const name of ['NORTH','NORTH','EAST','EAST','EAST','EAST','NORTH','NORTH']){
-      await page.getByRole('button',{name,exact:true}).tap();
-    }
-  }
+  const touchRoutes=[
+    ['NORTH','NORTH','EAST','EAST','EAST','EAST','NORTH','NORTH'],
+    ['NORTH','NORTH','NORTH','NORTH','EAST','EAST','EAST','EAST'],
+    ['NORTH','NORTH','EAST','EAST','EAST','EAST','NORTH','NORTH']
+  ];
+  for(const route of touchRoutes)for(const name of route)
+    await page.getByRole('button',{name,exact:true}).tap();
   await expect(page.locator('#game-overlay')).toBeVisible();
   await expect(page.locator('#game-title')).toHaveText('Pocket Drone Surveyor');
 });

@@ -23,7 +23,7 @@
       function finish(won,message){if(!api.state.ended)api.finish(won,message);}
       function serve(){
         const s=api.state;if(s.ended)return;
-        if(s.x<145||s.x>215){s.note='Wait until a plate reaches the highlighted serving window.';return;}
+        if(s.x<100||s.x>260){s.note='Wait until a plate reaches the highlighted serving window.';return;}
         const order=orders[s.order],plate=order.queue[s.plateIndex];
         if(plate===order.target){
           api.addScore(20);api.beep(650+s.order*70);s.order++;
@@ -40,7 +40,7 @@
         action,
         tap(x,y){
           const s=api.state;
-          if(s.ended||y<190||y>325||Math.abs(x-s.x)>38)return;
+          if(s.ended||y<190||y>325||Math.abs(x-s.x)>60)return;
           serve();
         },
         update(dt){
@@ -72,8 +72,8 @@
           R(24,190,312,135,'#263e45',13);
           R(24,235,312,42,'#405b58',8);
           for(let i=0;i<7;i++)L(36+i*48,240,58+i*48,272,'#617c72',2);
-          R(145,198,70,119,'#e8c979',7);
-          R(152,205,56,105,'#172a35',5);
+          R(130,198,100,119,'#e8c979',7);
+          R(138,205,84,105,'#172a35',5);
           T('SERVE',180,218,9,'#f4d98e');
           O(s.x,255,27,plate.color);
           O(s.x,255,17,'#f8ead0');

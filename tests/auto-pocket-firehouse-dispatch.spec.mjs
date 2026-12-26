@@ -53,7 +53,7 @@ test('Unsafe crew-route pairings count toward the three-strike limit',()=>{
   dispatch(run,'engine','north');
   expect(run.state.ended).toBe(true);
   expect(run.outcome?.won).toBe(false);
-  expect(run.result.beeps).toHaveLength(3);
+  expect(run.beeps).toHaveLength(3);
 });
 test('Changing the crew or route does not consume a mistake',()=>{
   const run=createGame();run.game.init();

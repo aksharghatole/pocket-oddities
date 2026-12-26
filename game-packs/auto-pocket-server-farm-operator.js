@@ -33,9 +33,10 @@
     ],
     api => {
       const a = api.art;
-      const s = api.state;
+      let s;
 
       function reset() {
+        s = api.state;
         s.score = 0;
         s.job = 0;
         s.faults = 0;
@@ -102,6 +103,7 @@
           if (!s.ended) api.finish(false, 'The processing window closed before all twelve workloads were placed.');
         },
         draw() {
+          if (!s) return;
           a.base('#142331');
           a.R(0, 0, 360, 450, '#142331');
           a.T('SERVER FARM OPERATOR', 180, 29, 18, '#f1e8d0');

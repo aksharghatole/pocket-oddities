@@ -41,6 +41,6 @@ test('compact Android touchscreen completes all three battery packs',async({page
   await page.getByRole('button',{name:'2S · 4 Ah'}).tap();await page.getByRole('button',{name:'CHECK PACK'}).tap();
   await page.getByRole('button',{name:'4S · 2 Ah'}).tap();await page.getByRole('button',{name:'CHECK PACK'}).tap();
   await page.getByRole('button',{name:'1S · 8 Ah'}).tap();await page.getByRole('button',{name:'CHECK PACK'}).tap();
-  await expect(page.locator('#game-over')).toBeVisible();
+  await expect(page.locator('#game-overlay')).toBeVisible();
   await expect(page.locator('#game-title')).toHaveText('Pocket Battery Bench');
 });

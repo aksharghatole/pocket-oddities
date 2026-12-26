@@ -59,21 +59,13 @@ test('compact Android touchscreen signals all ships using real control taps',asy
   await page.getByRole('searchbox',{name:'Search games'}).fill('Pocket Lighthouse Keeper');
   await page.getByRole('button',{name:'Play Pocket Lighthouse Keeper',exact:true}).tap();
   const tap=async(name)=>page.getByRole('button',{name,exact:true}).tap();
-  for(const harbor of ships)for(const bearing of harbor){
-    let angle=0;
-    // The beacon angle is shown on the status line; rotate clockwise to the required compass point.
-    const labels=['NORTH','EAST','SOUTH','WEST'];
-    const status=page.locator('#arena');
-    void status;void labels;
-    // Reset-to-north after each harbor; use a bounded clockwise route for each vessel.
-    // Current direction is maintained in this deterministic interaction sequence.
-    if(bearing===0){await tap('ROTATE LEFT');await tap('ROTATE LEFT');}
-    else if(bearing===1){await tap('ROTATE RIGHT');}
-    else if(bearing===2){await tap('ROTATE RIGHT');await tap('ROTATE RIGHT');}
-    else if(bearing===3){await tap('ROTATE LEFT');}
-    await tap('FLASH BEACON');
-    // After a completed harbor the game resets the beam to north.
-    // Within a harbor the beam keeps its bearing, so the next route below is adjusted by the test's tracked state.
+  let angle=0;
+  for(const harbor of ships){
+    for(const bearing of harbor){
+      while(angle!==bearing){await tap('ROTATE RIGHT');angle=(angle+1)%4;}
+      await tap('FLASH BEACON');
+    }
+    angle=0;
   }
   await expect(page.locator('#score')).toHaveText('60');
   await expect(page.locator('#game-overlay')).toContainText('All nine ships');

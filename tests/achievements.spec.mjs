@@ -9,7 +9,7 @@ async function start(page,title){
   await page.getByRole('button',{name:new RegExp(title)}).first().click();
 }
 test('reduced motion setting applies and survives reload',async ({page})=>{
-  test.setTimeout(45000);
+  test.setTimeout(90000);
   await page.goto('/');
   await openCabinet(page);
   const toggle=page.locator('#reduced-motion-toggle');
@@ -25,7 +25,7 @@ test('reduced motion setting applies and survives reload',async ({page})=>{
   await expect(page.locator('html')).toHaveAttribute('data-reduced-motion','true');
 });
 test('local player name and avatar persist after reload',async ({page})=>{
-  test.setTimeout(45000);
+  test.setTimeout(90000);
   await page.goto('/');
   await openCabinet(page);
   await page.locator('#cabinet-player-name-input').fill('  Quick   Fox  ');

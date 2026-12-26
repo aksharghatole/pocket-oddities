@@ -12,7 +12,7 @@
       ];
       const capacity=3;
       function reset(s){
-        s.job=0;s.inIndex=0;s.siding=[];s.out=[];s.faults=0;s.timer=110;
+        s.score=0;s.job=0;s.inIndex=0;s.siding=[];s.out=[];s.faults=0;s.timer=110;
         s.note='Choose a shunt, direct send, or siding release.';s.ended=false;s.t=110;
       }
       function fault(s,message){
@@ -27,8 +27,7 @@
         s.note='Consist dispatched. Next board: '+jobs[s.job].name+'.';
       }
       function act(name){
-        const s=api.state;if(s.ended)return;
-        if(name==='restart'){reset(s);return;}
+        const s=api.state;if(name==='restart'){reset(s);return;}if(s.ended)return;
         const job=jobs[s.job];
         if(!job)return;
         if(name==='shunt'){

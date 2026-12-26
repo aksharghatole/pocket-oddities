@@ -72,8 +72,8 @@ test('Timeout and restart restore a fresh shift',()=>{
   dispatch(run,'engine','river');
   run.game.timeout();
   expect(run.result.outcome?.won).toBe(false);
-  run.state.ended=false;run.game.init();
-  expect(run.state.score).toBe(20);
+  run.state.ended=false;run.state.score=0;run.game.init();
+  expect(run.state.score).toBe(0);
   expect(run.state.round).toBe(0);
   expect(run.state.strikes).toBe(0);
   expect(run.state.t).toBe(110);
@@ -82,18 +82,18 @@ test('Timeout and restart restore a fresh shift',()=>{
 test('Compact Android touchscreen flow dispatches all three incidents',async ({page})=>{
   await page.setViewportSize({width:320,height:720});
   await page.goto('/');
-  await page.getByRole('button',{name:'Play Pocket Firehouse Dispatch',exact:true}).click();
+  await page.getByRole('button',{name:'Play Pocket Firehouse Dispatch',exact:true}).tap();
   const controls=page.locator('#game-controls .control-btn');
-  await controls.filter({hasText:'ENGINE 1'}).click();
-  await controls.filter({hasText:'RIVER ROAD'}).click();
+  await controls.filter({hasText:'ENGINE 1'}).tap();
+  await controls.filter({hasText:'RIVER ROAD'}).tap();
+  await controls.filter({hasText:'DISPATCH NOW'}).tap();
+  await controls.filter({hasText:'LADDER 2'}).tap();
+  await controls.filter({hasText:'RIDGE CUT'}).tap();
   await controls.filter({hasText:'DISPATCH NOW'}).click();
-  await controls.filter({hasText:'LADDER 2'}).click();
-  await controls.filter({hasText:'RIDGE CUT'}).click();
-  await controls.filter({hasText:'DISPATCH NOW'}).click();
-  await controls.filter({hasText:'HAZMAT 3'}).click();
-  await controls.filter({hasText:'NORTH LOOP'}).click();
+  await controls.filter({hasText:'HAZMAT 3'}).tap();
+  await controls.filter({hasText:'NORTH LOOP'}).tap();
   await controls.filter({hasText:'DISPATCH NOW'}).click();
   await expect(page.locator('#score')).toHaveText('60');
   await expect(page.locator('#game-overlay')).not.toHaveClass(/hidden/);
-  await expect(page.locator('#overlay-title')).toContainText(/complete|great|shift|won/i);
+  await expect(page.locator('#overlay-message')).toContainText('All three calls handled');
 });

@@ -53,7 +53,7 @@
         init(){reset(api.state);api.controls([['SHUNT NEXT','shunt',true],['SEND NEXT','send',true],['RELEASE SIDING','release',true],['RESTART','restart']]);},
         action:act,
         tap(x,y){if(y>280&&y<440){if(x<120)act('shunt');else if(x<240)act('send');else act('release');}},
-        update(dt){const s=api.state;if(s.ended)return;s.timer=Math.max(0,s.timer-Math.max(0,Math.min(.1,Number(dt)||0)));if(s.timer<=0)api.finish(false,'The freight window closed before the consists were dispatched.');},
+        update(dt){const s=api.state;if(s.ended)return;s.timer=Math.max(0,s.timer-Math.max(0,Number(dt)||0));if(s.timer<=0)api.finish(false,'The freight window closed before the consists were dispatched.');},
         timeout(){const s=api.state;if(!s.ended)api.finish(false,'The freight window closed before the consists were dispatched.');},
         draw(){
           const s=api.state,job=jobs[Math.min(s.job,2)];

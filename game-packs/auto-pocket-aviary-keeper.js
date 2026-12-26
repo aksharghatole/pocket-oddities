@@ -13,7 +13,7 @@ const perches=[
 {name:'DARK CANOPY',detail:'SHADE · HIGH',color:'#718d7c'},
 {name:'SUNNY LOW',detail:'SUN · LOW',color:'#d9b86c'},
 {name:'RIVER EDGE',detail:'WATER · LOW',color:'#67aeb6'},
-{name:'OPEN HIGH',detail:'SUN · HIGH',color:'#d9a36c'},
+{name:'OPEN HIGH',detail:'OPEN · HIGH',color:'#d9a36c'},
 {name:'QUIET LOW',detail:'SHADE · LOW',color:'#9a8eae'},
 {name:'SUNNY HIGH',detail:'SUN · HIGH',color:'#d5c77b'}
 ];

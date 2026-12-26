@@ -62,12 +62,10 @@ test('compact Android touchscreen serves three moving plates with the accessible
   await page.goto('/');
   await page.getByRole('searchbox',{name:'Search games'}).fill('Pocket Sushi Belt Chef');
   await page.getByRole('button',{name:'Play Pocket Sushi Belt Chef',exact:true}).tap();
-  const arena=page.locator('#arena');
+  const serve=page.getByRole('button',{name:'SERVE PLATE',exact:true});
   const tapWindow=async(waitMs)=>{
     await page.waitForTimeout(waitMs);
-    const canvas=page.locator('canvas').last();
-    const box=await canvas.boundingBox();
-    await page.touchscreen.tap(box.x+box.width*180/360,box.y+box.height*255/450);
+    await serve.tap();
   };
   await tapWindow(6500);
   await tapWindow(9150);

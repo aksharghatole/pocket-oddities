@@ -10,8 +10,6 @@
         {name:'RESCUE BEACON',series:4,voltage:'6.0 V',capacity:'2 Ah',hint:'High voltage, one string.'},
         {name:'GARDEN LOGGER',series:1,voltage:'1.5 V',capacity:'8 Ah',hint:'Low voltage, maximum runtime.'}
       ];
-      const choices=[1,2,4];
-      const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
       function reset(s){
         Object.assign(s,{round:0,series:1,errors:0,elapsed:0,remaining:105,score:0,ended:false,note:'Choose a wiring layout for the field sensor.'});
       }

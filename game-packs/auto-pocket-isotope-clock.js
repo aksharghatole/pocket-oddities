@@ -55,9 +55,9 @@
           T(sample.clue,180,148,10,'#c5dbdf');
           T('PARENT ISOTOPE REMAINING',180,184,11,'#b7d5d8');
           R(62,201,236,27,'#13232c',8);
-          const fraction=Math.pow(0.5,s.halfLives);
+          const fraction=Number.parseFloat(sample.remaining)/100;
           R(65,204,230*fraction,21,'#79c9a7',6);
-          T((fraction*100).toFixed(1)+'%',180,250,24,'#ffffff');
+          T(sample.remaining,180,250,24,'#ffffff');
           T('ELAPSED HALF-LIVES',180,284,11,'#b7d5d8');
           T(String(s.halfLives)+'',180,316,27,'#f0d58f');
           R(34,354,292,44,'#203944',8);

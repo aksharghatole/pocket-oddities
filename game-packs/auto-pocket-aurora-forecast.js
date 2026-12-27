@@ -54,7 +54,6 @@
             s.note = 'Clear skies! ' + round.stations[choice].name + ' wins this forecast.';
             s.round++;
             if (s.round === rounds.length) {
-              s.ended = true;
               api.finish(true, 'Three clear-sky forecasts. The aurora watch was a success!');
               return;
             }
@@ -63,7 +62,6 @@
             s.misses++;
             s.note = round.stations[choice].name + ' is not the best view. Check latitude and cloud cover.';
             if (s.misses >= 3) {
-              s.ended = true;
               api.finish(false, 'Too many cloudy forecasts. The aurora faded before the watch was ready.');
             }
           }

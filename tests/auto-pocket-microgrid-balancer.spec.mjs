@@ -30,7 +30,7 @@ test('rejects demand below minimum and above generation budget',()=>{
   choose(g,[0,1,3]);expect(g.state.misses).toBe(2);
 });
 test('three failed dispatches end the shift',()=>{
-  const g=setup();for(let i=0;i<3;i++)choose(g,[1,2]);
+  const g=setup();for(let i=0;i<3;i++){g.game.action('clear');g.game.action('dispatch');}
   expect(g.state.misses).toBe(3);expect(g.outcome()?.won).toBe(false);
 });
 test('required loads cannot be switched off and clear removes optional loads',()=>{
@@ -49,13 +49,13 @@ test('320px Android touchscreen balances all three island grids',async({page})=>
   await page.setViewportSize({width:320,height:700});await page.goto('/');
   await page.getByRole('searchbox').fill('Pocket Microgrid Balancer');
   await page.getByRole('button',{name:'Play Pocket Microgrid Balancer',exact:true}).tap();
-  const labels=[
-    ['CLINIC · 5 kW','WATER PUMP · 4 kW','HOMES · 3 kW'],
-    ['HOSPITAL · 6 kW','COOLING CENTRE · 5 kW','STREETLIGHTS · 2 kW'],
-    ['RADIO BEACON · 3 kW','EMERGENCY LIGHTS · 2 kW','WATER PUMP · 3 kW','HOMES · 2 kW']
+  const optionalLoads=[
+    ['WATER PUMP · 4 kW','HOMES · 3 kW'],
+    ['STREETLIGHTS · 2 kW'],
+    ['WATER PUMP · 3 kW','HOMES · 2 kW']
   ];
-  for(const round of labels){
-    for(const label of round.slice(round.length===3?1:2))await page.getByRole('button',{name:label,exact:true}).tap();
+  for(const loads of optionalLoads){
+    for(const label of loads)await page.getByRole('button',{name:label,exact:true}).tap();
     await page.getByRole('button',{name:'DISPATCH POWER',exact:true}).tap();
   }
   await expect(page.locator('#score')).toHaveText('60');

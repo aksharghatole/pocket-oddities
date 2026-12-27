@@ -71,13 +71,13 @@
         T(s.drops+' DROPS',180,326,14,'#ffffff');
         R(42,342,276,42,'#10202c',10);
         T('CURRENT pH  '+value.toFixed(2),180,369,17,endpoint?'#9ef0b2':value<6.8?'#9bd8ff':'#ffb08e');
-        R(42,392,276,18,'#344d5c',8);
-        R(44,394,272*(value/14),14,indicator,6);
-        T('0 acidic',82,426,9,'#c9e7ed');
-        T('7 neutral',180,426,9,'#c9e7ed');
-        T('14 alkaline',278,426,9,'#c9e7ed');
-        T('MISSES '+s.misses+'/3  ·  '+Math.ceil(s.remaining)+'s',180,447,10,'#ffffff');
-        T(s.note,180,461,9,'#dcecf0');
+        R(42,368,276,18,'#344d5c',8);
+        R(44,370,272*(value/14),14,indicator,6);
+        T('0 acidic',82,402,9,'#c9e7ed');
+        T('7 neutral',180,402,9,'#c9e7ed');
+        T('14 alkaline',278,402,9,'#c9e7ed');
+        T('MISSES '+s.misses+'/3  ·  '+Math.ceil(s.remaining)+'s',180,421,10,'#ffffff');
+        T(s.note,180,439,9,'#dcecf0');
       }
       function init(){
         reset(api.state);

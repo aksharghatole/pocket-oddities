@@ -24,9 +24,12 @@ test('Timeline Tactician registers accessible controls and restores all three ar
   expect(g.state.round).toBe(1);
   solveRound(g,1,1);
   expect(g.state.round).toBe(2);
-  g.game.action('select-0');
-  g.game.action('later');
-  g.game.action('later');
+  // Third archive starts [2,1,0]. Move item 0 to the front, then item 1 ahead of item 2.
+  g.game.action('select-2');
+  g.game.action('earlier');
+  g.game.action('earlier');
+  g.game.action('select-2');
+  g.game.action('earlier');
   g.game.action('check');
   expect(g.api.result.won).toBe(true);
   expect(g.state.score).toBe(60);
@@ -64,7 +67,7 @@ test('Timeline Tactician supports a complete compact Android touch playthrough',
   const check=page.getByRole('button',{name:'CHECK ORDER',exact:true});
   await tapCard(2);await earlier.tap();await earlier.tap();await check.tap();
   await tapCard(1);await earlier.tap();await check.tap();
-  await tapCard(0);const later=page.getByRole('button',{name:'LATER',exact:true});
-  await later.tap();await later.tap();await check.tap();
+  await tapCard(2);await earlier.tap();await earlier.tap();
+  await tapCard(2);await earlier.tap();await check.tap();
   await expect(page.locator('#overlay-title')).toHaveText('You did it!');
 });

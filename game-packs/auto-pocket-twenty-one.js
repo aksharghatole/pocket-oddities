@@ -24,7 +24,12 @@
         s.player=[drawCard(s),drawCard(s)];
         s.dealer=[drawCard(s),drawCard(s)];
         s.phase='player';s.result='';s.note='Your move: HIT for another card or STAND to hold.';
-        if(total(s.player)===21)s.note='Blackjack! STAND to reveal the dealer’s hand.';
+        const playerTotal=total(s.player),dealerTotal=total(s.dealer);
+        if(playerTotal===21||dealerTotal===21){
+          if(playerTotal===21&&dealerTotal===21)record(s,'PUSH',playerTotal,dealerTotal);
+          else if(playerTotal===21)record(s,'WIN',playerTotal,dealerTotal);
+          else record(s,'LOSS',playerTotal,dealerTotal);
+        }
       }
       function reset(s){
         s.deck=api.helpers.shuffle(makeDeck());
@@ -40,26 +45,31 @@
           ? 'You took the table with '+s.wins+' wins. Excellent play!'
           : 'The house held the table. Win two of three hands next time.');
       }
+      function record(s,outcome,playerTotal,dealerTotal){
+        if(outcome==='WIN'){
+          s.wins++;s.result='WIN';s.note='You beat the dealer · '+playerTotal+' to '+dealerTotal+'.';
+          api.addScore(20);api.beep(620);
+        }else if(outcome==='PUSH'){
+          s.pushes++;s.result='PUSH';s.note='A tie · '+playerTotal+' each. Your stake is returned.';
+          api.addScore(10);
+        }else{
+          s.losses++;s.result=outcome==='BUST'?'BUST':'HOUSE';
+          s.note=outcome==='BUST'?'Over 21. The dealer wins this hand.':'Dealer wins · '+dealerTotal+' to '+playerTotal+'.';
+          api.beep(170);
+        }
+        s.phase='result';
+        finishIfLast(s);
+      }
       function settle(s,busted=false){
         if(s.phase!=='player')return;
         if(!busted){
           while(total(s.dealer)<17&&s.deck.length) s.dealer.push(drawCard(s));
         }
         const playerTotal=total(s.player),dealerTotal=total(s.dealer);
-        if(busted||playerTotal>21){
-          s.losses++;s.result='BUST';s.note='Over 21. The dealer wins this hand.';
-        }else if(dealerTotal>21||playerTotal>dealerTotal){
-          s.wins++;s.result='WIN';s.note='You beat the dealer · '+playerTotal+' to '+dealerTotal+'.';
-          api.addScore(20);api.beep(620);
-        }else if(playerTotal===dealerTotal){
-          s.pushes++;s.result='PUSH';s.note='A tie · '+playerTotal+' each. Your stake is returned.';
-          api.addScore(10);
-        }else{
-          s.losses++;s.result='HOUSE';s.note='Dealer wins · '+dealerTotal+' to '+playerTotal+'.';
-          api.beep(170);
-        }
-        s.phase='result';
-        finishIfLast(s);
+        if(busted||playerTotal>21)record(s,'BUST',playerTotal,dealerTotal);
+        else if(dealerTotal>21||playerTotal>dealerTotal)record(s,'WIN',playerTotal,dealerTotal);
+        else if(playerTotal===dealerTotal)record(s,'PUSH',playerTotal,dealerTotal);
+        else record(s,'LOSS',playerTotal,dealerTotal);
       }
       function action(name){
         const s=api.state;

@@ -35,6 +35,20 @@ test('dealer draws to at least 17 and player wins a hand',()=>{
   expect(g.state.wins).toBe(1);expect(g.state.score).toBe(20);
   expect(g.state.dealer.reduce((n,c)=>n+(c.rank===14?11:Math.min(c.rank,10)),0)).toBe(18);
 });
+test('natural blackjack beats a non-natural dealer hand',()=>{
+  const order=[[14,'♠'],[8,'♥'],[13,'♦'],[7,'♣']].map(([rank,suit])=>({rank,suit}));
+  const g=setup(order);
+  expect(g.state.phase).toBe('result');expect(g.state.result).toBe('WIN');
+  expect(g.state.wins).toBe(1);expect(g.state.score).toBe(20);
+});
+test('matching natural blackjacks push, while a dealer natural beats a regular hand',()=>{
+  const both=[[14,'♠'],[10,'♥'],[13,'♦'],[14,'♣']].map(([rank,suit])=>({rank,suit}));
+  const push=setup(both);
+  expect(push.state.result).toBe('PUSH');expect(push.state.pushes).toBe(1);
+  const dealer=[[10,'♠'],[14,'♥'],[9,'♦'],[13,'♣']].map(([rank,suit])=>({rank,suit}));
+  const loss=setup(dealer);
+  expect(loss.state.result).toBe('HOUSE');expect(loss.state.losses).toBe(1);
+});
 test('three winning hands complete the shift for 60 points',()=>{
   const g=setup();
   g.game.action('stand');g.game.action('next');

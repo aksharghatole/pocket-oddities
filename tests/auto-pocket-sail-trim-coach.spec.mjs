@@ -47,7 +47,6 @@ test('trims all three changing wind legs for exactly 60 points', () => {
 
 test('three incorrect trims end the session without advancing the leg', () => {
   const g = boot();
-  g.game.action('angle-down');
   g.game.action('trim');
   g.game.action('trim');
   g.game.action('trim');
@@ -98,7 +97,7 @@ test('compact Android touchscreen completes all three sail-trim legs', async ({ 
   const tap = async name => page.getByRole('button', { name, exact: true }).tap();
   await tap('SAIL − 5°'); await tap('TRIM & SAIL');
   await expect(page.locator('#score')).toHaveText('20');
-  for (let i = 0; i < 3; i++) await tap('SAIL + 5°');
+  await tap('SAIL + 5°');
   await tap('TRIM & SAIL');
   await expect(page.locator('#score')).toHaveText('40');
   for (let i = 0; i < 4; i++) await tap('SAIL + 5°');

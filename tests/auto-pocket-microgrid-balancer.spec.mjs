@@ -22,8 +22,10 @@ test('balances all three grids for exactly 60 points',()=>{
   const g=setup();choose(g,[0,1,2]);choose(g,[0,1,3]);choose(g,[0,1,2,3]);
   expect(g.state.round).toBe(3);expect(g.state.score).toBe(60);expect(g.outcome()?.won).toBe(true);
 });
-test('requires essential services before dispatch',()=>{
-  const g=setup();choose(g,[1,2]);expect(g.state.misses).toBe(1);expect(g.state.round).toBe(0);
+test('keeps essential services online and rejects a plan below minimum demand',()=>{
+  const g=setup();choose(g,[1]);
+  expect(g.state.selected).toContain(0);
+  expect(g.state.misses).toBe(1);expect(g.state.round).toBe(0);
 });
 test('rejects demand below minimum and above generation budget',()=>{
   const g=setup();choose(g,[0]);expect(g.state.misses).toBe(1);

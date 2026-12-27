@@ -37,7 +37,7 @@ test('Timeline Tactician rejects unsorted timelines and ends after three misfile
 test('Timeline Tactician can reset a rearrangement without losing a life',()=>{
   const g=start();
   g.game.action('select-2');g.game.action('earlier');g.game.action('reset');
-  expect(g.state.order).toEqual([1,2,0]);
+  expect(Array.from(g.state.order)).toEqual([1,2,0]);
   expect(g.state.misses).toBe(0);
 });
 test('Timeline Tactician handles timeout and ignores unknown actions',()=>{

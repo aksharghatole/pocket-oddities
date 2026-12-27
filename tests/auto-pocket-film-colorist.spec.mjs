@@ -6,11 +6,12 @@ const scenes=[{r:70,g:55,b:40},{r:45,g:35,b:80},{r:35,g:65,b:85}];
 function setup(){
   let metadata,factory;const window={PocketOddities:{register(m,f){metadata=m;factory=f;}}};
   vm.runInNewContext(source,{window},{timeout:1000});
-  const state={score:0,ended:false},result={value:null},buttons=[];
-  const api={state,art:Object.fromEntries(['base','R','T','O','panel'].map(k=>[k,()=>{}])),
+  const state={score:0,ended:false},result={value:null},buttons=[],drawn=[];
+  const art=Object.fromEntries(['base','R','O','panel'].map(k=>[k,()=>{}]));art.T=(...args)=>drawn.push(args);
+  const api={state,art,
     colors:{yellow:'#ff0',white:'#fff'},controls(rows){buttons.push(...rows);},
     addScore(n=1){state.score+=n;},beep(){},finish(won,message){state.ended=true;result.value={won,message};}};
-  const game=factory(api);game.init();return{metadata,state,result,buttons,game};
+  const game=factory(api);game.init();return{metadata,state,result,buttons,game,drawn};
 }
 function tune(g,target){
   for(const c of ['r','g','b']){
@@ -22,6 +23,9 @@ function tune(g,target){
 test('registers the film grading puzzle and accessible controls',()=>{
   const g=setup();expect(g.metadata.slice(0,2)).toEqual(['Pocket Film Colorist','puzzle']);
   expect(g.buttons.map(x=>x[1])).toEqual(['r-down','r-up','g-down','g-up','b-down','b-up','submit','restart']);
+});
+test('shows the director RGB reference beside the live grade',()=>{
+  const g=setup();g.game.draw();expect(g.drawn.some(x=>x[0]==='REF R70 G55 B40')).toBe(true);
 });
 test('matches all three director references for 60 points',()=>{
   const g=setup();for(const scene of scenes)tune(g,scene);

@@ -23,8 +23,9 @@
       api.controls(r.loads.map((load,i)=>[load.name+' · '+load.kw+' kW','load-'+i,true])
         .concat([['DISPATCH POWER','dispatch',true],['CLEAR LOADS','clear'],['RESTART','restart']]));
     }
+    function requiredFor(round){return rounds[round].loads.flatMap((load,i)=>load.required?[i]:[]);}
     function reset(s){
-      Object.assign(s,{round:0,selected:[],misses:0,elapsed:0,t:105,score:0,ended:false,note:'Switch on a useful mix of loads, then dispatch.'});
+      Object.assign(s,{round:0,selected:requiredFor(0),misses:0,elapsed:0,t:105,score:0,ended:false,note:'Essential services are on. Add loads to meet demand, then dispatch.'});
       controls();
     }
     function finish(won,message){if(!api.state.ended)api.finish(won,message);}
@@ -32,12 +33,12 @@
       const s=api.state;
       if(name==='restart'){reset(s);return;}
       if(s.ended)return;
-      if(name==='clear'){s.selected=[];s.note='All optional loads switched off.';return;}
+      if(name==='clear'){s.selected=requiredFor(s.round);s.note='Optional loads switched off. Essential services remain powered.';return;}
       const match=/^load-([0-4])$/.exec(String(name));
       if(match){
         const index=Number(match[1]),loads=rounds[s.round].loads;
         if(index>=loads.length)return;
-        if(loads[index].required){s.note=loads[index].name+' is an essential service and cannot be switched off.';return;}
+        if(loads[index].required){s.note=loads[index].name+' is essential and remains powered.';return;}
         s.selected=s.selected.includes(index)?s.selected.filter(x=>x!==index):s.selected.concat(index);
         s.note=loads[index].name+(s.selected.includes(index)?' switched on.':' switched off.');
         return;
@@ -48,7 +49,7 @@
       if(essentials&&demand>=r.min&&demand<=r.budget){
         api.addScore(20);api.beep(650+s.round*70);s.round++;
         if(s.round===rounds.length){finish(true,'All three island grids are balanced. Essential services stayed online without overloading generation.');return;}
-        s.selected=[];s.note='Stable grid. New weather and generation conditions loaded.';controls();
+        s.selected=requiredFor(s.round);s.note='Stable grid. New weather and generation conditions loaded.';controls();
       }else{
         s.misses++;api.beep(170);
         const why=!essentials?'An essential service is offline.':demand<r.min?'Too little demand is being served.':'Generation limit exceeded.';

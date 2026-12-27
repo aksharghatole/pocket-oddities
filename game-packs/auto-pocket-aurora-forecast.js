@@ -29,7 +29,7 @@
       function setChoices() {
         const round = rounds[api.state.round];
         api.controls(round.stations.map((station, index) => [
-          station.name + ' · ' + station.lat + '° · ' + station.cloud + '% CLOUD',
+          station.name + ' · ' + station.lat + '° · ' + station.cloud + '%',
           'station-' + index, true
         ]));
       }

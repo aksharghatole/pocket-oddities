@@ -71,11 +71,11 @@ test('compact Android touchscreen completes all forecasts', async ({ page }) => 
   await page.goto('/');
   await page.getByRole('searchbox', { name: 'Search games' }).fill('Pocket Aurora Forecast');
   await page.getByRole('button', { name: 'Play Pocket Aurora Forecast', exact: true }).tap();
-  await page.getByRole('button', { name: 'PINE RIDGE · 62° · 20% CLOUD', exact: true }).tap();
+  await page.getByRole('button', { name: 'PINE RIDGE · 62° · 20%', exact: true }).tap();
   await expect(page.locator('#score')).toHaveText('20');
-  await page.getByRole('button', { name: 'HARBOR · 55° · 20% CLOUD', exact: true }).tap();
+  await page.getByRole('button', { name: 'HARBOR · 55° · 20%', exact: true }).tap();
   await expect(page.locator('#score')).toHaveText('40');
-  await page.getByRole('button', { name: 'FELL SUMMIT · 68° · 5% CLOUD', exact: true }).tap();
+  await page.getByRole('button', { name: 'FELL SUMMIT · 68° · 5%', exact: true }).tap();
   await expect(page.locator('#overlay-title')).toHaveText('You did it!');
   expect(errors).toEqual([]);
 });

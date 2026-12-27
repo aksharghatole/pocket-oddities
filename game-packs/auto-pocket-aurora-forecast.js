@@ -8,24 +8,25 @@
     api => {
       const { base, R, O, T, panel } = api.art;
       const rounds = [
-        { kp: 4, band: 62, target: 1, stations: [
+        { kp: 4, stations: [
           { name: 'HARBOR', lat: 55, cloud: 10 },
           { name: 'PINE RIDGE', lat: 62, cloud: 20 },
           { name: 'FELL SUMMIT', lat: 70, cloud: 40 }
         ]},
-        { kp: 7, band: 56, target: 0, stations: [
+        { kp: 7, stations: [
           { name: 'HARBOR', lat: 55, cloud: 20 },
           { name: 'PINE RIDGE', lat: 62, cloud: 10 },
           { name: 'FELL SUMMIT', lat: 70, cloud: 0 }
         ]},
-        { kp: 3, band: 64, target: 2, stations: [
+        { kp: 3, stations: [
           { name: 'HARBOR', lat: 55, cloud: 50 },
           { name: 'PINE RIDGE', lat: 62, cloud: 60 },
           { name: 'FELL SUMMIT', lat: 68, cloud: 5 }
         ]}
       ];
+      const auroraBand = round => 70 - round.kp * 2;
       const visibility = (round, station) =>
-        Math.max(0, Math.round(100 - Math.abs(station.lat - round.band) * 9 - station.cloud * 0.7));
+        Math.max(0, Math.round(100 - Math.abs(station.lat - auroraBand(round)) * 9 - station.cloud * 0.7));
       function setChoices() {
         const round = rounds[api.state.round];
         api.controls(round.stations.map((station, index) => [
@@ -86,7 +87,7 @@
           panel(26, 82, 308, 94, '#1b2b4c');
           T('GEOMAGNETIC ACTIVITY', 180, 105, 10, '#a7bfdc');
           T('Kp ' + round.kp, 180, 138, 29, '#f5d98b');
-          T('Aurora band near ' + round.band + '° north', 180, 160, 11, '#c7d7ed');
+          T('Aurora band near ' + auroraBand(round) + '° north', 180, 160, 11, '#c7d7ed');
           round.stations.forEach((station, i) => {
             const y = 201 + i * 61;
             panel(28, y, 304, 52, s.lastChoice === i ? '#35466a' : '#1b2b4c');

@@ -23,8 +23,8 @@ function boot() {
 }
 
 function solve(g) {
-  g.game.action('angle-down'); g.game.action('trim'); // 20°
-  g.game.action('angle-up'); g.game.action('angle-up'); g.game.action('angle-up');
+  g.game.action('angle-down'); g.game.action('angle-down'); g.game.action('trim'); // 20°
+  g.game.action('angle-up');
   g.game.action('trim'); // 35°
   g.game.action('angle-up'); g.game.action('angle-up'); g.game.action('angle-up'); g.game.action('angle-up');
   g.game.action('trim'); // 50°

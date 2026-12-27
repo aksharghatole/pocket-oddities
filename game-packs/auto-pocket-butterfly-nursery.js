@@ -18,7 +18,7 @@
         else api.controls([['CHANGE HOST','back-host'],['CHANGE NECTAR','back-nectar'],['CHECK HABITAT','check',true],['RESTART','restart']]);
       }
       function reset(s){
-        s.round=0;s.phase='host';s.host=-1;s.nectar=-1;s.misses=0;s.remaining=100;
+        s.round=0;s.phase='host';s.host=-1;s.nectar=-1;s.misses=0;s.remaining=100;s.t=100;
         s.note='Choose a host plant for the caterpillar.';s.elapsed=0;s.score=0;s.ended=false;
         controls(s);
       }
@@ -53,7 +53,7 @@
       }
       function update(dt){
         const s=api.state;if(s.ended)return;
-        s.remaining=Math.max(0,s.remaining-Math.max(0,Math.min(.25,dt||0)));
+        s.remaining=Math.max(0,s.remaining-Math.max(0,Math.min(.25,dt||0)));s.t=s.remaining;
         if(s.remaining<=0)api.finish(false,'The nursery shift ended before all three habitats were ready.');
       }
       function draw(){

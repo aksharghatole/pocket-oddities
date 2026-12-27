@@ -9,7 +9,7 @@
   window.PocketOddities.register(
     ['Pocket Noise-Cancel Lab','puzzle','🎧',
       'Build an anti-noise signal that cancels three unwanted machine tones.',
-      'Match the reference amplitude with AMP − / AMP +, then flip the phase by 180° and TEST CANCELLATION. The two waves should be equal and opposite. Clear all three tones for 60 points. Three failed tests end the session.'],
+      'Match the displayed reference amplitude with AMP − / AMP +, then flip the phase by 180° and TEST CANCELLATION. The two waves should be equal and opposite. Clear all three tones for 60 points. Three failed tests end the session.'],
     api => {
       const {base,R,T,L,O,panel}=api.art;
       function controls(){api.controls([
@@ -57,8 +57,9 @@
         panel(22,69,316,59,'#203653');
         T(r.name+' · '+r.hz+' Hz',180,91,14,'#f4dda1');
         T(r.clue,180,112,9,'#c4d8ec');
-        T('REFERENCE WAVE  (BLUE)',180,151,10,'#8fc8ff');
-        T('ANTI-NOISE  (ORANGE)',180,171,10,'#ffbd86');
+        T('TARGET AMPLITUDE  '+r.amplitude+' UNITS',180,139,10,'#8fc8ff');
+        T('REFERENCE WAVE  (BLUE)',180,157,10,'#8fc8ff');
+        T('ANTI-NOISE  (ORANGE)',180,177,10,'#ffbd86');
         R(25,185,310,116,'#1b2d48',8);
         L(34,243,326,243,'#536b89',1);
         const phase=s.inverted?-1:1;

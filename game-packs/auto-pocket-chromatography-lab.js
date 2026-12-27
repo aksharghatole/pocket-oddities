@@ -72,6 +72,8 @@
             }
             s.solvent = 2;
             s.ran = false;
+            s.lastQuality = '';
+            s.note = 'New sample ready. Read the clue and tune the solvent.';
             return;
           }
           s.misses++;

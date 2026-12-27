@@ -71,7 +71,6 @@
           if (s.ended) return;
           s.remaining = Math.max(0, s.remaining - Math.max(0, dt));
           if (s.remaining === 0) {
-            s.ended = true;
             api.finish(false, 'The viewing window closed. Try another aurora watch.');
           }
         },

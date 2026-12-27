@@ -35,7 +35,7 @@ test('three failed dispatches end the shift',()=>{
 });
 test('required loads cannot be switched off and clear removes optional loads',()=>{
   const g=setup();g.game.action('load-0');expect(g.state.selected).toContain(0);
-  g.game.action('load-1');g.game.action('clear');expect(g.state.selected).toEqual([]);
+  g.game.action('load-1');g.game.action('clear');expect(g.state.selected).toEqual([0]);
 });
 test('restart resets score, round, mistakes and timer',()=>{
   const g=setup();choose(g,[0,1,2]);g.game.action('restart');
@@ -43,14 +43,19 @@ test('restart resets score, round, mistakes and timer',()=>{
 });
 test('timeout ends the control shift and finished games ignore input',()=>{
   const g=setup();g.game.update(106);expect(g.outcome()?.won).toBe(false);
-  g.game.action('load-1');expect(g.state.selected).toEqual([]);
+  g.game.action('load-1');expect(g.state.selected).toEqual([0]);
 });
 test('320px Android touchscreen balances all three island grids',async({page})=>{
   await page.setViewportSize({width:320,height:700});await page.goto('/');
   await page.getByRole('searchbox').fill('Pocket Microgrid Balancer');
   await page.getByRole('button',{name:'Play Pocket Microgrid Balancer',exact:true}).tap();
-  for(const indices of [[0,1,2],[0,1,3],[0,1,2,3]]){
-    for(const i of indices)await page.getByRole('button',{name:['CLINIC · 5 kW','WATER PUMP · 4 kW','HOMES · 3 kW','WORKSHOP · 5 kW','EV CHARGER · 4 kW','HOSPITAL · 6 kW','COOLING CENTRE · 5 kW','BAKERY · 3 kW','STREETLIGHTS · 2 kW','WATER PUMP · 4 kW','RADIO BEACON · 3 kW','EMERGENCY LIGHTS · 2 kW','WATER PUMP · 3 kW','HOMES · 2 kW','TELECOM RELAY · 3 kW'][i+(indices===undefined?0:0)]||new RegExp('LOAD '+i)).tap().catch(()=>{});
+  const labels=[
+    ['CLINIC · 5 kW','WATER PUMP · 4 kW','HOMES · 3 kW'],
+    ['HOSPITAL · 6 kW','COOLING CENTRE · 5 kW','STREETLIGHTS · 2 kW'],
+    ['RADIO BEACON · 3 kW','EMERGENCY LIGHTS · 2 kW','WATER PUMP · 3 kW','HOMES · 2 kW']
+  ];
+  for(const round of labels){
+    for(const label of round.slice(round.length===3?1:2))await page.getByRole('button',{name:label,exact:true}).tap();
     await page.getByRole('button',{name:'DISPATCH POWER',exact:true}).tap();
   }
   await expect(page.locator('#score')).toHaveText('60');

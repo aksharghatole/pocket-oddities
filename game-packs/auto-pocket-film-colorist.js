@@ -58,6 +58,7 @@
         T(s.ended?'SESSION COMPLETE':'FRAME '+Math.min(s.scene+1,3)+' / 3',180,66,12,U.white||'#fff');
         panel(26,86,308,58,'#343e5b');
         T(target.name,180,108,15,'#f2d6a0');T(target.tag,180,129,10,'#d4dcef');
+        T('REF R'+target.r+' G'+target.g+' B'+target.b,180,153,10,'#ffffff');
         const rgb='rgb('+s.r+','+s.g+','+s.b+')';
         R(52,165,256,92,rgb,12);
         R(63,176,234,70,'rgba(255,255,255,.08)',8);

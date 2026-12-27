@@ -42,7 +42,7 @@ test('restart resets score, round, mistakes and timer',()=>{
   expect(g.state.round).toBe(0);expect(g.state.score).toBe(0);expect(g.state.misses).toBe(0);expect(g.state.t).toBe(105);
 });
 test('timeout ends the control shift and finished games ignore input',()=>{
-  const g=setup();g.game.update(106);expect(g.outcome()?.won).toBe(false);
+  const g=setup();for(let i=0;i<420;i++)g.game.update(.25);expect(g.outcome()?.won).toBe(false);
   g.game.action('load-1');expect(g.state.selected).toEqual([0]);
 });
 test('320px Android touchscreen balances all three island grids',async({page})=>{

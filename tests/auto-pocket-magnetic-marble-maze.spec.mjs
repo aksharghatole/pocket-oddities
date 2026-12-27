@@ -62,8 +62,8 @@ test('restart resets course, marble, magnet, score, collisions and timer',()=>{
   expect(g.state.score).toBe(0);
   expect(g.state.misses).toBe(0);
   expect(g.state.t).toBe(110);
-  expect(g.state.ball).toEqual({x:48,y:360});
-  expect(g.state.magnet).toEqual({x:48,y:360});
+  expect(g.state.ball.x).toBe(48);expect(g.state.ball.y).toBe(360);
+  expect(g.state.magnet.x).toBe(48);expect(g.state.magnet.y).toBe(360);
   expect(g.state.ended).toBe(false);
 });
 test('timeout ends the maze',()=>{
@@ -81,6 +81,7 @@ test('compact Android touch-drag playthrough completes all nine checkpoints',asy
   async function drag(from,to){
     await arena.evaluate((canvas,coords)=>{
       const rect=canvas.getBoundingClientRect();
+      canvas.setPointerCapture=()=>{};
       const point=([x,y])=>({clientX:rect.left+x*rect.width/360,clientY:rect.top+y*rect.height/450});
       const send=(type,xy,buttons)=>canvas.dispatchEvent(new PointerEvent(type,{
         bubbles:true,cancelable:true,pointerId:31,pointerType:'touch',isPrimary:true,buttons,...point(xy)

@@ -26,8 +26,11 @@ test('plates all three parts to exactly 60 points',()=>{
   const g=setup();for(const target of targets)tune(g,target);
   expect(g.state.job).toBe(3);expect(g.state.score).toBe(60);expect(g.api.result.won).toBe(true);
 });
-test('rejects underplating, overplating and incorrect bath temperature',()=>{
-  const g=setup();g.game.action('plate');g.game.action('i-up');g.game.action('time-up');g.game.action('temp-up');
+test('rejects underplating, incorrect bath temperature and overplating',()=>{
+  const g=setup();
+  g.game.action('plate'); // 9 μm: underplated
+  g.game.action('time-up');g.game.action('temp-up');g.game.action('plate'); // 12 μm at the wrong temperature
+  g.game.action('temp-down');g.game.action('i-up');g.game.action('plate'); // 16 μm: overplated
   expect(g.state.failures).toBe(3);expect(g.api.result.won).toBe(false);
 });
 test('current, time and temperature controls stay within safe bounds',()=>{

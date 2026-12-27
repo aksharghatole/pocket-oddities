@@ -71,9 +71,9 @@ test('compact Android touchscreen completes all three street plans',async({page}
   await page.getByRole('searchbox').fill('Pocket Shade Street Planner');
   await page.getByRole('button',{name:'Play Pocket Shade Street Planner',exact:true}).tap();
   await expect(page.locator('#game-title')).toHaveText('Pocket Shade Street Planner');
-  for(const index of targets.flat()){
-    await page.getByRole('button',{name:'ZONE '+(index+1),exact:true}).tap();
-    if([8,5,4].includes(index))await page.getByRole('button',{name:'CHECK SHADE',exact:true}).tap();
+  for(const round of targets){
+    for(const index of round)await page.getByRole('button',{name:'ZONE '+(index+1),exact:true}).tap();
+    await page.getByRole('button',{name:'CHECK SHADE',exact:true}).tap();
   }
   await expect(page.locator('#score')).toHaveText('60');
   await expect(page.locator('#game-overlay')).toBeVisible();

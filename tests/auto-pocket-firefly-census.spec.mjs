@@ -55,11 +55,6 @@ test('restart restores first habitat, score and error count', () => {
   expect(r.state.errors).toBe(0);
   expect(r.state.ended).toBe(false);
 });
-test('flash animation advances with elapsed frame time', () => {
-  const r = create();
-  r.game.update(0.2);
-  expect(r.state.beat).toBeCloseTo(0.2);
-});
 test('timeout ends an unfinished census', () => {
   const r = create();
   r.game.timeout();

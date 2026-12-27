@@ -30,7 +30,7 @@ test('Grow Light Scheduler ends after three incorrect crop schedules', async ({ 
   await check.tap();
   await check.tap();
   await check.tap();
-  await expect(page.locator('#overlay-title')).toHaveText('Shift over');
+  await expect(page.locator('#overlay-title')).toHaveText('Round over');
 });
 
 test('Grow Light Scheduler keeps light hours within zero and eighteen and restarts cleanly', async ({ page }) => {

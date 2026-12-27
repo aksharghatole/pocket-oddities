@@ -43,11 +43,11 @@ test('player can change either plant before checking',()=>{
 test('restart restores the first visitor, score, mistakes and timer',()=>{
   const g=setup();habitat(g,0,0);g.game.action('restart');
   expect(g.state.round).toBe(0);expect(g.state.score).toBe(0);
-  expect(g.state.misses).toBe(0);expect(g.state.remaining).toBe(100);
+  expect(g.state.misses).toBe(0);expect(g.state.remaining).toBe(100);expect(g.state.t).toBe(100);
 });
 test('timeout ends an unfinished nursery shift',()=>{
   const g=setup();for(let i=0;i<400;i++)g.game.update(.25);
-  expect(g.result.value.won).toBe(false);
+  expect(g.result.value.won).toBe(false);expect(g.state.t).toBe(0);
 });
 test('unknown and post-finish actions do not change progress',()=>{
   const g=setup();g.game.action('unknown');g.game.timeout();g.game.action('host-2');

@@ -17,7 +17,7 @@
     if(s.toothStep===6){
      s.score+=8;s.zone++;
      if(s.zone===3){api.finish(true,'Every tooth is clean. Excellent brushing!');return;}
-     s.toothStep=0;s.note=zones[s.zone-1]+' complete. Move to '+zones[s.zone]+'.';
+     s.toothStep=0;s.plaque=2;s.note=zones[s.zone-1]+' complete. Move to '+zones[s.zone]+'.';
     }else{s.plaque=2;s.note='Tooth cleared. Follow the route to tooth '+(orders[s.zone][s.toothStep]+1)+'.';}
    }else{s.note='One plaque patch left on this tooth. Brush once more.';}
   }

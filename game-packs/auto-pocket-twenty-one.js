@@ -21,8 +21,11 @@
       }
       function drawCard(s){return s.deck.pop();}
       function deal(s){
-        s.player=[drawCard(s),drawCard(s)];
-        s.dealer=[drawCard(s),drawCard(s)];
+        // Deal in the familiar player/dealer/player/dealer order.
+        s.player=[drawCard(s)];
+        s.dealer=[drawCard(s)];
+        s.player.push(drawCard(s));
+        s.dealer.push(drawCard(s));
         s.phase='player';s.result='';s.note='Your move: HIT for another card or STAND to hold.';
         const playerTotal=total(s.player),dealerTotal=total(s.dealer);
         if(playerTotal===21||dealerTotal===21){

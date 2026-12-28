@@ -68,6 +68,21 @@ test('outside taps and missing readings cannot be recorded', () => {
   expect(run.state.misses).toBe(0);
 });
 
+
+test('restart resets progress, misses, score and selected reading', () => {
+  const run = create();
+  tapReading(run.game, 13.5);
+  tapReading(run.game, 5);
+  expect(run.state.level).toBe(1);
+  expect(run.state.misses).toBe(1);
+  run.game.action('restart');
+  expect(run.state.level).toBe(0);
+  expect(run.state.misses).toBe(0);
+  expect(run.state.score).toBe(0);
+  expect(run.state.reading).toBeNull();
+  expect(run.state.ended).toBe(false);
+});
+
 test('timeout ends an unfinished field session', () => {
   const run = create();
   run.game.timeout();

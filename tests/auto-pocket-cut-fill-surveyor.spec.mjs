@@ -39,6 +39,7 @@ test('Cut-and-Fill registers and levels all three sites with correct soil transf
   expect(run.state.t).toBe(120);
   expect(run.state.levels).toEqual([4,1,3,0]);
   transfer(run,0,3);
+  transfer(run,0,3);
   transfer(run,2,1);
   expect(run.state.levels).toEqual([2,2,2,2]);
   expect(run.state.stage).toBe(1);
@@ -48,10 +49,12 @@ test('Cut-and-Fill registers and levels all three sites with correct soil transf
   expect(run.state.levels).toEqual([2,2,2,2]);
   expect(run.state.stage).toBe(2);
   transfer(run,0,2);
+  transfer(run,0,3);
+  transfer(run,1,2);
   transfer(run,1,3);
   expect(run.result.outcome?.won).toBe(true);
   expect(run.state.score).toBe(60);
-  expect(run.state.moves).toBe(7);
+  expect(run.state.moves).toBe(10);
 });
 
 test('Cut-and-Fill rejects bad sources and destinations and ends after three mistakes',()=>{
@@ -90,8 +93,9 @@ test('Cut-and-Fill supports a complete 320px touch playthrough',async ({page})=>
     await page.touchscreen.tap(box.x+x*box.width/360,box.y+y*box.height/450);
   };
   const move=async (a,b)=>{await touch(cells[a][0],cells[a][1]);await touch(cells[b][0],cells[b][1]);};
-  await move(0,3);await move(2,1);
+  await move(0,3);await move(0,3);await move(2,1);
   await move(0,1);await move(0,2);await move(0,3);
-  await move(0,2);await move(1,3);
-  await expect(page.getByText('SITE LEVELLED')).toBeVisible();
+  await move(0,2);await move(0,3);await move(1,2);await move(1,3);
+  await expect(page.locator('#game-overlay')).toBeVisible();
+  await expect(page.locator('#overlay-message')).toContainText('All three sites are level');
 });

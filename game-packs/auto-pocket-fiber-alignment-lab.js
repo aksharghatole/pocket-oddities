@@ -25,10 +25,11 @@
       }
       function finish(won,message){if(!api.state.ended)api.finish(won,message);}
       function act(name){
-        const s=api.state;if(s.ended)return;
+        const s=api.state;
         if(name==='restart'){
           s.score=0;s.mistakes=0;s.elapsed=0;s.t=120;s.ended=false;load(s,0);return;
         }
+        if(s.ended)return;
         if(name==='x-left')s.x=clamp(s.x-1,-3,3);
         else if(name==='x-right')s.x=clamp(s.x+1,-3,3);
         else if(name==='y-down')s.y=clamp(s.y+1,-3,3);

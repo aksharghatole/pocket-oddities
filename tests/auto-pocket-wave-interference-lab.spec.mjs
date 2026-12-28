@@ -4,14 +4,14 @@ import vm from 'node:vm';
 
 const source=readFileSync(new URL('../game-packs/auto-pocket-wave-interference-lab.js',import.meta.url),'utf8');
 function boot(){
-  let metadata,factory,buttons=[],result=null;
+  let metadata,factory,buttons=[],result=null,drawn=[];
   const state={score:0,ended:false};
-  const api={state,art:Object.fromEntries(['base','R','L','O','T'].map(k=>[k,()=>{}])),
+  const api={state,art:Object.fromEntries(['base','R','L','O','T'].map(k=>[k,(...args)=>{if(k==='T')drawn.push(args[0]);}])),
     controls(rows){buttons=rows;},addScore(n=1){state.score+=n;},beep(){},
     finish(won,message){if(state.ended)return;state.ended=true;result={won,message};}};
   vm.runInNewContext(source,{window:{PocketOddities:{register:(m,f)=>{metadata=m;factory=f;}}}},{timeout:1000});
   const game=factory(api);game.init();
-  return{metadata,game,state,buttons,result:()=>result};
+  return{metadata,game,state,buttons,result:()=>result,drawn};
 }
 function tune(g,target){
   while(g.state.phase<target)g.game.action('phase-up');
@@ -64,4 +64,11 @@ test('320px Android touchscreen completes all three interference experiments',as
   for(let i=0;i<4;i++)await tap('PHASE +15°');
   await tap('MEASURE');
   await expect(page.locator('#score')).toHaveText('60');
+});
+
+test('completed display remains valid on the final destructive experiment',()=>{
+  const g=boot();tune(g,0);tune(g,120);tune(g,180);g.game.draw();
+  expect(g.drawn.some(value=>String(value).includes('DESTRUCTIVE'))).toBe(true);
+  expect(g.drawn.some(value=>String(value).includes('TARGET 0.00'))).toBe(true);
+  expect(g.drawn.some(value=>String(value).includes('NaN'))).toBe(false);
 });

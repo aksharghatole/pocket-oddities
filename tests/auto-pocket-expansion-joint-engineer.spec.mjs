@@ -23,7 +23,7 @@ test('calculates and approves all three thermal expansion gaps for 60 points',()
   const g=boot();
   raise(g,2);g.game.action('inspect');
   raise(g,10);g.game.action('inspect');
-  raise(g,3);g.game.action('inspect');
+  raise(g,13);g.game.action('inspect');
   expect(g.state.round).toBe(3);
   expect(g.state.score).toBe(60);
   expect(g.outcome()?.won).toBe(true);
@@ -71,7 +71,7 @@ test('compact Android touchscreen completes all three bridge inspections',async(
   await page.getByRole('button',{name:'INSPECT JOINT',exact:true}).tap();
   for(let i=0;i<10;i++)await page.getByRole('button',{name:'GAP +0.5 mm',exact:true}).tap();
   await page.getByRole('button',{name:'INSPECT JOINT',exact:true}).tap();
-  for(let i=0;i<3;i++)await page.getByRole('button',{name:'GAP +0.5 mm',exact:true}).tap();
+  for(let i=0;i<13;i++)await page.getByRole('button',{name:'GAP +0.5 mm',exact:true}).tap();
   await page.getByRole('button',{name:'INSPECT JOINT',exact:true}).tap();
   await expect(page.locator('#score')).toHaveText('60');
 });

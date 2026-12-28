@@ -33,6 +33,7 @@ test('Crop Rotation Steward rejects consecutive plant families and ends after th
   await choose('FIELD PEAS · +2 N'); await choose('PLANT SEASON');
   await choose('FIELD PEAS · +2 N'); await choose('PLANT SEASON');
   await choose('FIELD PEAS · +2 N'); await choose('PLANT SEASON');
+  await choose('FIELD PEAS · +2 N'); await choose('PLANT SEASON');
   await expect(page.locator('#overlay-title')).toHaveText('Round over');
 });
 

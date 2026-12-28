@@ -104,7 +104,7 @@
           });
           R(34,397,292,34,'#263d43',9);
           T('MOVES '+m.moves+'     ERRORS '+m.mistakes+'/3',180,419,12,'#f4e8c9');
-          T(m.note,180,453,10,m.mistakes?'#ffb49a':'#b9d8ce');
+          T(m.note,180,443,10,m.mistakes?'#ffb49a':'#b9d8ce');
           if(m.complete){
             R(35,155,290,115,'#102027',14);
             T(m.mistakes>=3?'SHIFT FAILED':'SITE LEVELLED',180,197,19,m.mistakes>=3?'#ffad99':'#a9efd1');

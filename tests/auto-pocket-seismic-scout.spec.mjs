@@ -66,8 +66,12 @@ test('320px Android touchscreen can triangulate all three arrays',async({page})=
   await page.getByRole('searchbox',{name:'Search games'}).fill('Pocket Seismic Scout');
   await page.getByRole('button',{name:'Play Pocket Seismic Scout',exact:true}).tap();
   await expect(page.locator('#game-title')).toHaveText('Pocket Seismic Scout');
-  const canvas=page.locator('#arena'),bounds=await canvas.boundingBox();
+  const canvas=page.locator('#arena');
   for(const [x,y] of [[1,2],[3,1],[2,3]]){
+    // The action button may scroll the page; recalculate the canvas viewport
+    // position before every touch rather than reusing stale coordinates.
+    await canvas.scrollIntoViewIfNeeded();
+    const bounds=await canvas.boundingBox();
     await page.touchscreen.tap(bounds.x+bounds.width*((68+x*56)/360),bounds.y+bounds.height*((166+y*48)/450));
     await page.getByRole('button',{name:'MARK EPICENTER',exact:true}).tap();
   }

@@ -28,7 +28,8 @@ test('CNC Setup Technician accepts the safe preset for each material and awards 
 });
 test('CNC Setup Technician rejects unsafe presets and ends after three mistakes',()=>{
   const r=createGame();r.game.init();
-  choose(r,0);choose(r,1);choose(r,2);
+  // Stay on the aluminum job: option 0, option 2, then option 0 are all unsafe.
+  choose(r,0);choose(r,2);choose(r,0);
   expect(r.state.mistakes).toBe(3);expect(r.result.outcome?.won).toBe(false);
 });
 test('CNC Setup Technician ignores taps outside the preset cards and after completion',()=>{

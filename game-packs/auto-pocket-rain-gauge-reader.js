@@ -16,6 +16,11 @@
       { name: 'GARDEN DRIZZLE', mm: 7.5 }
     ];
     const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
+    function reset(s) {
+      s.level = 0; s.misses = 0; s.reading = null; s.ended = false;
+      s.elapsed = 0; s.t = 100; s.score = 0;
+      s.note = 'Tap the water level, then record your reading.';
+    }
     function finishReading(s) {
       if (s.reading === null || s.ended) return;
       const target = samples[s.level].mm;
@@ -44,9 +49,8 @@
     return {
       init() {
         const s = api.state;
-        s.level = 0; s.misses = 0; s.reading = null; s.ended = false;
-        s.note = 'Tap the water level, then record your reading.';
-        api.controls([['RECORD READING', 'record', true], ['CLEAR', 'clear']]);
+        reset(s);
+        api.controls([['RECORD READING', 'record', true], ['CLEAR', 'clear'], ['RESTART', 'restart', false]]);
       },
       tap(x, y) {
         const s = api.state;
@@ -58,6 +62,7 @@
       },
       action(name) {
         const s = api.state;
+        if (name === 'restart') { reset(s); return; }
         if (s.ended) return;
         if (name === 'record') finishReading(s);
         if (name === 'clear') {

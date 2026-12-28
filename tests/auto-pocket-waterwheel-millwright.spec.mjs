@@ -60,6 +60,6 @@ test('320px Android touchscreen can tune all three mill jobs',async({page})=>{
   await page.getByRole('button',{name:'Play Pocket Waterwheel Millwright',exact:true}).tap();
   await expect(page.locator('#game-title')).toHaveText('Pocket Waterwheel Millwright');
   const tap=async(name)=>page.getByRole('button',{name,exact:true}).tap();
-  for(const name of ['FLOW +','GEAR +','GEAR +','TEST MILL','FLOW +','GEAR +','FLOW +','TEST MILL','FLOW +','GEAR −','GEAR −','GEAR −','TEST MILL'])await tap(name);
+  for(const name of ['FLOW +','GEAR +','GEAR +','TEST MILL','FLOW +','GEAR +','TEST MILL','FLOW +','FLOW +','FLOW +','GEAR −','TEST MILL'])await tap(name);
   await expect(page.locator('#score')).toHaveText('60');
 });

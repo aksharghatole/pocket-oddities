@@ -46,7 +46,7 @@ test('Cut-and-Fill registers and levels all three sites with correct soil transf
   transfer(run,0,1);
   transfer(run,0,2);
   transfer(run,0,3);
-  expect(run.state.levels).toEqual([2,2,2,2]);
+  expect(Array.from(run.state.levels)).toEqual([2,2,2,2]);
   expect(run.state.stage).toBe(2);
   transfer(run,0,2);
   transfer(run,0,3);
@@ -84,7 +84,7 @@ test('Cut-and-Fill lets a selected source be cancelled without changing the grad
 test('Cut-and-Fill supports a complete 320px touch playthrough',async ({page})=>{
   await page.setViewportSize({width:320,height:720});
   await page.goto('/');
-  await page.getByRole('button',{name:'Play Pocket Cut-and-Fill Surveyor',exact:true}).click();
+  await page.getByRole('button',{name:'Play Pocket Cut-and-Fill Surveyor',exact:true}).tap();
   const canvas=page.locator('canvas').first();
   await expect(canvas).toBeVisible();
   const box=await canvas.boundingBox();

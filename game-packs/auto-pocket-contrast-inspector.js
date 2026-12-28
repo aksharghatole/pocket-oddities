@@ -14,6 +14,10 @@
         const a=Math.max(paper,ink),b=Math.min(paper,ink);
         return (a+0.05)/(b+0.05);
       };
+      const grayHex=linear=>{
+        const srgb=linear<=0.0031308?12.92*linear:1.055*Math.pow(linear,1/2.4)-0.055;
+        return '#'+Math.round(srgb*255).toString(16).padStart(2,'0').repeat(3);
+      };
       function load(s){
         const sample=samples[s.level-1];
         s.ink=sample.start;
@@ -80,10 +84,8 @@
           const sample=samples[Math.min(s.level-1,samples.length-1)];
           const ink=s.ink/100;
           const measured=ratio(sample.paper,ink);
-          const paperColor=Math.round(sample.paper*255);
-          const inkColor=Math.round(ink*255);
-          const paper='#'+paperColor.toString(16).padStart(2,'0').repeat(3);
-          const foreground='#'+inkColor.toString(16).padStart(2,'0').repeat(3);
+          const paper=grayHex(sample.paper);
+          const foreground=grayHex(ink);
           base('#18252d');
           T('CONTRAST INSPECTOR',180,31,19,'#f2d79a');
           T('AUDIT '+s.level+'/3  ·  MISSES '+s.misses+'/3',180,59,11,'#9dddc9');

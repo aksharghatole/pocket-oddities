@@ -94,6 +94,6 @@ test('gauge endpoints remain bounded from zero through thirty millimetres', () =
   expect(run.state.reading).toBe(30);
   run.game.tap(180, 360);
   expect(run.state.reading).toBe(0);
-  run.game.tap(180, 119);
+  run.game.tap(180, 115);
   expect(run.state.reading).toBe(0);
 });

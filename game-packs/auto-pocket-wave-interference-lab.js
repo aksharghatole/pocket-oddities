@@ -48,7 +48,7 @@
             s.note='Pattern matched. Next experiment: '+names[s.round]+'.';
           }else{
             s.misses++;api.beep(150);
-            s.note='Amplitude '+amplitude(s.phase).toFixed(2)+'; target '+amplitude(targets[s.round]).toFixed(2)+'. '+s.misses+'/3 misses.';
+            s.note='Amplitude '+amplitude(s.phase).toFixed(2)+'; target '+amplitude(targets[idx]).toFixed(2)+'. '+s.misses+'/3 misses.';
             if(s.misses>=3)api.finish(false,'Three measurements missed their interference targets.');
           }
         },
@@ -59,10 +59,10 @@
         },
         timeout(){if(!api.state.ended)api.finish(false,'The wave lab session expired.');},
         draw(){
-          const s=api.state,phase=s.phase,amp=amplitude(phase);
+          const s=api.state,phase=s.phase,amp=amplitude(phase),idx=Math.min(s.round,targets.length-1);
           base('#101c32');R(0,0,360,450,'#101c32');
           T('WAVE INTERFERENCE LAB',180,29,18,'#f3e5b8');
-          T('EXPERIMENT '+(s.round+1)+'/3 · '+names[s.round],180,55,10,'#a9d8e8');
+          T('EXPERIMENT '+Math.min(s.round+1,3)+'/3 · '+names[idx],180,55,10,'#a9d8e8');
           R(24,76,312,186,'#1c3150',12);
           T('TWO COHERENT SOURCES',180,96,10,'#d5dfef');
           const x0=42,step=23;

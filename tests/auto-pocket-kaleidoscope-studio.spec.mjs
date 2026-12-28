@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
+// Regression suite for the rebased, auto-discovered expansion pack.
 
 const source=readFileSync(new URL('../game-packs/auto-pocket-kaleidoscope-studio.js',import.meta.url),'utf8');
 function boot(){

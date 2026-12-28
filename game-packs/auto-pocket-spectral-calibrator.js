@@ -59,7 +59,7 @@
           T(p.name+' · TWO KNOWN LINES',180,78,10,'#d0d9e8');
           R(24,96,312,156,'#1b3150',12);
           T('OBSERVED EMISSION LINES',180,119,10,'#f0cb83');
-          const positions=p.observed.map(v=>70+(v-300)*0.72);
+          const positions=p.observed.map(v=>60+(v-300)*0.48);
           for(let i=0;i<2;i++){
             const x=positions[i];
             L(x,145,x,207,i===0?'#8ed7ef':'#f7c77e',3);

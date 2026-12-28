@@ -37,11 +37,11 @@ test('Cut-and-Fill registers and levels all three sites with correct soil transf
   run.game.init();
   expect(run.metadata[0]).toBe('Pocket Cut-and-Fill Surveyor');
   expect(run.state.t).toBe(120);
-  expect(run.state.levels).toEqual([4,1,3,0]);
+  expect(Array.from(run.state.levels)).toEqual([4,1,3,0]);
   transfer(run,0,3);
   transfer(run,0,3);
   transfer(run,2,1);
-  expect(run.state.levels).toEqual([2,2,2,2]);
+  expect(Array.from(run.state.levels)).toEqual([2,2,2,2]);
   expect(run.state.stage).toBe(1);
   transfer(run,0,1);
   transfer(run,0,2);
@@ -63,7 +63,7 @@ test('Cut-and-Fill rejects bad sources and destinations and ends after three mis
   tapCell(run,1);
   expect(run.state.mistakes).toBe(1);
   tapCell(run,0);
-  tapCell(run,1);
+  tapCell(run,2);
   expect(run.state.mistakes).toBe(2);
   tapCell(run,1);
   expect(run.state.mistakes).toBe(3);
@@ -77,7 +77,7 @@ test('Cut-and-Fill lets a selected source be cancelled without changing the grad
   tapCell(run,0);
   tapCell(run,0);
   expect(run.state.selected).toBe(-1);
-  expect(run.state.levels).toEqual([4,1,3,0]);
+  expect(Array.from(run.state.levels)).toEqual([4,1,3,0]);
   expect(run.state.mistakes).toBe(0);
 });
 

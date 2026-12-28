@@ -4,14 +4,14 @@ import vm from 'node:vm';
 
 const source=readFileSync(new URL('../game-packs/auto-pocket-spectral-calibrator.js',import.meta.url),'utf8');
 function boot(){
-  let metadata,factory,buttons=[],result=null;
+  let metadata,factory,buttons=[],result=null,drawn=[];
   const state={score:0,elapsed:0,ended:false};
-  const api={state,art:Object.fromEntries(['base','R','O','L','T'].map(k=>[k,()=>{}])),
+  const api={state,art:Object.fromEntries(['base','R','O','L','T'].map(k=>[k,(...args)=>drawn.push({kind:k,args})])),
     controls(rows){buttons=rows;},addScore(n=1){state.score+=n;},beep(){},
     finish(won,message){if(state.ended)return;state.ended=true;result={won,message};}};
   vm.runInNewContext(source,{window:{PocketOddities:{register:(m,f)=>{metadata=m;factory=f;}}}},{timeout:1000});
   const game=factory(api);game.init();
-  return{metadata,game,state,buttons:()=>buttons,result:()=>result};
+  return{metadata,game,state,buttons:()=>buttons,result:()=>result,drawn};
 }
 function calibrate(g,zeroSteps,scaleSteps){
   const z=zeroSteps>0?'zero-up':'zero-down';
@@ -57,6 +57,13 @@ test('timer expiry ends an unfinished calibration',()=>{
 test('post-completion actions cannot change score or plate',()=>{
   const g=boot();calibrate(g,2,2);calibrate(g,-2,-2);calibrate(g,3,1);
   g.game.action('zero-up');expect(g.state.score).toBe(60);expect(g.state.plate).toBe(3);
+});
+test('keeps both observed spectral lines inside the 360px game canvas',()=>{
+  const g=boot();g.game.draw();
+  const lines=g.drawn.filter(x=>x.kind==='L'&&x.args[0]===x.args[2]);
+  expect(lines).toHaveLength(2);
+  for(const line of lines)expect(line.args[0]).toBeGreaterThanOrEqual(0);
+  for(const line of lines)expect(line.args[0]).toBeLessThanOrEqual(360);
 });
 test('320px Android touchscreen calibrates all three plates using real taps',async({page})=>{
   await page.setViewportSize({width:320,height:680});await page.goto('/');

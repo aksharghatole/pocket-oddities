@@ -8,7 +8,7 @@
   ];
   function reset(s) {
     Object.assign(s, { score: 0, stage: 0, delay: 0, misses: 0, elapsed: 0,
-      remaining: 105, ended: false, dispatched: false, meet: null,
+      remaining: 105, t: 105, ended: false, dispatched: false, meet: null,
       note: 'Set the departure delay so both cars meet inside the passing loop.' });
   }
   function meetPosition(run, delay) {
@@ -76,6 +76,7 @@
           if (s.ended) return;
           s.elapsed += Math.max(0, Number(dt) || 0);
           s.remaining = Math.max(0, 105 - s.elapsed);
+          s.t = s.remaining;
           if (s.remaining <= 0) api.finish(false, 'The dispatch window expired before all three meets were cleared.');
         },
         timeout() {
@@ -96,7 +97,6 @@
           R(loopX - 16, 137, 32, 70, '#547e76', 7);
           L(loopX, 142, loopX, 202, '#a7d7b7', 2);
           T('PASSING LOOP', loopX, 126, 8, '#b7e3c9');
-          const meetX = 52 + preview / 120 * 256;
           O(52 + preview / 120 * 256, 172, 8, Math.abs(preview - run.loop) <= 2.5 ? '#9ee6bd' : '#f29b83');
           T('UPHILL  →', 95, 224, 10, '#f4d69a');
           T('←  DOWNHILL', 262, 224, 10, '#f4d69a');

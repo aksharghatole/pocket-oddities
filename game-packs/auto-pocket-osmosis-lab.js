@@ -42,7 +42,6 @@
           api.beep(620 + state.round * 80);
           const next = state.round + 1;
           if (next === rounds.length) {
-            state.ended = true;
             api.finish(true, 'All three membranes behaved as predicted. Osmosis mastered!');
           } else {
             loadRound(state, next);
@@ -53,7 +52,6 @@
           const direction = gradient > 0 ? 'RIGHT' : gradient < 0 ? 'LEFT' : 'neither side';
           state.note = 'Current gradient sends water toward ' + direction + '. Adjust the solute difference.';
           if (state.misses >= 3) {
-            state.ended = true;
             api.finish(false, 'Three flow predictions were incorrect. Review the concentration gradient and try again.');
           }
         }
@@ -104,14 +102,12 @@
           state.elapsed += Math.max(0, Number(dt) || 0);
           state.t = Math.max(0, 105 - state.elapsed);
           if (state.t <= 0) {
-            state.ended = true;
             api.finish(false, 'The lab session ended before all three experiments were completed.');
           }
         },
         timeout() {
           const state = api.state;
           if (!state.ended) {
-            state.ended = true;
             api.finish(false, 'The lab session ended before all three experiments were completed.');
           }
         },

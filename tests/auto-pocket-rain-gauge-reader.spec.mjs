@@ -88,3 +88,12 @@ test('320px Android touchscreen can record all three readings', async ({ page })
   }
   await expect(page.locator('#score')).toHaveText('60');
 });
+test('gauge endpoints remain bounded from zero through thirty millimetres', () => {
+  const run = create();
+  run.game.tap(180, 120);
+  expect(run.state.reading).toBe(30);
+  run.game.tap(180, 360);
+  expect(run.state.reading).toBe(0);
+  run.game.tap(180, 119);
+  expect(run.state.reading).toBe(0);
+});

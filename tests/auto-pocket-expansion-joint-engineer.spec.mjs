@@ -22,7 +22,7 @@ test('registers the bridge engineering puzzle and four touch controls',()=>{
 test('calculates and approves all three thermal expansion gaps for 60 points',()=>{
   const g=boot();
   raise(g,2);g.game.action('inspect');
-  raise(g,8);g.game.action('inspect');
+  raise(g,10);g.game.action('inspect');
   raise(g,3);g.game.action('inspect');
   expect(g.state.round).toBe(3);
   expect(g.state.score).toBe(60);
@@ -69,7 +69,7 @@ test('compact Android touchscreen completes all three bridge inspections',async(
   await page.getByRole('button',{name:'GAP +0.5 mm',exact:true}).tap();
   await page.getByRole('button',{name:'GAP +0.5 mm',exact:true}).tap();
   await page.getByRole('button',{name:'INSPECT JOINT',exact:true}).tap();
-  for(let i=0;i<8;i++)await page.getByRole('button',{name:'GAP +0.5 mm',exact:true}).tap();
+  for(let i=0;i<10;i++)await page.getByRole('button',{name:'GAP +0.5 mm',exact:true}).tap();
   await page.getByRole('button',{name:'INSPECT JOINT',exact:true}).tap();
   for(let i=0;i<3;i++)await page.getByRole('button',{name:'GAP +0.5 mm',exact:true}).tap();
   await page.getByRole('button',{name:'INSPECT JOINT',exact:true}).tap();

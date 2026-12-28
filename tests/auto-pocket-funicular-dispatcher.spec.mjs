@@ -69,12 +69,14 @@ test('restart restores the first route, delay, score and timer', () => {
   expect(run.state.score).toBe(0);
   expect(run.state.misses).toBe(0);
   expect(run.state.remaining).toBe(105);
+  expect(run.state.t).toBe(105);
   expect(run.state.ended).toBe(false);
 });
 
 test('timeout ends an unfinished dispatch shift', () => {
   const run = boot();
   run.game.update(105);
+  expect(run.state.t).toBe(0);
   expect(run.result.outcome?.won).toBe(false);
 });
 

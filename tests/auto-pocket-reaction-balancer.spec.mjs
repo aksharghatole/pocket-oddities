@@ -34,7 +34,7 @@ test('rejects unbalanced atom totals and ends after three incorrect checks',()=>
   expect(g.state.mistakes).toBe(3);expect(g.outcome()?.won).toBe(false);
 });
 test('accepts only the smallest whole-number ratio',()=>{
-  const g=boot();tapPlus(g,0);tapPlus(g,2);tapPlus(g,0);tapPlus(g,2);check(g);
+  const g=boot();tapPlus(g,0,3);tapPlus(g,1);tapPlus(g,2,3);check(g);
   expect(g.state.mistakes).toBe(1);expect(g.state.stage).toBe(0);
 });
 test('coefficient controls stay within one and four',()=>{

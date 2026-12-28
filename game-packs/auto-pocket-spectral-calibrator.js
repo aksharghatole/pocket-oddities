@@ -5,6 +5,8 @@
     ['Pocket Spectral Calibrator','puzzle','🌈','Calibrate a compact spectroscope by correcting its zero offset and wavelength scale across three reference plates.','Each plate contains two known reference lines: 400 nm and 700 nm. Use ZERO −/+ and SCALE −/+ to correct the instrument, then CALIBRATE. Both corrected lines must land within 1 nm. Three failed plates end the session.'],
     api => {
       const {base,R,L,O,T}=api.art;
+      const referenceLines=[400,700];
+      const toleranceNm=1;
       const plates=[
         {name:'FIELD PLATE',offset:10,scale:1.10,observed:[450,780]},
         {name:'LAB PLATE',offset:-10,scale:0.90,observed:[350,620]},
@@ -26,7 +28,7 @@
         if(name==='calibrate'){
           const p=plates[s.plate];
           const corrected=p.observed.map(v=>(v-s.zero)/s.scale);
-          const accurate=corrected.every((v,i)=>Math.abs(v-[400,700][i])<=1);
+          const accurate=corrected.every((v,i)=>Math.abs(v-referenceLines[i])<=toleranceNm);
           if(accurate){
             api.addScore(20);api.beep(700+s.plate*70);s.plate++;
             if(s.plate===plates.length){api.finish(true,'All three spectral plates are calibrated. The spectroscope is ready.');return;}
@@ -66,7 +68,7 @@
             O(x,145,5,i===0?'#8ed7ef':'#f7c77e');
             T(p.observed[i]+' nm',x,226,10,'#e5e9f2');
           }
-          T('TARGETS: 400 nm  ·  700 nm',180,242,10,'#b7c8df');
+          T('TARGETS: 400 nm  ·  700 nm  ·  ±1 nm',180,242,9,'#b7c8df');
           R(24,266,312,91,'#1b3150',12);
           T('ZERO OFFSET',103,287,10,'#9bd8e5');
           T((s.zero>0?'+':'')+s.zero+' nm',103,315,19,'#f4e5bc');

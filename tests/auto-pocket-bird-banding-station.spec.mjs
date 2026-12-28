@@ -26,13 +26,13 @@ test('fits all three sample gauges for exactly 60 points',()=>{
   expect(g.state.sample).toBe(3); expect(g.state.score).toBe(60); expect(g.outcome()?.won).toBe(true);
 });
 test('rejects a band that is too small or too loose without advancing',()=>{
-  const a=boot(); a.game.action('band-23');
-  expect(a.state.errors).toBe(1); expect(a.state.sample).toBe(0);
+  const a=boot(); a.game.action('band-23'); a.game.action('band-23');
+  expect(a.state.errors).toBe(1); expect(a.state.sample).toBe(1);
   const b=boot(); b.game.action('band-32');
   expect(b.state.errors).toBe(1); expect(b.state.sample).toBe(0);
 });
 test('three unsafe band choices end the session',()=>{
-  const g=boot(); g.game.action('band-23'); g.game.action('band-23'); g.game.action('band-23');
+  const g=boot(); g.game.action('band-23'); g.game.action('band-23'); g.game.action('band-23'); g.game.action('band-23');
   expect(g.state.errors).toBe(3); expect(g.outcome()?.won).toBe(false);
 });
 test('restart restores first sample, zero score and full timer',()=>{

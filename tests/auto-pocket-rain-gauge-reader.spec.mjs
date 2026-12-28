@@ -96,8 +96,9 @@ test('320px Android touchscreen can record all three readings', async ({ page })
   await page.getByRole('button', { name: 'Play Pocket Rain Gauge Reader', exact: true }).tap();
   await expect(page.locator('#game-title')).toHaveText('Pocket Rain Gauge Reader');
   const canvas = page.locator('#arena');
-  const bounds = await canvas.boundingBox();
   for (const mm of [13.5, 21, 7.5]) {
+    await canvas.scrollIntoViewIfNeeded();
+    const bounds = await canvas.boundingBox();
     await page.touchscreen.tap(bounds.x + bounds.width * 0.5, bounds.y + bounds.height * ((360 - mm * 8) / 450));
     await page.getByRole('button', { name: 'RECORD READING', exact: true }).tap();
   }

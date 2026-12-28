@@ -45,7 +45,7 @@
             if(s.sluiceOpen){fail(s,'Unsafe test: close the sluice first.');return;}
             s.tests++;
             const j=jobs[s.level-1];
-            if(s.flow*j.gear===j.target&&s.flow===j.flow&&s.gear===j.gear){
+            if(s.flow*s.gear===j.target&&s.flow===j.flow&&s.gear===j.gear){
               api.addScore(20);api.beep(720);
               if(s.level===jobs.length){api.finish(true,'All three millstones are turning at their proper speed!');return;}
               s.level++;fresh(s);

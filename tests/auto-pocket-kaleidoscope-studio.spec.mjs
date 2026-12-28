@@ -55,10 +55,11 @@ test('compact Android touchscreen completes all three mosaics',async({page})=>{
   await page.getByRole('button',{name:'Play Pocket Kaleidoscope Studio',exact:true}).tap();
   const coords=[[85,186],[148,186],[211,186],[148,248]];
   const canvas=page.locator('#arena');
-  const box=await canvas.boundingBox();
   for(let round=0;round<3;round++){
     for(let i=0;i<4;i++){
       await page.getByRole('button',{name:['MINT','ROSE','GOLD','VIOLET'][solution[round][i]],exact:true}).tap();
+      await canvas.scrollIntoViewIfNeeded();
+      const box=await canvas.boundingBox();
       await canvas.tap({position:{x:box.width*coords[i][0]/360,y:box.height*coords[i][1]/450}});
     }
     await page.getByRole('button',{name:'CHECK PATTERN',exact:true}).tap();

@@ -13,7 +13,7 @@
       const clamp=(n,min,max)=>Math.max(min,Math.min(max,n));
       const growth=job=>job.alpha*1e-6*job.span*job.delta*1000;
       function resetRound(m){m.gap=10;m.note='Set the joint gap, then inspect.';}
-      function end(m,won,message){m.ended=true;api.finish(won,message);}
+      function end(m,won,message){api.finish(won,message);}
       function action(name){
         const m=api.state;if(m.ended)return;
         if(name==='restart'){m.round=0;m.errors=0;m.score=0;m.remaining=120;m.t=120;m.ended=false;resetRound(m);return;}

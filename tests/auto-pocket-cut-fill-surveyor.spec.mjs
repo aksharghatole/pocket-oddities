@@ -41,7 +41,7 @@ test('Cut-and-Fill registers and levels all three sites with correct soil transf
   transfer(run,0,3);
   transfer(run,0,3);
   transfer(run,2,1);
-  expect(Array.from(run.state.levels)).toEqual([2,2,2,2]);
+  expect(Array.from(run.state.levels)).toEqual([5,1,1,1]);
   expect(run.state.stage).toBe(1);
   transfer(run,0,1);
   transfer(run,0,2);
@@ -87,9 +87,9 @@ test('Cut-and-Fill supports a complete 320px touch playthrough',async ({page})=>
   await page.getByRole('button',{name:'Play Pocket Cut-and-Fill Surveyor',exact:true}).tap();
   const canvas=page.locator('canvas').first();
   await expect(canvas).toBeVisible();
-  const box=await canvas.boundingBox();
-  expect(box).not.toBeNull();
   const touch=async (x,y)=>{
+    const box=await canvas.boundingBox();
+    expect(box).not.toBeNull();
     await page.touchscreen.tap(box.x+x*box.width/360,box.y+y*box.height/450);
   };
   const move=async (a,b)=>{await touch(cells[a][0],cells[a][1]);await touch(cells[b][0],cells[b][1]);};

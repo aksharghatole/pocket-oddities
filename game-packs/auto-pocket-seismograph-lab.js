@@ -41,7 +41,7 @@
           }
         },
         tap(x,y){
-          if(y>=340&&y<=430){
+          if(y>=160&&y<=370){
             const region=regions.find(r=>Math.abs(x-180)<=115&&Math.abs(y-r[2])<=27);
             if(region)this.action(region[0]);
           }

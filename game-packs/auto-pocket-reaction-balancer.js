@@ -2,9 +2,9 @@
 (() => {
   'use strict';
   const reactions = [
-    {name:'WATER FORMATION',species:['H₂','O₂','H₂O'],atoms:[{H:2},{O:2},{H:2,O:1}],target:[2,1,2],hint:'Hydrogen combines with oxygen to make water.'},
-    {name:'AMMONIA SYNTHESIS',species:['N₂','H₂','NH₃'],atoms:[{N:2},{H:2},{N:1,H:3}],target:[1,3,2],hint:'Nitrogen and hydrogen form ammonia.'},
-    {name:'IRON OXIDE',species:['Fe','O₂','Fe₂O₃'],atoms:[{Fe:1},{O:2},{Fe:2,O:3}],target:[4,3,2],hint:'Iron reacts with oxygen to form iron oxide.'}
+    {name:'WATER FORMATION',species:['H₂','O₂','H₂O'],atoms:[{H:2},{O:2},{H:2,O:1}],hint:'Hydrogen combines with oxygen to make water.'},
+    {name:'AMMONIA SYNTHESIS',species:['N₂','H₂','NH₃'],atoms:[{N:2},{H:2},{N:1,H:3}],hint:'Nitrogen and hydrogen form ammonia.'},
+    {name:'IRON OXIDE',species:['Fe','O₂','Fe₂O₃'],atoms:[{Fe:1},{O:2},{Fe:2,O:3}],hint:'Iron reacts with oxygen to form iron oxide.'}
   ];
   const gcd=(a,b)=>b?gcd(b,a%b):a;
   function counts(r,c){
@@ -58,9 +58,9 @@
         if(s.remaining<=0)finish(false,'The lab timer expired before all reactions were balanced.');
       }
       function tap(x,y){
-        if(y>=400){action('restart');return;}
+        if(y>=410&&y<=440){action('restart');return;}
         const s=api.state;if(s.ended)return;
-        if(y>=330&&y<=395){action('check');return;}
+        if(y>=379&&y<=406){action('check');return;}
         if(y>=225&&y<=300){
           const i=Math.min(2,Math.floor(x/120)),plus=(x%120)>=60;
           action((plus?'inc':'dec')+i);
@@ -90,9 +90,9 @@
         T('ATOM TOTALS',180,332,9,'#9bc9ef');
         T('LEFT  '+elements.map(el=>el+' '+(atom.left[el]||0)).join(' · '),180,347,10,'#b7e2c9');
         T('RIGHT '+elements.map(el=>el+' '+(atom.right[el]||0)).join(' · '),180,360,10,'#f2c2a9');
-        R(52,376,256,30,'#356b61',8);T('CHECK EQUATION',180,396,12,'#ffffff');
-        T(s.note,180,432,8,s.mistakes?'#ffb7a8':'#c7d9e9');
-        T('Tap − / + to change a coefficient',180,447,7,'#91a9bf');
+        T(s.note,180,373,7,s.mistakes?'#ffb7a8':'#c7d9e9');
+        R(52,379,256,27,'#356b61',8);T('CHECK EQUATION',180,398,12,'#ffffff');
+        R(125,410,110,26,'#40536a',7);T('RESTART',180,428,10,'#ffffff');
       }
       return {init(){reset(api.state);},action,tap,update,draw,timeout(){finish(false,'The lab timer expired before all reactions were balanced.');}};
     }

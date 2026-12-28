@@ -14,7 +14,7 @@ function boot(){
   const game=factory(api);game.init();return{metadata,state,buttons,game,outcome:()=>outcome};
 }
 function tapPlus(g,index,count=1){for(let i=0;i<count;i++)g.game.tap(90+index*120,260);}
-function check(g){g.game.tap(180,360);}
+function check(g){g.game.tap(180,390);}
 function solve(g,counts){
   for(let i=0;i<3;i++)tapPlus(g,i,counts[i]-1);
   check(g);
@@ -53,7 +53,7 @@ test('320px Android touchscreen balances all three equations using actual taps',
   await page.getByRole('button',{name:'Play Pocket Reaction Balancer',exact:true}).tap();
   const arena=page.locator('#arena');
   const plus=async(index,count=1)=>{for(let i=0;i<count;i++)await arena.tap({position:{x:90+index*120,y:260}});};
-  const verify=()=>arena.tap({position:{x:180,y:360}});
+  const verify=()=>arena.tap({position:{x:180,y:390}});
   await plus(0);await plus(2);await verify();
   await plus(1,2);await plus(2);await verify();
   await plus(0,3);await plus(1,2);await plus(2);await verify();

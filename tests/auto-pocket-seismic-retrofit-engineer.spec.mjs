@@ -25,7 +25,7 @@ test('requires a selection before inspection',()=>{
  expect(g.state.errors).toBe(0);expect(g.state.job).toBe(0);
 });
 test('rejects unsuitable retrofits and ends after three errors',()=>{
- const g=setup();solve(g,2);solve(g,0);solve(g,3);
+ const g=setup();solve(g,2);solve(g,0);solve(g,0);solve(g,3);
  expect(g.result.value?.won).toBe(false);expect(g.state.errors).toBe(3);
 });
 test('restart resets progress, errors and timer',()=>{

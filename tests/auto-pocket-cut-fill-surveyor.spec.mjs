@@ -62,10 +62,11 @@ test('Cut-and-Fill supports a complete 320px touch playthrough',async ({page})=>
   const canvas=page.locator('canvas').first();
   await expect(canvas).toBeVisible();
   const touch=async (x,y)=>{
+    await canvas.scrollIntoViewIfNeeded();
     const box=await canvas.boundingBox();
     expect(box).not.toBeNull();
     await page.touchscreen.tap(box.x+x*box.width/360,box.y+y*box.height/450);
-    await page.waitForTimeout(100);
+    await page.waitForTimeout(300);
   };
   const move=async (a,b)=>{await touch(cells[a][0],cells[a][1]);await touch(cells[b][0],cells[b][1]);};
   await move(0,3);await move(0,3);await move(2,1);

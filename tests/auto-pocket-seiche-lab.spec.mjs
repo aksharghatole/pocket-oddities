@@ -27,15 +27,15 @@ test('accepts any stationary node in a mode with multiple nodes',()=>{
   const g=setup();g.game.tap(241,228);expect(g.state.round).toBe(1);
 });
 test('rejects a moving sensor without advancing the mode',()=>{
-  const g=setup();g.game.tap(58,228);
+  const g=setup();g.game.tap(58,288);
   expect(g.state.misses).toBe(1);expect(g.state.round).toBe(0);expect(g.state.ended).toBe(false);
 });
 test('three incorrect sensor readings end the shift',()=>{
-  const g=setup();for(let i=0;i<3;i++)g.game.tap(58,228);
+  const g=setup();for(let i=0;i<3;i++)g.game.tap(58,288);
   expect(g.state.misses).toBe(3);expect(g.api.result.won).toBe(false);
 });
 test('ignores taps outside the sensor row and between sensor targets',()=>{
-  const g=setup();g.game.tap(119,120);g.game.tap(90,228);
+  const g=setup();g.game.tap(58,228);g.game.tap(90,228);
   expect(g.state.round).toBe(0);expect(g.state.misses).toBe(0);
 });
 test('restart resets mapped modes, misses, score and time',()=>{

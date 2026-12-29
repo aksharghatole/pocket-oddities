@@ -85,7 +85,7 @@
             L(180,112,180,157,'#64d5e8',3);L(180,157,172,146,'#64d5e8',3);L(180,157,188,146,'#64d5e8',3);
             for(let i=0;i<5;i++)L(140+i*10,220,135+i*10,232,'#64d5e8',2);
           }
-          T('WINDWARD',survey.answer==='west'?'EAST':'WEST',survey.answer==='north'?180:survey.answer==='east'?274:86,309,10,c.mint);
+          T('LEEWARD SLOPE: '+survey.answer.toUpperCase(),180,310,10,c.mint);
           T('Choose the leeward slope below',180,353,12,c.white);
           T(s.feedback||s.note,180,391,10,s.feedback.startsWith('RAIN')?c.mint:c.white);
           T('TIME '+Math.ceil(s.t)+'s',180,427,12,c.yellow);

@@ -13,11 +13,11 @@
    const clamp=(n,min,max)=>Math.max(min,Math.min(max,n));
    function reset(){
     const s=api.state;
-    s.round=0;s.minute=0;s.tank=50;s.pump=3;s.valve=3;s.errors=0;
+    s.score=0;s.round=0;s.minute=0;s.tank=50;s.pump=3;s.valve=3;s.errors=0;
     s.elapsed=0;s.t=110;s.ended=false;s.roundPerfect=true;
     s.note='Match pump output to demand and valve pressure to target.';
    }
-   function current(){const s=api.state,r=rounds[Math.min(s.round,2)];return{demand:r.demand[s.minute],pressure:r.pressure[s.minute],round:r};}
+   function current(){const s=api.state,r=rounds[Math.min(s.round,2)],minute=Math.min(s.minute,2);return{demand:r.demand[minute],pressure:r.pressure[minute],round:r};}
    function act(name){
     const s=api.state;if(s.ended)return;
     if(name==='restart'){reset();return;}

@@ -2,9 +2,9 @@
 (() => {
   'use strict';
   const flights = [
-    { name:'GUSTY PARK', wind:'NORTH · GUSTY', bridle:2, tail:3, clue:'Short bursts of strong wind. Keep the bridle low and add stabilizing tail.' },
-    { name:'CROSSWIND FIELD', wind:'EAST · CROSSWIND', bridle:3, tail:2, clue:'A steady side wind needs a higher bridle and a balanced tail.' },
-    { name:'LIGHT BREEZE', wind:'SOUTH · LIGHT', bridle:1, tail:1, clue:'Gentle wind needs a higher angle of attack and a short tail.' }
+    { name:'GUSTY PARK', wind:'NORTH · GUSTY', dx:0, dy:-1, bridle:2, tail:3, clue:'Short bursts of strong wind. Use a middle bridle notch and add stabilizing tail.' },
+    { name:'CROSSWIND FIELD', wind:'EAST · CROSSWIND', dx:1, dy:0, bridle:3, tail:2, clue:'A steady side wind needs a higher bridle and a balanced tail.' },
+    { name:'LIGHT BREEZE', wind:'SOUTH · LIGHT', dx:0, dy:1, bridle:1, tail:1, clue:'Gentle wind rewards a low bridle notch and a short tail.' }
   ];
   window.PocketOddities.register(
     ['Pocket Kite Tuner','strategy','🪁','Trim a kite to stay stable in three changing wind conditions.','Read each wind report. Adjust the bridle notch and tail ribbons, then launch. Find the stable trim for all three flights. Three failed launches end the session.'],
@@ -63,7 +63,7 @@
           R(24,116,312,177,'#213a55',16);
           T('WIND REPORT',180,139,11,c.yellow);
           T(f.wind,180,163,14,c.white);
-          L(180,184,180,214,'#9ad9ff',3);L(180,214,169,202,'#9ad9ff',3);L(180,214,191,202,'#9ad9ff',3);
+          const ax=180+f.dx*30,ay=199+f.dy*15;L(180-f.dx*15,199-f.dy*15,ax,ay,'#9ad9ff',3);L(ax,ay,ax-f.dx*11+f.dy*8,ay-f.dy*11-f.dx*8,'#9ad9ff',3);L(ax,ay,ax-f.dx*11-f.dy*8,ay-f.dy*11+f.dx*8,'#9ad9ff',3);
           // Kite diamond and its adjustable tail.
           L(180,239,151,210,'#ffcf79',3);L(151,210,180,181,'#ffcf79',3);
           L(180,181,209,210,'#ffcf79',3);L(209,210,180,239,'#ffcf79',3);

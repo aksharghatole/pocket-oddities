@@ -13,8 +13,7 @@
       const state=()=>api.state;
       function configure(){
         const s=state();if(!s)return;
-        api.controls(jobs[s.round].choices.map(n=>[n+' MIN','answer-'+n,true]));
-        api.controls([['3 MIN','answer-3',true],['4 MIN','answer-4',true],['5 MIN','answer-5',true],['6 MIN','answer-6',true],['8 MIN','answer-8',true],['RESTART','restart',true]]);
+        api.controls([...jobs[s.round].choices.map(n=>[n+' MIN','answer-'+n,true]),['RESTART','restart',true]]);
       }
       function reset(){
         const s=state();if(!s)return;

@@ -23,12 +23,15 @@ test('rejects an incomplete sculpture without advancing',()=>{const g=setup();g.
 test('three incorrect checks end the session',()=>{const g=setup();for(let i=0;i<3;i++)g.game.action('check');expect(g.api.result.won).toBe(false);expect(g.state.ended).toBe(true);});
 test('gold guide blocks cannot be chipped and undo restores the last chip',()=>{const g=setup();g.game.tap(84+2*48,161);expect(g.state.carved.size).toBe(0);g.game.tap(84,161);expect(g.state.carved.size).toBe(1);g.game.action('undo');expect(g.state.carved.size).toBe(0);});
 test('restart clears progress and timeout ends the game',()=>{const g=setup();g.game.tap(84,161);g.game.action('restart');expect(g.state.round).toBe(0);expect(g.state.carved.size).toBe(0);expect(g.state.errors).toBe(0);g.game.timeout();expect(g.api.result.won).toBe(false);});
-test('compact Android touchscreen carves a complete first sculpture',async({page})=>{
+test('compact Android touchscreen carves a complete first sculpture using canvas-relative coordinates',async({page})=>{
  await page.setViewportSize({width:320,height:680});await page.goto('/');
  await page.getByRole('searchbox',{name:'Search games'}).fill('Pocket Ice Sculptor');
  await page.getByRole('button',{name:'Play Pocket Ice Sculptor',exact:true}).tap();
  const canvas=page.locator('#arena');
- for(let row=0;row<5;row++)for(let col=0;col<5;col++)if(designs[0][row][col]==='0')await canvas.tap({position:{x:(84+col*48)*8/9,y:(161+row*48)*8/9}});
+ const box=await canvas.boundingBox();
+ if(!box)throw new Error('Game canvas is not visible');
+ const sx=box.width/360,sy=box.height/450;
+ for(let row=0;row<5;row++)for(let col=0;col<5;col++)if(designs[0][row][col]==='0')await canvas.tap({position:{x:(84+col*48)*sx,y:(161+row*48)*sy}});
  await page.getByRole('button',{name:/check sculpture/i}).tap();
  await expect(page.locator('#score')).toHaveText('20');
  await expect(page.locator('#game-title')).toHaveText('Pocket Ice Sculptor');

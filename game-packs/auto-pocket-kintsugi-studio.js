@@ -14,7 +14,7 @@
       ];
       function reset(s){
         s.round=0;s.rotations=[0,0,0];s.selected=0;s.misses=0;s.score=0;
-        s.timer=120;s.note='Select a shard and turn it to match the gold guide.';
+        s.timer=120;s.note='Select a shard, rotate it to the gold guide.';
         s.ended=false;
       }
       function controls(){
@@ -36,7 +36,7 @@
           }
           if(name==='rotate'){
             s.rotations[s.selected]=(s.rotations[s.selected]+1)%4;
-            s.note='Shard '+(s.selected+1)+' rotated '+s.rotations[s.selected]+' quarter-turns.';
+            s.note='Shard '+(s.selected+1)+' turned '+s.rotations[s.selected]+'/3.';
             api.beep(390);return;
           }
           if(name!=='check')return;
@@ -48,11 +48,11 @@
               return;
             }
             s.rotations=[0,0,0];s.selected=0;
-            s.note='Beautiful repair. Next vessel: '+rounds[s.round].name+'.';
+            s.note='Repair complete. Next: '+rounds[s.round].name+'.';
           }else{
             s.misses++;api.beep(155);
             const wrong=s.rotations.map((v,i)=>v===target[i]?null:i+1).filter(v=>v!==null);
-            s.note='The seams do not meet on shard '+wrong.join(', ')+'. Adjust and check again. '+s.misses+'/3 failed checks.';
+            s.note='Misaligned shards: '+wrong.join(', ')+'. Adjust and check again.';
             if(s.misses>=3)api.finish(false,'Three repair checks failed. The fragments need a steadier hand.');
           }
         },

@@ -53,7 +53,7 @@ test('draws wind arrows, mountain ridge and survey feedback',()=>{
     art:{base(){},R(){},O(){},L(...a){calls.push(a);},T(...a){calls.push(a);}},
     controls(){},addScore(){},beep(){},finish(){}};
   const game=factory(api);game.init();game.draw();
-  expect(calls.some(x=>x[0]==='MOISTURE FRONT')).toBe(false);
+  expect(calls.some(x=>x[0]==='MOISTURE FRONT')).toBe(true);
   expect(calls.length).toBeGreaterThan(10);
 });
 test('320px Android touchscreen completes all three surveys',async({page})=>{

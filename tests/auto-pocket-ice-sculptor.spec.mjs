@@ -30,7 +30,7 @@ test('compact Android touchscreen carves a complete first sculpture',async({page
  await page.getByRole('button',{name:'Play Pocket Ice Sculptor',exact:true}).tap();
  const canvas=page.locator('#arena');
  for(let row=0;row<5;row++)for(let col=0;col<5;col++)
-  if(designs[0][row][col]==='0')await canvas.tap({position:{x:84+col*48,y:161+row*48}});
+  if(designs[0][row][col]==='0')await canvas.tap({position:{x:(84+col*48)*8/9,y:(161+row*48)*8/9}});
  await page.getByRole('button',{name:'CHECK SCULPTURE',exact:true}).tap();
  await expect(page.locator('#score')).toHaveText('20');
  await expect(page.locator('#game-title')).toHaveText('Pocket Ice Sculptor');

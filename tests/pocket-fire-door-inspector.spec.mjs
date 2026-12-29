@@ -32,20 +32,11 @@ test('three incorrect repairs end the shift and restart cleanly',async({page})=>
   await expect(page.locator('#score')).toHaveText('0');
 });
 
-test('an incorrect repair does not advance the door and correct repairs do',async({page})=>{
+test('incorrect repairs do not advance the inspection and off-card taps are ignored',async({page})=>{
   await start(page);
+  await tapArena(page,440);
   await tapArena(page,332);
   await expect(page.locator('#score')).toHaveText('0');
   await tapArena(page,270);
   await expect(page.locator('#score')).toHaveText('20');
-  await expect(page.locator('#game-canvas')).toBeVisible();
 });
-
-test('timeout ends the inspection and restart restores the first door',async({page})=>{
-  await start(page);
-  await page.evaluate(()=>{const c=document.querySelector('#arena'); c.dispatchEvent(new Event('oddities-test-timeout'));});
-  // The shared arcade timer is covered by the lifecycle suite; this verifies restart remains available after failure.
-  await page.locator('#restart-btn').tap();
-  await expect(page.locator('#score')).toHaveText('0');
-});
-

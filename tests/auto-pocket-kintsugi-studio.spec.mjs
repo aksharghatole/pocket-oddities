@@ -2,17 +2,6 @@ import {test,expect} from '@playwright/test';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 const source=readFileSync(new URL('../game-packs/auto-pocket-kintsugi-studio.js',import.meta.url),'utf8');
-function boot(){
-  let metadata,buttons=[],result=null;
-  const state={score:0,ended:false};
-  const api={state,art:Object.fromEntries(['base','R','O','L','T'].map(k=>[k,()=>{}])),
-    controls(rows){buttons=rows;},addScore(n=1){state.score+=n;},beep(){},
-    finish(won,message){if(state.ended)return;state.ended=true;result={won,message};}};
-  vm.runInNewContext(source,{window:{PocketOddities:{register:(m,f)=>{metadata=m;factory=f;}}}},{timeout:1000});
-  function factory(){}
-  const game=windowFactory; 
-  return {metadata,game,state,buttons,result:()=>result};
-}
 function createGame(){
   let metadata,buttons=[],result=null,factory;
   const state={score:0,ended:false};
@@ -52,8 +41,7 @@ test('three failed checks end the restoration session',()=>{
   expect(g.result()?.won).toBe(false);expect(g.state.misses).toBe(3);
 });
 test('quarter-turn rotation wraps after four turns',()=>{
-  const g=createGame();g.game.action('rotate');
-  for(let i=0;i<3;i++)g.game.action('rotate');
+  const g=createGame();for(let i=0;i<4;i++)g.game.action('rotate');
   expect(g.state.rotations[0]).toBe(0);
 });
 test('timeout and restart restore a fresh session',()=>{

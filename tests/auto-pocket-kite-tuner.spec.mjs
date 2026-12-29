@@ -24,7 +24,7 @@ test('three correct trims earn exactly 60 points',()=>{
   const g=boot();
   g.game.action('tail-up');g.game.action('launch');
   expect(g.state.round).toBe(1);expect(g.state.score).toBe(20);
-  g.game.action('bridle-up');g.game.action('tail-down');g.game.action('launch');
+  g.game.action('bridle-up');g.game.action('launch');
   expect(g.state.round).toBe(2);expect(g.state.score).toBe(40);
   g.game.action('bridle-down');g.game.action('tail-down');g.game.action('launch');
   expect(g.state.score).toBe(60);expect(g.outcome()?.won).toBe(true);

@@ -16,7 +16,7 @@
     },
     {
       name: 'SUMMIT ARRAY · STRONG ANOMALY',
-      gas: '7.8 t/day', tremor: '12 / 10', tilt: '2.7 mm/day',
+      gas: '7.8 t/day', tremor: '9 / 10', tilt: '2.7 mm/day',
       expected: 'warning',
       note: 'All three fictional signals show a pronounced departure from baseline.'
     }

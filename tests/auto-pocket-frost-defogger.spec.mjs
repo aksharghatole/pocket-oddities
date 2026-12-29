@@ -16,7 +16,7 @@ test('registers a thermal diffusion puzzle with undo and restart controls',()=>{
 test('clears all three windows and earns exactly 60 points',()=>{const g=boot();solve(g);expect(g.result().won).toBe(true);expect(g.state.score).toBe(60);expect(g.state.round).toBe(3);});
 test('a heat pulse warms its selected pane and orthogonal neighbours only',()=>{const g=boot();pulse(g,4);expect(g.state.frost).toEqual([2,2,1,2,2,2,2,2,2]);});
 test('undo restores the complete frost field and pulse budget',()=>{const g=boot();pulse(g,4);expect(g.state.movesLeft).toBe(5);g.game.action('undo');expect(g.state.movesLeft).toBe(6);expect(g.state.frost).toEqual([2,3,1,3,3,3,2,3,2]);});
-test('three wasted heat pulses end the defogging shift',()=>{const g=boot();pulse(g,4);pulse(g,4);pulse(g,4);pulse(g,4);pulse(g,4);pulse(g,4);expect(g.result().won).toBe(false);expect(g.state.misses).toBe(3);});
+test('three failed defogging attempts end the shift',()=>{const g=boot();for(let attempt=0;attempt<3;attempt++)for(let pulseCount=0;pulseCount<4;pulseCount++)pulse(g,4);expect(g.result().won).toBe(false);expect(g.state.misses).toBe(3);});
 test('restart resets score, window, frost, pulse budget and timer',()=>{const g=boot();pulse(g,0);g.state.misses=2;g.game.action('restart');expect(g.state.round).toBe(0);expect(g.state.score).toBe(0);expect(g.state.misses).toBe(0);expect(g.state.movesLeft).toBe(6);expect(g.state.t).toBe(100);expect(g.state.frost).toEqual([2,3,1,3,3,3,2,3,2]);});
 test('timeout ends an unfinished defogging session',()=>{const g=boot();g.game.timeout();expect(g.result().won).toBe(false);expect(g.state.ended).toBe(true);});
 test('compact Android touchscreen clears all three windows with real canvas taps',async({page})=>{

@@ -48,7 +48,7 @@ test('timeout ends an unfinished tank shift',()=>{
 });
 test('compact Android touchscreen maps three nodes with real canvas taps',async({page})=>{
   await page.setViewportSize({width:320,height:680});await page.goto('/');
-  await page.getByRole('searchbox',{name:'FIND A GAME'}).fill('Pocket Seiche Lab');
+  await page.getByRole('searchbox',{name:'Search games'}).fill('Pocket Seiche Lab');
   await page.getByRole('button',{name:'Play Pocket Seiche Lab',exact:true}).tap();
   await expect(page.locator('#game-title')).toHaveText('Pocket Seiche Lab');
   const canvas=page.locator('#arena'),rect=await canvas.boundingBox();

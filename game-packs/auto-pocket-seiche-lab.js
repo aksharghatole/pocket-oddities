@@ -22,7 +22,7 @@
         if(s.ended||s.round>=rounds.length||y<145||y>310)return;
         let index=0,best=Infinity;
         xs.forEach((px,i)=>{const d=Math.abs(px-x);if(d<best){best=d;index=i;}});
-        if(best>24)return;
+        if(best>24||Math.abs(y-(228-current(s).values[index]*20))>30)return;
         if(current(s).values[index]===0){
           api.addScore(20);api.beep(620+s.round*90);s.round++;
           if(s.round===rounds.length){

@@ -24,7 +24,7 @@ test('compact Android touchscreen completes all three reservoir cycles with real
  await page.getByRole('button',{name:'Play Pocket Water Tower Operator',exact:true}).tap();
  let pump=3,valve=3;
  async function adjust(field,target){const down=page.getByRole('button',{name:field==='pump'?'PUMP DOWN':'VALVE DOWN'});const up=page.getByRole('button',{name:field==='pump'?'PUMP UP':'VALVE UP'});let current=field==='pump'?pump:valve;while(current<target){await up.tap();current++;}while(current>target){await down.tap();current--;}if(field==='pump')pump=current;else valve=current;}
- for(let r=0;r<3;r++)for(let m=0;m<3;m++){await adjust('pump',demand[r][m]);await adjust('valve',pressure[r][m]);await page.getByRole('button',{name:'ADVANCE MINUTE'}).tap();}
+ for(let r=0;r<3;r++){for(let m=0;m<3;m++){await adjust('pump',demand[r][m]);await adjust('valve',pressure[r][m]);await page.getByRole('button',{name:'ADVANCE MINUTE'}).tap();}pump=3;valve=3;}
  await expect(page.locator('#score')).toHaveText('60');
  await expect(page.locator('#game-title')).toHaveText('Pocket Water Tower Operator');
 });

@@ -111,7 +111,7 @@
           }
           R(28,397,304,38,'#243f4c',10);
           T('CHIPPED '+state.carved.size+' / 25   ·   ERRORS '+state.errors+'/3',180,421,11,'#f1f6f2');
-          T(state.note,180,455,9,'#b9d4d5');
+          T(state.note,180,442,9,'#b9d4d5');
         }
       };
     }

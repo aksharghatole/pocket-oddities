@@ -14,8 +14,7 @@ function setup(){
  const game=factory(api);game.init();return{metadata,state,api,game};
 }
 function carveRound(g,round){
- for(let row=0;row<5;row++)for(let col=0;col<5;col++)
-  if(designs[round][row][col]==='0')g.game.tap(84+col*48,161+row*48);
+ for(let row=0;row<5;row++)for(let col=0;col<5;col++)if(designs[round][row][col]==='0')g.game.tap(84+col*48,161+row*48);
  g.game.action('check');
 }
 test('registers one 5x5 touch-first ice carving game',()=>{const g=setup();expect(g.metadata.slice(0,2)).toEqual(['Pocket Ice Sculptor','puzzle']);expect(g.api.buttons.map(x=>x[1])).toEqual(['undo','check','restart']);expect(g.state.t).toBe(120);});
@@ -29,9 +28,8 @@ test('compact Android touchscreen carves a complete first sculpture',async({page
  await page.getByRole('searchbox',{name:'Search games'}).fill('Pocket Ice Sculptor');
  await page.getByRole('button',{name:'Play Pocket Ice Sculptor',exact:true}).tap();
  const canvas=page.locator('#arena');
- for(let row=0;row<5;row++)for(let col=0;col<5;col++)
-  if(designs[0][row][col]==='0')await canvas.tap({position:{x:(84+col*48)*8/9,y:(161+row*48)*8/9}});
- await page.getByRole('button',{name:'CHECK SCULPTURE',exact:true}).tap();
+ for(let row=0;row<5;row++)for(let col=0;col<5;col++)if(designs[0][row][col]==='0')await canvas.tap({position:{x:(84+col*48)*8/9,y:(161+row*48)*8/9}});
+ await page.getByRole('button',{name:/check sculpture/i}).tap();
  await expect(page.locator('#score')).toHaveText('20');
  await expect(page.locator('#game-title')).toHaveText('Pocket Ice Sculptor');
 });

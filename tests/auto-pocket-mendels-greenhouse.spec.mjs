@@ -119,15 +119,10 @@ test('320px Android touchscreen grows all three target traits with real taps', a
   await page.goto('/');
   await page.getByRole('searchbox', { name: 'Search games' }).fill("Mendel's Greenhouse");
   await page.getByRole('button', { name: "Play Pocket Mendel's Greenhouse", exact: true }).tap();
-  await page.getByRole('button', { name: 'SEED: t', exact: true }).tap();
-  await page.getByRole('button', { name: 'POLLEN: t', exact: true }).tap();
-  await page.getByRole('button', { name: 'GROW SEED', exact: true }).tap();
-  await page.getByRole('button', { name: 'SEED: T', exact: true }).tap();
-  await page.getByRole('button', { name: 'POLLEN: t', exact: true }).tap();
-  await page.getByRole('button', { name: 'GROW SEED', exact: true }).tap();
-  await page.getByRole('button', { name: 'SEED: T', exact: true }).tap();
-  await page.getByRole('button', { name: 'POLLEN: T', exact: true }).tap();
-  await page.getByRole('button', { name: 'GROW SEED', exact: true }).tap();
+  const canvas = page.locator('canvas');
+  for (const [x, y] of [[90, 300], [260, 300], [180, 370], [90, 260], [260, 300], [180, 370], [90, 260], [260, 260], [180, 370]]) {
+    await canvas.tap({ position: { x, y } });
+  }
   await expect(page.locator('#score')).toHaveText('60');
   await expect(page.locator('#game-overlay')).toBeVisible();
   expect(errors).toEqual([]);

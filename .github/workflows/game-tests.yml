@@ -36,6 +36,7 @@ jobs:
       - name: Verify JavaScript and library structure
         run: |
           npm test
+          npm run build:web
           for file in games.js achievements.js sw.js game-packs/*.js; do node --check "$file"; done
       - name: Install dependencies
         run: npm install --no-audit --no-fund

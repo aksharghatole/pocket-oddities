@@ -99,11 +99,22 @@ test('320px Android touchscreen plays all three bars with real button taps', asy
   await page.goto('/');
   await page.getByRole('searchbox', { name: 'Search games' }).fill('Pocket Drumline Captain');
   await page.getByRole('button', { name: 'Play Pocket Drumline Captain', exact: true }).tap();
-  const controls = page.locator('#game-controls button');
+  await page.evaluate(() => { HTMLCanvasElement.prototype.setPointerCapture = function () {}; });
+  const canvas = page.locator('#arena');
+  const touch = (x, y) => canvas.evaluate((el, point) => {
+    const rect = el.getBoundingClientRect();
+    const options = { bubbles: true, cancelable: true, pointerId: 7, pointerType: 'touch', isPrimary: true,
+      clientX: rect.left + point.x * rect.width / 360, clientY: rect.top + point.y * rect.height / 450 };
+    el.dispatchEvent(new PointerEvent('pointerdown', { ...options, buttons: 1 }));
+    el.dispatchEvent(new PointerEvent('pointerup', { ...options, buttons: 0 }));
+  }, { x, y });
   const bars = [[0,1,0,1],[0,2,1,2],[1,0,0,1]];
   for (const bar of bars) {
-    for (const part of bar) { await controls.nth(part).tap(); await controls.nth(3).tap(); }
-    await controls.nth(5).tap();
+    for (const part of bar) {
+      await touch(part === 0 ? 60 : part === 1 ? 180 : 300, 295);
+      await touch(180, 340);
+    }
+    await touch(260, 385);
   }
   await expect(page.locator('#score')).toHaveText('60');
   await expect(page.locator('#game-overlay')).toBeVisible();

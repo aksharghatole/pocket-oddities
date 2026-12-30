@@ -13,7 +13,7 @@
       'Choose the correct gear ratio, crank until the load reaches its marked height, then LOCK PAWL to secure it. The load card gives a hint for each job. Changing gears after winding or overshooting wastes a lift. Complete all three lifts for 60 points; three failed lifts end the shift.'],
     api => {
       const { base, R, O, L, T } = api.art;
-      const s = api.state;
+      let s;
       function controls() {
         api.controls([
           ['GEAR 1:1', 'gear-1', true],
@@ -84,7 +84,7 @@
         }
       }
       return {
-        init() { reset(); },
+        init() { s = api.state; reset(); },
         action,
         tap(x, y) {
           if (s.ended) return;

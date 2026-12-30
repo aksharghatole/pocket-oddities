@@ -63,16 +63,27 @@ test('three incorrect crosses end the greenhouse session', () => {
   expect(g.outcome()?.won).toBe(false);
 });
 
-test('does not accept an allele that a parent does not carry', () => {
+test('ignores unknown allele actions and updates labels for each breeding card', () => {
   const g = boot();
-  g.game.action('seed-dominant');
-  g.game.action('pollen-dominant');
-  expect(g.state.seedAllele).toBe('T');
-  expect(g.state.pollenAllele).toBe('T');
-  g.game.action('restart');
-  cross(g, 'seed-dominant', 'pollen-dominant');
-  expect(g.state.misses).toBe(1);
-  expect(g.state.round).toBe(0);
+  g.game.action('seed-unknown');
+  g.game.action('pollen-unknown');
+  expect(g.state.seedAllele).toBe('');
+  expect(g.state.pollenAllele).toBe('');
+  cross(g, 'seed-recessive', 'pollen-recessive');
+  expect(g.buttons.slice(0, 4).map(row => row[0])).toEqual(['SEED: P', 'SEED: p', 'POLLEN: P', 'POLLEN: p']);
+  cross(g, 'seed-dominant', 'pollen-recessive');
+  expect(g.buttons.slice(0, 4).map(row => row[0])).toEqual(['SEED: S', 'SEED: s', 'POLLEN: S', 'POLLEN: s']);
+});
+
+test('canvas taps select each parent allele and grow the selected cross', () => {
+  const g = boot();
+  g.game.tap(90, 300);
+  g.game.tap(260, 300);
+  expect(g.state.seedAllele).toBe('t');
+  expect(g.state.pollenAllele).toBe('t');
+  g.game.tap(180, 370);
+  expect(g.state.round).toBe(1);
+  expect(g.state.score).toBe(20);
 });
 
 test('restart resets score, misses, selected alleles and timer; timeout ends play', () => {

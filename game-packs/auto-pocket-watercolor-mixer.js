@@ -11,8 +11,9 @@
   const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
   function pigmentColor(mix){
     const [r,y,b]=mix;
-    const channel=(v)=>Math.round(clamp(v,0,255));
-    return 'rgb('+channel(255-b*28-y*5)+','+channel(255-r*26-b*22)+','+channel(255-r*25-y*38)+')';
+    const channel=v=>Math.round(clamp(v,0,255));
+    // A small subtractive-pigment model: each wash absorbs selected light channels.
+    return 'rgb('+channel(255-b*38-y*5)+','+channel(255-r*26-b*16)+','+channel(255-r*25-y*24)+')';
   }
   window.PocketOddities.register(
     ['Pocket Watercolor Mixer','puzzle','🎨','Blend red, yellow and blue watercolor washes to recreate three gallery swatches.','Use the six pigment buttons to add or remove drops (0–4). Compare your wash with the reference swatch, then submit. Match all three recipes for 60 points. Three incorrect submissions end the session.'],
@@ -40,8 +41,7 @@
         const match=name.match(/^(red|yellow|blue)-(up|down)$/);
         if(!match)return;
         const index=labels.findIndex(label=>label.toLowerCase()===match[1]);
-        const delta=match[2]==='up'?1:-1;
-        s.mix[index]=clamp(s.mix[index]+delta,0,4);
+        s.mix[index]=clamp(s.mix[index]+(match[2]==='up'?1:-1),0,4);
         s.feedback='';
       }
       return{

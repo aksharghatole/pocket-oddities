@@ -30,7 +30,7 @@
       }
       return {
         init(){
-          const m=api.state;m.round=0;m.misses=0;m.t=105;m.elapsed=0;m.yaw=0;m.pitch='balanced';m.note='Align the first turbine.';
+          const m=api.state;m.score=0;m.ended=false;m.round=0;m.misses=0;m.t=105;m.elapsed=0;m.yaw=0;m.pitch='balanced';m.note='Align the first turbine.';
           api.controls([
             ['ROTATE LEFT','yaw-left'],['ROTATE RIGHT','yaw-right'],
             ['LOW PITCH','pitch-low'],['BALANCED PITCH','pitch-balanced'],['HIGH PITCH','pitch-high'],
@@ -38,8 +38,9 @@
           ]);
         },
         action(name){
-          const m=api.state;if(m.ended)return;
+          const m=api.state;
           if(name==='restart'){m.score=0;m.ended=false;m.round=0;m.misses=0;m.t=105;m.elapsed=0;resetSettings(m);m.note='Align the first turbine.';return;}
+          if(m.ended)return;
           if(name==='yaw-left'){m.yaw=angle(m.yaw-45);return;}
           if(name==='yaw-right'){m.yaw=angle(m.yaw+45);return;}
           if(name==='pitch-low'||name==='pitch-balanced'||name==='pitch-high'){m.pitch=name.slice(6);return;}

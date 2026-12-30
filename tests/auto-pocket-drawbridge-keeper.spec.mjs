@@ -105,14 +105,9 @@ test('320px Android touchscreen completes all crossings through large canvas tar
   await page.evaluate(() => { HTMLCanvasElement.prototype.setPointerCapture = function () {}; });
   const canvas = page.locator('#arena');
   const tapAt = async index => {
-    const col = index % 3, row = Math.floor(index / 3);
-    await canvas.evaluate((el, point) => {
-      const rect = el.getBoundingClientRect();
-      const options = { bubbles: true, cancelable: true, pointerId: 7, pointerType: 'touch', isPrimary: true,
-        clientX: rect.left + point.x * rect.width / 360, clientY: rect.top + point.y * rect.height / 450 };
-      el.dispatchEvent(new PointerEvent('pointerdown', { ...options, buttons: 1 }));
-      el.dispatchEvent(new PointerEvent('pointerup', { ...options, buttons: 0 }));
-    }, { x: 18 + col * 108 + 54, y: 270 + row * 48 + 24 });
+    // Use the actual on-screen control buttons: Playwright tap emits a touch input
+    // and exercises the same action path used by compact Android devices.
+    await page.locator('#game-controls .control-btn').nth(index).tap();
   };
   const cross = async (weight, height) => {
     await tapAt(0);

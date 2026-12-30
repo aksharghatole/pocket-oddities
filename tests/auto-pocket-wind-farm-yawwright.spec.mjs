@@ -70,6 +70,18 @@ test('restart clears score, round, misses, yaw, pitch and timer', () => {
   expect(r.state.t).toBe(105);
   expect(r.state.ended).toBe(false);
 });
+test('restart remains available after a failed shift', () => {
+  const r=boot();
+  for(let i=0;i<3;i++)r.game.action('test');
+  expect(r.state.ended).toBe(true);
+  r.game.action('restart');
+  expect(r.state.ended).toBe(false);
+  expect(r.state.misses).toBe(0);
+  expect(r.state.round).toBe(0);
+  expect(r.state.score).toBe(0);
+  r.game.action('yaw-right');
+  expect(r.state.yaw).toBe(45);
+});
 test('timer expiry ends an unfinished wind-farm shift', () => {
   const r=boot();r.game.update(106);
   expect(r.result.outcome?.won).toBe(false);

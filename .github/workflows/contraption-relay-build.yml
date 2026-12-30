@@ -1,0 +1,26 @@
+name: Validate Pocket Contraption Relay web build
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'game-packs/auto-pocket-contraption-relay.js'
+      - 'tests/auto-pocket-contraption-relay.spec.mjs'
+      - '.github/workflows/contraption-relay-build.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  web-build:
+    name: Library tests and production web build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify library
+        run: npm test
+      - name: Check game syntax
+        run: node --check game-packs/auto-pocket-contraption-relay.js
+      - name: Build production web bundle
+        run: npm run build:web

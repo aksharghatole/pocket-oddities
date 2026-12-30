@@ -41,7 +41,7 @@ test('crosses all three target genotypes for exactly 60 points', () => {
   expect(g.state.round).toBe(1);
   cross(g, 'seed-dominant', 'pollen-recessive'); // Pp × pp -> Pp
   expect(g.state.round).toBe(2);
-  cross(g, 'seed-dominant', 'pollen-dominant'); // Ss × Ss -> SS
+  cross(g, 'seed-dominant', 'pollen-recessive'); // Ss × Ss -> Ss
   expect(g.state.round).toBe(3);
   expect(g.state.score).toBe(60);
   expect(g.outcome()?.won).toBe(true);
@@ -53,7 +53,16 @@ test('rejects an incorrect genotype without advancing the breeding card', () => 
   expect(g.state.misses).toBe(1);
   expect(g.state.round).toBe(0);
   expect(g.state.score).toBe(0);
-  expect(g.state.feedback).toContain('NOT THE TARGET GENOTYPE');
+  expect(g.state.feedback).toContain('NOT THE TARGET TRAIT');
+});
+
+test('accepts both homozygous and heterozygous forms of dominant traits', () => {
+  const g = boot();
+  cross(g, 'seed-recessive', 'pollen-recessive'); // tt
+  cross(g, 'seed-dominant', 'pollen-dominant'); // PP is still purple
+  cross(g, 'seed-dominant', 'pollen-dominant'); // SS is still smooth
+  expect(g.state.score).toBe(60);
+  expect(g.outcome()?.won).toBe(true);
 });
 
 test('three incorrect crosses end the greenhouse session', () => {

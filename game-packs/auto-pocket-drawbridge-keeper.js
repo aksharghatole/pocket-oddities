@@ -1,31 +1,23 @@
-/* Pocket Drawbridge Keeper — time a safe canal crossing with counterweights and span height. */
+/* Pocket Drawbridge Keeper — operate a canal span safely for three vessels. */
 (() => {
   'use strict';
   const jobs = [
-    { ship: 'CANAL BARGE', weight: 'light', height: 'half', clue: 'A shallow barge needs the light counterweight and a half lift.' },
-    { ship: 'TALL SCHOONER', weight: 'heavy', height: 'full', clue: 'The schooner mast needs a heavy counterweight and full lift.' },
-    { ship: 'RIVER TUG', weight: 'light', height: 'full', clue: 'The tug is low, but its deck crane needs the full opening.' }
+    { ship: 'CANAL BARGE', weight: 'light', height: 'half', clue: 'Shallow barge: LIGHT counterweight · HALF lift' },
+    { ship: 'TALL SCHOONER', weight: 'heavy', height: 'full', clue: 'Tall mast: HEAVY counterweight · FULL lift' },
+    { ship: 'RIVER TUG', weight: 'light', height: 'full', clue: 'Deck crane: LIGHT counterweight · FULL lift' }
+  ];
+  const buttons = [
+    ['GATES', 'gates'], ['LIGHT WT', 'weight-light'], ['HEAVY WT', 'weight-heavy'],
+    ['HALF LIFT', 'height-half'], ['FULL LIFT', 'height-full'], ['RAISE', 'raise'],
+    ['SIGNAL', 'signal'], ['LOWER', 'lower'], ['RESTART', 'restart']
   ];
   window.PocketOddities.register(
     ['Pocket Drawbridge Keeper', 'strategy', '🌉',
       'Operate a canal drawbridge by closing road gates, balancing its counterweight and opening the span for each vessel.',
-      'Close the road gates, choose the counterweight and lift height shown by the vessel clue, then RAISE SPAN, SIGNAL SHIP and LOWER SPAN. A wrong setup or unsafe sequence costs a life. Guide all three vessels through before the 110-second watch ends.'],
+      'Read each vessel clue. Close the road gates, choose its counterweight and lift height, then raise the span, signal the ship and lower the bridge. Three unsafe operations end the watch. Complete all three crossings before time runs out.'],
     api => {
       const { base, R, O, L, T } = api.art;
       const s = api.state;
-      function controls() {
-        api.controls([
-          ['CLOSE ROAD GATES', 'gates', true],
-          ['LIGHT COUNTERWEIGHT', 'weight-light', true],
-          ['HEAVY COUNTERWEIGHT', 'weight-heavy', true],
-          ['HALF LIFT', 'height-half', true],
-          ['FULL LIFT', 'height-full', true],
-          ['RAISE SPAN', 'raise', true],
-          ['SIGNAL SHIP', 'signal', true],
-          ['LOWER SPAN', 'lower', true],
-          ['RESTART', 'restart', true]
-        ]);
-      }
       function resetJob() {
         s.gatesClosed = false; s.weight = ''; s.heightChoice = '';
         s.spanRaised = false; s.shipPassed = false;
@@ -33,8 +25,8 @@
       function reset() {
         Object.assign(s, { score: 0, round: 0, misses: 0, elapsed: 0, t: 110, ended: false,
           gatesClosed: false, weight: '', heightChoice: '', spanRaised: false, shipPassed: false,
-          note: 'Close the road gates before preparing the span.' });
-        controls();
+          note: 'Prepare the first vessel.' });
+        api.controls(buttons.map(([label, action]) => [label, action, true]));
       }
       function fail(message) {
         s.misses++;
@@ -49,40 +41,36 @@
         const job = jobs[s.round];
         if (!job) return;
         if (name === 'gates') {
-          if (s.spanRaised) { fail('Road gates cannot be reset while the span is raised.'); return; }
+          if (s.spanRaised) { fail('Lower the span before resetting road gates.'); return; }
           s.gatesClosed = true;
-          s.note = 'Road gates locked. Set the counterweight and lift height.';
+          s.note = 'Road gates locked. Set the load and lift.';
         } else if (name === 'weight-light' || name === 'weight-heavy') {
-          if (s.spanRaised) { fail('Counterweights cannot be changed while the span is raised.'); return; }
+          if (s.spanRaised) { fail('Counterweights cannot change while raised.'); return; }
           s.weight = name.slice(7);
           s.note = s.weight.toUpperCase() + ' counterweight selected.';
         } else if (name === 'height-half' || name === 'height-full') {
-          if (s.spanRaised) { fail('Lift height cannot be changed while the span is raised.'); return; }
+          if (s.spanRaised) { fail('Lift height cannot change while raised.'); return; }
           s.heightChoice = name.slice(7);
           s.note = s.heightChoice.toUpperCase() + ' lift selected.';
         } else if (name === 'raise') {
-          if (!s.gatesClosed) { fail('The road gates were open. Stop the bridge before raising it.'); return; }
+          if (!s.gatesClosed) { fail('Road gates were open.'); return; }
           if (s.weight !== job.weight || s.heightChoice !== job.height) {
-            fail('The counterweight or lift height was wrong. Reset and read the vessel clue.');
-            return;
+            fail('Incorrect counterweight or lift height. Read the vessel clue.'); return;
           }
           s.spanRaised = true;
-          s.note = 'Span secured. Signal ' + job.ship + ' through the opening.';
+          s.note = 'Span secured. Signal ' + job.ship + ' through.';
           api.beep(420);
         } else if (name === 'signal') {
           if (!s.spanRaised) { fail('The ship cannot pass while the bridge is down.'); return; }
           if (s.shipPassed) return;
           s.shipPassed = true;
-          s.note = job.ship + ' cleared the bridge. Lower the span.';
+          s.note = job.ship + ' cleared. Lower the span.';
           api.beep(620);
         } else if (name === 'lower') {
-          if (!s.spanRaised || !s.shipPassed) { fail('Lowering before the vessel clears would cause a collision.'); return; }
+          if (!s.spanRaised || !s.shipPassed) { fail('Wait until the vessel clears before lowering.'); return; }
           api.addScore(20);
           s.round++;
-          if (s.round >= jobs.length) {
-            api.finish(true, 'All three vessels crossed safely. The canal is open!');
-            return;
-          }
+          if (s.round >= jobs.length) { api.finish(true, 'All three vessels crossed safely. The canal is open!'); return; }
           resetJob();
           s.note = 'Crossing complete. Prepare ' + jobs[s.round].ship + '.';
           api.beep(700);
@@ -92,10 +80,12 @@
         init() { reset(); },
         action,
         tap(x, y) {
-          if (s.ended) return;
-          if (y > 275 && y < 345) action(x < 180 ? 'weight-light' : 'weight-heavy');
-          else if (y >= 345 && y < 400) action(x < 180 ? 'height-half' : 'height-full');
-          else if (y >= 400) action('raise');
+          // Large 3×3 canvas targets remain reliable on compact Android screens.
+          if (s.ended || x < 18 || x >= 342 || y < 270 || y >= 414) return;
+          const col = Math.floor((x - 18) / 108);
+          const row = Math.floor((y - 270) / 48);
+          const item = buttons[row * 3 + col];
+          if (item) action(item[1]);
         },
         update(dt) {
           if (s.ended) return;
@@ -110,29 +100,26 @@
           const job = jobs[Math.min(s.round, jobs.length - 1)];
           base('#172b3a');
           R(0, 0, 360, 450, '#172b3a');
-          T('DRAWBRIDGE KEEPER', 180, 30, 19, '#f5d18a');
-          T('VESSEL ' + Math.min(s.round + 1, 3) + '/3  ·  FAILURES ' + s.misses + '/3', 180, 55, 10, '#b8d5e2');
-          R(20, 70, 320, 68, '#29485a', 12);
-          T(job.ship, 180, 94, 16, '#f5d18a');
-          T(job.clue, 180, 119, 10, '#ffffff');
-          R(22, 160, 316, 100, '#1e5b72', 12);
-          R(22, 207, 316, 53, '#b8a47a', 5);
-          R(30, 183, 300, 24, '#647b82', 4);
-          R(40, 185, 280, 7, '#e2c58e', 2);
-          const deckY = s.spanRaised ? (s.heightChoice === 'full' ? 155 : 180) : 202;
-          R(105, deckY, 150, 12, '#c88b52', 3);
-          for (let i = 0; i < 5; i++) R(112 + i * 28, deckY + 2, 2, 8, '#714d38');
-          O(180, 217, 17, '#f0b85f');
-          if (s.gatesClosed) { R(42, 170, 7, 42, '#f2d16d', 2); R(311, 170, 7, 42, '#f2d16d', 2); }
-          if (s.spanRaised) T('SPAN RAISED', 180, 151, 10, '#a9f0cb');
-          else T('SPAN DOWN', 180, 151, 10, '#ffffff');
-          R(24, 280, 312, 90, '#29485a', 10);
-          T('GATES ' + (s.gatesClosed ? 'LOCKED' : 'OPEN') + '   WEIGHT ' + (s.weight || '—').toUpperCase(), 180, 302, 10, '#ffffff');
-          T('LIFT ' + (s.heightChoice || '—').toUpperCase() + '   SHIP ' + (s.shipPassed ? 'CLEARED' : 'WAITING'), 180, 324, 10, '#ffffff');
-          T(s.note, 180, 353, 10, '#f5d18a');
-          R(24, 382, 312, 45, '#203c4e', 9);
-          T('CLOSE GATES → SET LOAD → RAISE → SIGNAL → LOWER', 180, 400, 9, '#ffffff');
-          T('CANAL CONTROL · ' + Math.ceil(s.t) + ' SEC', 180, 440, 10, '#9ed8e8');
+          T('DRAWBRIDGE KEEPER', 180, 27, 19, '#f5d18a');
+          T('VESSEL ' + Math.min(s.round + 1, 3) + '/3  ·  FAILURES ' + s.misses + '/3', 180, 51, 10, '#b8d5e2');
+          R(20, 66, 320, 62, '#29485a', 12);
+          T(job.ship, 180, 88, 15, '#f5d18a');
+          T(job.clue, 180, 111, 10, '#ffffff');
+          R(22, 139, 316, 93, '#1e5b72', 12);
+          R(22, 192, 316, 40, '#b8a47a', 5);
+          R(30, 166, 300, 24, '#647b82', 4);
+          const deckY = s.spanRaised ? (s.heightChoice === 'full' ? 143 : 160) : 187;
+          R(105, deckY, 150, 10, '#c88b52', 3);
+          for (let i = 0; i < 5; i++) R(112 + i * 28, deckY + 2, 2, 6, '#714d38');
+          O(180, 204, 13, '#f0b85f');
+          if (s.gatesClosed) { R(42, 153, 7, 38, '#f2d16d', 2); R(311, 153, 7, 38, '#f2d16d', 2); }
+          T(s.note, 180, 249, 10, '#f5d18a');
+          buttons.forEach(([label], i) => {
+            const x = 18 + (i % 3) * 108, y = 270 + Math.floor(i / 3) * 48;
+            R(x + 3, y + 3, 102, 42, i === 8 ? '#72515b' : '#31566a', 8);
+            T(label, x + 54, y + 24, 10, '#ffffff');
+          });
+          T('TAP A CONTROL · ' + Math.ceil(s.t) + ' SEC', 180, 438, 10, '#9ed8e8');
         }
       };
     }

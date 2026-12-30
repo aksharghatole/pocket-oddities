@@ -73,7 +73,7 @@
         else if (name === 'grow') grow();
       }
       return {
-        init() { s = api.state; reset(); },,
+        init() { s = api.state; reset(); },
         action(name) { select(name); },
         tap(x, y) {
           if (s.ended) return;

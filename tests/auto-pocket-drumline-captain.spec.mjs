@@ -92,28 +92,22 @@ test('timeout ends the parade', () => {
   expect(h.outcome()?.won).toBe(false);
 });
 
-test('320px Android touchscreen plays all three bars with canvas taps', async ({ page }) => {
+test('320px Android touchscreen plays all three bars with real button taps', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 680 });
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   await page.goto('/');
   await page.getByRole('searchbox', { name: 'Search games' }).fill('Pocket Drumline Captain');
   await page.getByRole('button', { name: 'Play Pocket Drumline Captain', exact: true }).tap();
-  const canvas = page.locator('canvas');
-  const box = await canvas.boundingBox();
-  const tapAt = (x, y) => canvas.tap({ position: { x: x * box.width / 360, y: y * box.height / 450 } });
-  const pads = { kick: 60, snare: 180, hat: 300 };
+  const tap = async name => page.getByRole('button', { name, exact: true }).tap();
   const bars = [
-    ['kick', 'snare', 'kick', 'snare'],
-    ['kick', 'hat', 'snare', 'hat'],
-    ['snare', 'kick', 'kick', 'snare']
+    ['KICK', 'SNARE', 'KICK', 'SNARE'],
+    ['KICK', 'HI-HAT', 'SNARE', 'HI-HAT'],
+    ['SNARE', 'KICK', 'KICK', 'SNARE']
   ];
   for (const bar of bars) {
-    for (const part of bar) {
-      await tapAt(pads[part], 298);
-      await tapAt(180, 342);
-    }
-    await tapAt(260, 385);
+    for (const part of bar) { await tap(part); await tap('ADD BEAT'); }
+    await tap('PLAY BAR');
   }
   await expect(page.locator('#score')).toHaveText('60');
   await expect(page.locator('#game-overlay')).toBeVisible();

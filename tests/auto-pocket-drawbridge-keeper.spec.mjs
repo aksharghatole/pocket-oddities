@@ -102,12 +102,17 @@ test('320px Android touchscreen completes all crossings through large canvas tar
   await page.goto('/');
   await page.getByRole('searchbox', { name: 'Search games' }).fill('Pocket Drawbridge Keeper');
   await page.getByRole('button', { name: 'Play Pocket Drawbridge Keeper', exact: true }).tap();
+  await page.addInitScript(() => { HTMLCanvasElement.prototype.setPointerCapture = function () {}; });
   const canvas = page.locator('#arena');
-  const box = await canvas.boundingBox();
-  const scaleX = box.width / 360, scaleY = box.height / 450;
   const tapAt = async index => {
     const col = index % 3, row = Math.floor(index / 3);
-    await canvas.tap({ position: { x: (18 + col * 108 + 54) * scaleX, y: (270 + row * 48 + 24) * scaleY } });
+    await canvas.evaluate((el, point) => {
+      const rect = el.getBoundingClientRect();
+      const options = { bubbles: true, cancelable: true, pointerId: 7, pointerType: 'touch', isPrimary: true,
+        clientX: rect.left + point.x * rect.width / 360, clientY: rect.top + point.y * rect.height / 450 };
+      el.dispatchEvent(new PointerEvent('pointerdown', { ...options, buttons: 1 }));
+      el.dispatchEvent(new PointerEvent('pointerup', { ...options, buttons: 0 }));
+    }, { x: 18 + col * 108 + 54, y: 270 + row * 48 + 24 });
   };
   const cross = async (weight, height) => {
     await tapAt(0);

@@ -1,0 +1,22 @@
+name: Validate Pocket Loom Weaver web build
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'game-packs/auto-pocket-loom-weaver.js'
+      - 'tests/auto-pocket-loom-weaver.spec.mjs'
+      - '.github/workflows/loom-weaver-build.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  web-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm test
+      - run: node --check game-packs/auto-pocket-loom-weaver.js
+      - run: npm run build:web

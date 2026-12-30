@@ -9,7 +9,7 @@
   window.PocketOddities.register(
     ['Pocket Orbital Dockmaster','strategy','🛰️','Dock with three orbital stations by planning precise prograde and radial correction burns.','Read the rendezvous cue, adjust the prograde and radial burn levels, then execute. Match both target values to dock safely. Complete three missions before time or three failed burns run out.'],
     api => {
-      const {base,R,O,L,T}=api.art, c=api.colors;
+      const {base,R,O,S,L,T}=api.art, c=api.colors;
       function reset(){
         Object.assign(api.state,{score:0,round:0,errors:0,elapsed:0,t:105,ended:false,prograde:0,radial:0,feedback:'',note:'Set both burn axes, then execute the rendezvous.'});
       }

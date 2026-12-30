@@ -58,7 +58,7 @@
           const s=api.state;
           base('#17233a');
           T('MAHJONG PAIRS',180,32,22,c.yellow);
-          T('LAYOUT '+(s.round+1)+' / 3  ·  MISSES '+s.misses+'/3',180,60,11,c.mint);
+          T('LAYOUT '+Math.min(s.round+1,layouts.length)+' / '+layouts.length+'  ·  MISSES '+s.misses+'/3',180,60,11,c.mint);
           T('CLEAR THE EXPOSED ENDS',180,91,13,c.white);
           R(18,124,324,220,'#263d53',14);
           s.tiles.forEach(tile=>{

@@ -33,7 +33,7 @@ test('registers Mahjong Pairs with restart and a 120-second timer',()=>{
 });
 test('all three layouts clear for exactly 60 points',()=>{
   const g=boot();for(let i=0;i<3;i++){solve(g);if(i<2)expect(g.state.round).toBe(i+1);}
-  expect(g.state.score).toBe(60);expect(g.outcome()?.won).toBe(true);
+  expect(g.state.score).toBe(60);expect(g.outcome()?.won).toBe(true);g.game.draw();expect(g.state.round).toBe(3);
 });
 test('a mismatched pair counts once and leaves both tiles in play',()=>{
   const g=boot();const free=g.state.tiles.filter(t=>isFree(g.state,t));

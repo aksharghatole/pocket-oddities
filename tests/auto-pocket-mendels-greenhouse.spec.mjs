@@ -17,7 +17,7 @@ function boot() {
   vm.runInNewContext(source, { window: { PocketOddities: { register(meta, fn) { metadata = meta; factory = fn; } } } }, { timeout: 1000 });
   const game = factory(api);
   game.init();
-  return { game, state, metadata, buttons, outcome: () => outcome };
+  return { game, state, metadata, get buttons() { return buttons; }, outcome: () => outcome };
 }
 function cross(g, seedAction, pollenAction) {
   g.game.action(seedAction);

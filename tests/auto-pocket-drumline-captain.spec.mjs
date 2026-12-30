@@ -100,6 +100,8 @@ test('320px Android touchscreen plays all three bars with canvas taps', async ({
   await page.getByRole('searchbox', { name: 'Search games' }).fill('Pocket Drumline Captain');
   await page.getByRole('button', { name: 'Play Pocket Drumline Captain', exact: true }).tap();
   const canvas = page.locator('canvas');
+  const box = await canvas.boundingBox();
+  const tapAt = (x, y) => canvas.tap({ position: { x: x * box.width / 360, y: y * box.height / 450 } });
   const pads = { kick: 60, snare: 180, hat: 300 };
   const bars = [
     ['kick', 'snare', 'kick', 'snare'],
@@ -108,10 +110,10 @@ test('320px Android touchscreen plays all three bars with canvas taps', async ({
   ];
   for (const bar of bars) {
     for (const part of bar) {
-      await canvas.tap({ position: { x: pads[part], y: 270 } });
-      await canvas.tap({ position: { x: 180, y: 320 } });
+      await tapAt(pads[part], 298);
+      await tapAt(180, 342);
     }
-    await canvas.tap({ position: { x: 260, y: 380 } });
+    await tapAt(260, 385);
   }
   await expect(page.locator('#score')).toHaveText('60');
   await expect(page.locator('#game-overlay')).toBeVisible();

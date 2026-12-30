@@ -13,7 +13,7 @@
       'Each plant shows two alleles. Choose one allele from the seed parent and one from the pollen parent, then tap GROW SEED. Uppercase alleles are dominant, so PP or Pp both show the dominant trait; recessive traits need two lowercase alleles. Complete all three breeding cards for 60 points. Three incorrect crosses end the greenhouse session.'],
     api => {
       const { base, R, O, L, T } = api.art;
-      const s = api.state;
+      let s;
       function syncControls() {
         const card = rounds[Math.min(s.round, rounds.length - 1)];
         api.controls([
@@ -73,7 +73,7 @@
         else if (name === 'grow') grow();
       }
       return {
-        init() { reset(); },
+        init() { s = api.state; reset(); },
         action(name) { select(name); },
         tap(x, y) {
           if (s.ended) return;

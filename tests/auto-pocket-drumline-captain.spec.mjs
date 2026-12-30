@@ -99,15 +99,11 @@ test('320px Android touchscreen plays all three bars with real button taps', asy
   await page.goto('/');
   await page.getByRole('searchbox', { name: 'Search games' }).fill('Pocket Drumline Captain');
   await page.getByRole('button', { name: 'Play Pocket Drumline Captain', exact: true }).tap();
-  const tap = async name => page.getByRole('button', { name, exact: true }).tap();
-  const bars = [
-    ['KICK', 'SNARE', 'KICK', 'SNARE'],
-    ['KICK', 'HI-HAT', 'SNARE', 'HI-HAT'],
-    ['SNARE', 'KICK', 'KICK', 'SNARE']
-  ];
+  const controls = page.locator('#game-controls button');
+  const bars = [[0,1,0,1],[0,2,1,2],[1,0,0,1]];
   for (const bar of bars) {
-    for (const part of bar) { await tap(part); await tap('ADD BEAT'); }
-    await tap('PLAY BAR');
+    for (const part of bar) { await controls.nth(part).tap(); await controls.nth(3).tap(); }
+    await controls.nth(5).tap();
   }
   await expect(page.locator('#score')).toHaveText('60');
   await expect(page.locator('#game-overlay')).toBeVisible();

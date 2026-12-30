@@ -18,7 +18,7 @@
       'Each shift has a different system priority. Move power between O2, THERMAL and WATER using the plus and minus controls. Keep the total at six units, then STABILIZE. Three incorrect allocations end the mission.'],
     api => {
       const { base, R, O, T } = api.art;
-      const s = api.state;
+      let s;
       const total = () => s.power.reduce((a, b) => a + b, 0);
       function reset() {
         Object.assign(s, { score: 0, round: 0, misses: 0, elapsed: 0, t: 100, ended: false,
@@ -56,7 +56,7 @@
         }
       }
       return {
-        init() { reset(); },
+        init() { s = api.state; reset(); }
         action,
         tap(x, y) {
           if (s.ended || x < 12 || x >= 348 || y < 300 || y >= 444) return;

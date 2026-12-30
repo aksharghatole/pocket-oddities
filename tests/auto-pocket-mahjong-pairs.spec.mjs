@@ -19,7 +19,8 @@ function isFree(state,tile){
   return !row.some(t=>t.col===tile.col-1)||!row.some(t=>t.col===tile.col+1);
 }
 function solve(g){
-  while(!g.state.tiles.every(t=>t.removed)){
+  const startingRound=g.state.round;
+  while(g.state.round===startingRound&&!g.state.tiles.every(t=>t.removed)){
     const free=g.state.tiles.filter(t=>isFree(g.state,t));
     const pair=free.find((a,i)=>free.slice(i+1).some(b=>b.value===a.value));
     if(!pair)throw new Error('No matching exposed pair');
@@ -78,8 +79,8 @@ test('320px Android touchscreen clears all three mahjong layouts',async({page})=
   await page.setViewportSize({width:320,height:680});await page.goto('/');
   await page.getByRole('searchbox',{name:'Search games'}).fill('Pocket Mahjong Pairs');
   await page.getByRole('button',{name:'Play Pocket Mahjong Pairs',exact:true}).tap();
-  const canvas=page.locator('canvas'),scale=320/360;
-  const tap=async(x,y)=>canvas.tap({position:{x:x*scale,y:y*scale}});
+  const canvas=page.locator('canvas'),box=await canvas.boundingBox();
+  const tap=async(x,y)=>canvas.tap({position:{x:x*box.width/360,y:y*box.height/450}});
   const pair=async(a,b)=>{await tap(a[0],a[1]);await tap(b[0],b[1]);};
   const L=52,R=308,TL=210,BL=292,C=180;
   await pair([L,TL],[R,BL]);await pair([R,TL],[L,BL]);await pair([L,TL],[R,BL]);await pair([R,TL],[L,BL]);await pair([C,TL],[C,BL]);

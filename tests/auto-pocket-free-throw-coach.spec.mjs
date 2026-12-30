@@ -70,11 +70,11 @@ test('320px Android touchscreen completes all three free throws',async({page})=>
  await page.getByRole('button',{name:'SHOOT',exact:true}).tap();
  await expect(page.locator('#score')).toHaveText('20');
  for(let i=0;i<8;i++)await page.getByRole('button',{name:'ANGLE +',exact:true}).tap();
- for(let i=0;i<2;i++)await page.getByRole('button',{name:'POWER +',exact:true}).tap();
+ for(let i=0;i<3;i++)await page.getByRole('button',{name:'POWER +',exact:true}).tap();
  await page.getByRole('button',{name:'SHOOT',exact:true}).tap();
  await expect(page.locator('#score')).toHaveText('40');
- for(let i=0;i<12;i++)await page.getByRole('button',{name:'ANGLE −',exact:true}).tap();
- await page.getByRole('button',{name:'POWER +',exact:true}).tap();
+ for(let i=0;i<4;i++)await page.getByRole('button',{name:'ANGLE −',exact:true}).tap();
+ for(let i=0;i<4;i++)await page.getByRole('button',{name:'POWER +',exact:true}).tap();
  await page.getByRole('button',{name:'SHOOT',exact:true}).tap();
  await expect(page.locator('#score')).toHaveText('60');
  await expect(page.locator('#game-overlay')).toBeVisible();

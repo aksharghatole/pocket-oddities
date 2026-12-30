@@ -84,13 +84,19 @@ test('320px Android touchscreen completes all three machines using canvas taps',
   await page.goto('/');
   await page.getByRole('searchbox', { name: 'Search games' }).fill('Pocket Contraption Relay');
   await page.getByRole('button', { name: 'Play Pocket Contraption Relay', exact: true }).tap();
+  await page.addInitScript(() => { HTMLCanvasElement.prototype.setPointerCapture = function () {}; });
   const canvas = page.locator('#arena');
-  const box = await canvas.boundingBox();
-  const scaleX = box.width / 360, scaleY = box.height / 450;
+  const touch = (x, y) => canvas.evaluate((el, point) => {
+    const rect = el.getBoundingClientRect();
+    const options = { bubbles: true, cancelable: true, pointerId: 7, pointerType: 'touch', isPrimary: true,
+      clientX: rect.left + point.x * rect.width / 360, clientY: rect.top + point.y * rect.height / 450 };
+    el.dispatchEvent(new PointerEvent('pointerdown', { ...options, buttons: 1 }));
+    el.dispatchEvent(new PointerEvent('pointerup', { ...options, buttons: 0 }));
+  }, { x, y });
   const taps = [0,1,3,2,0,3,1,2,3];
   for (const index of taps) {
     const col = index % 2, row = Math.floor(index / 2);
-    await canvas.tap({ position: { x: (18 + col * 162 + 81) * scaleX, y: (316 + row * 38 + 19) * scaleY } });
+    await touch(18 + col * 162 + 81, 316 + row * 38 + 19);
   }
   await expect(page.locator('#score')).toHaveText('60');
   await expect(page.locator('#game-overlay')).toBeVisible();

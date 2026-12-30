@@ -77,7 +77,7 @@
         }
       }
       return {
-        init() { s = api.state; reset(); },,
+        init() { s = api.state; reset(); },
         action,
         tap(x, y) {
           if (s.ended) return;

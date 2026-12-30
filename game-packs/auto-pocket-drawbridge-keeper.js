@@ -17,7 +17,7 @@
       'Read each vessel clue. Close the road gates, choose its counterweight and lift height, then raise the span, signal the ship and lower the bridge. Three unsafe operations end the watch. Complete all three crossings before time runs out.'],
     api => {
       const { base, R, O, L, T } = api.art;
-      const s = api.state;
+      let s;
       function resetJob() {
         s.gatesClosed = false; s.weight = ''; s.heightChoice = '';
         s.spanRaised = false; s.shipPassed = false;
@@ -77,7 +77,7 @@
         }
       }
       return {
-        init() { reset(); },
+        init() { s = api.state; reset(); }
         action,
         tap(x, y) {
           // Large 3×3 canvas targets remain reliable on compact Android screens.

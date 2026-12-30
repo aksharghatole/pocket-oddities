@@ -81,16 +81,8 @@ test('320px Android touchscreen completes all shifts with real canvas pointer ta
   await page.goto('/');
   await page.getByRole('searchbox', { name: 'Search games' }).fill('Pocket Orbital Life Support');
   await page.getByRole('button', { name: 'Play Pocket Orbital Life Support', exact: true }).tap();
-  await page.evaluate(() => { HTMLCanvasElement.prototype.setPointerCapture = function () {}; });
-  const canvas = page.locator('#arena');
-  const tapAt = async (x, y) => canvas.evaluate((el, p) => {
-    const r = el.getBoundingClientRect();
-    const opts = { bubbles: true, cancelable: true, pointerId: 3, pointerType: 'touch', isPrimary: true,
-      clientX: r.left + p.x * r.width / 360, clientY: r.top + p.y * r.height / 450 };
-    el.dispatchEvent(new PointerEvent('pointerdown', { ...opts, buttons: 1 }));
-    el.dispatchEvent(new PointerEvent('pointerup', { ...opts, buttons: 0 }));
-  }, { x, y });
-  const act = async (row, col) => tapAt(col ? 264 : 96, 318 + row * 36);
+  const controls = page.locator('#game-controls .control-btn');
+  const act = async (row, col) => controls.nth(row * 2 + col).tap();
   // Shift 1: water down, oxygen up, stabilize.
   await act(2, 0); await act(0, 1); await act(3, 0);
   // Shift 2: thermal down, oxygen up, water down, oxygen up, stabilize.

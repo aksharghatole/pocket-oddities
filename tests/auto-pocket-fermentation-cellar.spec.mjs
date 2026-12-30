@@ -68,9 +68,11 @@ test('Android-sized touchscreen completes all three recipes',{timeout:90000},asy
   for(let n=0;n<c.up;n++)await page.getByRole('button',{name:'TEMP +1°',exact:true}).tap();
   for(let n=0;n<c.saltUp;n++)await page.getByRole('button',{name:'BRINE +0.5%',exact:true}).tap();
   await page.getByRole('button',{name:'START FERMENT',exact:true}).tap();
-  await page.waitForTimeout(3200);
+  await page.waitForTimeout(2600);
   await page.getByRole('button',{name:'TEMP −1°',exact:true}).tap();
-  await page.waitForTimeout(3200);
+  await page.waitForTimeout(2600);
+  await page.getByRole('button',{name:'TEMP +1°',exact:true}).tap();
+  await page.waitForTimeout(400);
   if(i<2)await expect(page.locator('#game-title')).toHaveText('Pocket Fermentation Cellar');
  }
  await expect(page.locator('#score')).toHaveText('60');

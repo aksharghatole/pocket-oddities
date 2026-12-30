@@ -16,7 +16,7 @@
       'Lead a tiny parade band by building the exact four-beat percussion pattern for each section.',
       'Tap a percussion pad to select it, then tap ADD BEAT to place it in the bar. Build the four-beat pattern shown above. Undo removes the last beat; PLAY BAR checks your arrangement. Complete all three parade sections for 60 points. Three wrong bars end the performance.'],
     api => {
-      const a = api.art, s = api.state;
+      const a = api.art; let s;
       function controls() {
         api.controls([
           ['KICK', 'choose-kick', true],
@@ -77,7 +77,7 @@
         }
       }
       return {
-        init() { reset(); },
+        init() { s = api.state; reset(); },
         action,
         tap(x, y) {
           if (s.ended) return;

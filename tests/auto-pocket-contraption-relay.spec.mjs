@@ -85,10 +85,12 @@ test('320px Android touchscreen completes all three machines using canvas taps',
   await page.getByRole('searchbox', { name: 'Search games' }).fill('Pocket Contraption Relay');
   await page.getByRole('button', { name: 'Play Pocket Contraption Relay', exact: true }).tap();
   const canvas = page.locator('#arena');
+  const box = await canvas.boundingBox();
+  const scaleX = box.width / 360, scaleY = box.height / 450;
   const taps = [0,1,3,2,0,3,1,2,3];
   for (const index of taps) {
     const col = index % 2, row = Math.floor(index / 2);
-    await canvas.tap({ position: { x: 18 + col * 162 + 81, y: 316 + row * 38 + 19 } });
+    await canvas.tap({ position: { x: (18 + col * 162 + 81) * scaleX, y: (316 + row * 38 + 19) * scaleY } });
   }
   await expect(page.locator('#score')).toHaveText('60');
   await expect(page.locator('#game-overlay')).toBeVisible();

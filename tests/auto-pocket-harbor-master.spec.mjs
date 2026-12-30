@@ -54,8 +54,8 @@ test('rejects a berth with insufficient depth or incompatible cargo facilities',
 test('three unsafe assignments end the harbour shift', () => {
   const g = boot();
   assign(g, 'east');
-  assign(g, 'north'); // tanker draft exceeds north-pier depth and cargo is incompatible
-  assign(g, 'east'); // research vessel cannot use hazardous terminal
+  assign(g, 'east');
+  assign(g, 'east'); // the ferry remains inbound after each unsafe attempt
   expect(g.state.misses).toBe(3);
   expect(g.outcome()?.won).toBe(false);
 });

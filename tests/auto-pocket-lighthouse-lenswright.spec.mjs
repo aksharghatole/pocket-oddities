@@ -22,7 +22,7 @@ function boot() {
 function solve(g) {
   if (g.state.round === 0) { g.game.action('fire'); return; }
   if (g.state.round === 1) { g.game.action('slot-left'); g.game.action('rotate'); g.game.action('fire'); return; }
-  g.game.action('slot-right'); g.game.action('slot-right'); g.game.action('rotate'); g.game.action('fire');
+  g.game.action('slot-right'); g.game.action('slot-right'); g.game.action('fire');
 }
 
 test('registers Lenswright with five thumb-sized controls', () => {
@@ -102,7 +102,6 @@ test('320px Android touchscreen routes all three beams with real button taps', a
   await page.getByRole('button', { name: 'SEND BEAM', exact: true }).tap();
   await page.getByRole('button', { name: 'SLOT RIGHT', exact: true }).tap();
   await page.getByRole('button', { name: 'SLOT RIGHT', exact: true }).tap();
-  await page.getByRole('button', { name: 'ROTATE MIRROR', exact: true }).tap();
   await page.getByRole('button', { name: 'SEND BEAM', exact: true }).tap();
   await expect(page.locator('#score')).toHaveText('60');
   await expect(page.locator('#game-overlay')).toBeVisible();

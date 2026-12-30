@@ -81,10 +81,10 @@
         action,
         tap(x, y) {
           if (s.ended) return;
-          if (y >= 245 && y < 295) action(x < 120 ? 'choose-kick' : x < 240 ? 'choose-snare' : 'choose-hat');
-          else if (y >= 300 && y < 350) action('add');
-          else if (y >= 355 && y < 405) action(x < 180 ? 'undo' : 'play');
-          else if (y >= 410) action('restart');
+          if (y >= 270 && y < 320) action(x < 120 ? 'choose-kick' : x < 240 ? 'choose-snare' : 'choose-hat');
+          else if (y >= 320 && y < 360) action('add');
+          else if (y >= 365 && y < 410) action(x < 180 ? 'undo' : 'play');
+          else if (y >= 415) action('restart');
         },
         update(dt) {
           if (s.ended) return;
@@ -104,25 +104,36 @@
           a.R(22, 73, 316, 76, '#33465a', 12);
           a.T(bar.name, 180, 99, 15, '#f4d39a');
           a.T(bar.cue, 180, 126, 10, '#edf2f6');
-          a.T('TARGET BAR', 180, 174, 11, '#f4d39a');
+          a.T('TARGET BAR', 180, 155, 11, '#f4d39a');
           for (let i = 0; i < 4; i++) {
             const x = 47 + i * 70;
             const p = parts[bar.target[i]];
-            a.O(x + 25, 211, 22, p.colour);
-            a.T(p.glyph, x + 25, 217, 17, '#202a36');
-            a.T(String(i + 1), x + 25, 243, 9, '#cbd9e5');
+            a.O(x + 25, 178, 18, p.colour);
+            a.T(p.glyph, x + 25, 184, 14, '#202a36');
+            a.T(String(i + 1), x + 25, 202, 8, '#cbd9e5');
           }
-          a.T('YOUR FOUR BEATS', 180, 270, 11, '#f4d39a');
-          a.R(25, 282, 310, 65, '#33465a', 9);
+          a.T('YOUR FOUR BEATS', 180, 220, 10, '#f4d39a');
           for (let i = 0; i < 4; i++) {
             const x = 47 + i * 70;
             const p = s.beats[i] ? parts[s.beats[i]] : null;
-            a.O(x + 25, 311, 20, p ? p.colour : '#526273');
-            a.T(p ? p.glyph : '·', x + 25, 317, 16, '#202a36');
-            a.T(String(i + 1), x + 25, 340, 8, '#edf2f6');
+            a.O(x + 25, 241, 18, p ? p.colour : '#526273');
+            a.T(p ? p.glyph : '·', x + 25, 247, 14, '#202a36');
+            a.T(String(i + 1), x + 25, 265, 8, '#edf2f6');
           }
-          a.R(22, 365, 316, 43, '#33465a', 9);
-          a.T('PAD: ' + parts[s.selected].label + '  ·  PLACED ' + s.beats.length + '/4', 180, 391, 10, '#ffffff');
+          a.T('CHOOSE A PAD', 180, 280, 9, '#f4d39a');
+          for (const [i, key] of ['kick', 'snare', 'hat'].entries()) {
+            const x = 60 + i * 120;
+            a.O(x, 298, 18, parts[key].colour);
+            a.T(parts[key].glyph, x, 304, 14, '#202a36');
+            a.T(parts[key].label, x, 322, 8, '#edf2f6');
+          }
+          a.R(94, 328, 172, 28, '#526273', 7);
+          a.T('ADD BEAT', 180, 347, 10, '#ffffff');
+          a.R(22, 368, 316, 39, '#33465a', 9);
+          a.R(34, 374, 128, 26, '#526273', 6);
+          a.R(198, 374, 128, 26, '#526273', 6);
+          a.T('UNDO', 98, 392, 10, '#ffffff');
+          a.T('PLAY BAR', 262, 392, 10, '#ffffff');
           a.T('SCORE ' + s.score + '  ·  TIME ' + Math.ceil(s.t) + 's', 180, 426, 11, '#f4d39a');
           a.T(s.note, 180, 443, 8, '#edf2f6');
         }

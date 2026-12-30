@@ -99,7 +99,8 @@
           T('BREEDING CARD ' + Math.min(s.round + 1, 3) + ' / 3  ·  MISSES ' + s.misses + '/3', 180, 56, 10, '#b9e2c5');
           R(22, 78, 316, 75, '#28513f', 12);
           T(card.trait, 180, 101, 12, '#f4d58d');
-          T('TARGET: ' + card.name + ' (' + card.target + ')', 180, 128, 15, '#ffffff');\n          T(card.hint, 180, 147, 8, '#d5e8ce');
+          T('TARGET: ' + card.name + ' (' + card.target + ')', 180, 128, 15, '#ffffff');
+          T(card.hint, 180, 147, 8, '#d5e8ce');
           R(22, 170, 151, 142, '#e6d8ad', 12);
           R(187, 170, 151, 142, '#e6d8ad', 12);
           T('SEED PARENT', 97, 194, 11, '#274737');

@@ -15,7 +15,7 @@
       'Read the machine clue, then tap its three components in order. Choose from RAMP, LEVER, FAN and BELL. Each correct component locks into the machine. Three wrong parts end the workshop. Complete all three machines before the 100-second timer expires.'],
     api => {
       const { base, R, O, L, T } = api.art;
-      const s = api.state;
+      let s;
       function reset() {
         Object.assign(s, { score: 0, stage: 0, placed: [], misses: 0, elapsed: 0, t: 100, ended: false,
           note: 'Choose the first component.' });
@@ -49,7 +49,7 @@
         }
       }
       return {
-        init() { reset(); },
+        init() { s = api.state; reset(); }
         action: act,
         tap(x, y) {
           if (s.ended || x < 18 || x >= 342 || y < 316 || y >= 430) return;

@@ -84,7 +84,6 @@
           if (y >= 270 && y < 320) action(x < 120 ? 'choose-kick' : x < 240 ? 'choose-snare' : 'choose-hat');
           else if (y >= 320 && y < 360) action('add');
           else if (y >= 365 && y < 410) action(x < 180 ? 'undo' : 'play');
-          else if (y >= 415) action('restart');
         },
         update(dt) {
           if (s.ended) return;

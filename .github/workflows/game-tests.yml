@@ -33,10 +33,11 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Verify JavaScript and library structure
+      - name: Verify JavaScript, library structure, and production build
         run: |
           npm test
           for file in games.js achievements.js sw.js game-packs/*.js; do node --check "$file"; done
+          npm run build:web
       - name: Install dependencies
         run: npm install --no-audit --no-fund
       - name: Install Chromium
@@ -53,18 +54,11 @@ jobs:
           import os
           import xml.etree.ElementTree as ET
           from pathlib import Path
-
           report = ET.parse('test-results/results.xml').getroot()
-          fields = {
-              'Tests': 'tests',
-              'Failures': 'failures',
-              'Errors': 'errors',
-              'Skipped': 'skipped',
-              'Duration (seconds)': 'time',
-          }
-          print(' · '.join(f'{label}: **{report.get(key, "0")}**' for label, key in fields.items()))
+          fields = {'Tests':'tests','Failures':'failures','Errors':'errors','Skipped':'skipped','Duration (seconds)':'time'}
+          print(' · '.join(f'{label}: **{report.get(key, "0")}**' for label,key in fields.items()))
           if Path('playwright-report/index.html').is_file():
-              artifact = os.environ['REPORT_ARTIFACT']
+              artifact=os.environ['REPORT_ARTIFACT']
               print(f'\nDownload the `{artifact}` artifact and run `npx playwright show-report playwright-report` from its extracted directory.')
           PY
           else
@@ -80,7 +74,6 @@ jobs:
             test-results/
           if-no-files-found: warn
           retention-days: 14
-
   game-tests:
     name: Arcade on Pixel 5 and compact Android
     needs: browser-shards

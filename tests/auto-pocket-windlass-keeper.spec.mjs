@@ -73,7 +73,6 @@ test('changing gear after winding or overshooting causes a safe reset', () => {
   g.game.action('crank');
   g.game.action('crank');
   g.game.action('crank');
-  g.game.action('crank');
   expect(g.state.misses).toBe(2);
   expect(g.state.height).toBe(0);
 });

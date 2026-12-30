@@ -6,14 +6,17 @@ on:
 permissions:
   contents: read
 jobs:
-  build:
+  web-build:
+    name: Library tests and production web build
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Install Node.js
+        uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Validate library
+      - name: Run library validation
         run: npm test
       - name: Build production web bundle
         run: npm run build:web

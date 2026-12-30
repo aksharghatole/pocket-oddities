@@ -108,8 +108,10 @@ test('compact Android touchscreen can play all three holes', async ({ page }) =>
   await page.getByRole('button', { name: 'POWER +', exact: true }).tap();
   await page.getByRole('button', { name: 'PUTT', exact: true }).tap();
   await page.getByRole('button', { name: 'CLUB +', exact: true }).tap();
+  await page.getByRole('button', { name: 'CLUB +', exact: true }).tap();
   await page.getByRole('button', { name: 'AIM −', exact: true }).tap();
   await page.getByRole('button', { name: 'AIM −', exact: true }).tap();
+  await page.getByRole('button', { name: 'POWER +', exact: true }).tap();
   await page.getByRole('button', { name: 'POWER +', exact: true }).tap();
   await page.getByRole('button', { name: 'PUTT', exact: true }).tap();
   await expect(page.locator('#game-controls')).toContainText('PUTT');

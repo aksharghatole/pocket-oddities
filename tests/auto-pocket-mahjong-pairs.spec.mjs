@@ -78,7 +78,8 @@ test('320px Android touchscreen clears all three mahjong layouts',async({page})=
   await page.setViewportSize({width:320,height:680});await page.goto('/');
   await page.getByRole('searchbox',{name:'Search games'}).fill('Pocket Mahjong Pairs');
   await page.getByRole('button',{name:'Play Pocket Mahjong Pairs',exact:true}).tap();
-  const tap=async(x,y)=>page.locator('canvas').tap({position:{x,y}});
+  const canvas=page.locator('canvas'),scale=320/360;
+  const tap=async(x,y)=>canvas.tap({position:{x:x*scale,y:y*scale}});
   const pair=async(a,b)=>{await tap(a[0],a[1]);await tap(b[0],b[1]);};
   const L=52,R=308,TL=210,BL=292,C=180;
   await pair([L,TL],[R,BL]);await pair([R,TL],[L,BL]);await pair([L,TL],[R,BL]);await pair([R,TL],[L,BL]);await pair([C,TL],[C,BL]);

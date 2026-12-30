@@ -103,9 +103,11 @@ test('320px Android touchscreen completes all crossings through large canvas tar
   await page.getByRole('searchbox', { name: 'Search games' }).fill('Pocket Drawbridge Keeper');
   await page.getByRole('button', { name: 'Play Pocket Drawbridge Keeper', exact: true }).tap();
   const canvas = page.locator('#arena');
+  const box = await canvas.boundingBox();
+  const scaleX = box.width / 360, scaleY = box.height / 450;
   const tapAt = async index => {
     const col = index % 3, row = Math.floor(index / 3);
-    await canvas.tap({ position: { x: 18 + col * 108 + 54, y: 270 + row * 48 + 24 } });
+    await canvas.tap({ position: { x: (18 + col * 108 + 54) * scaleX, y: (270 + row * 48 + 24) * scaleY } });
   };
   const cross = async (weight, height) => {
     await tapAt(0);

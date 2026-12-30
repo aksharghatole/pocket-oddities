@@ -3,14 +3,14 @@
   'use strict';
   const rounds = [
     { name: 'SHORT STEM', trait: 'HEIGHT', seed: 'Tt', pollen: 'Tt', target: 'tt', hint: 'Both parents must pass their recessive allele.' },
-    { name: 'PURPLE BLOOM', trait: 'FLOWER COLOUR', seed: 'Pp', pollen: 'Pp', target: 'Pp', hint: 'One parent passes purple; the other passes white.' },
-    { name: 'SMOOTH SEED', trait: 'SEED TEXTURE', seed: 'Ss', pollen: 'Ss', target: 'SS', hint: 'Both parents must pass their dominant allele.' }
+    { name: 'PURPLE BLOOM', trait: 'FLOWER COLOUR', seed: 'Pp', pollen: 'Pp', target: 'P_', hint: 'At least one dominant P allele makes a purple bloom.' },
+    { name: 'SMOOTH SEED', trait: 'SEED TEXTURE', seed: 'Ss', pollen: 'Ss', target: 'S_', hint: 'At least one dominant S allele makes a smooth seed.' }
   ];
   const canonical = pair => [...pair].sort((a, b) => Number(b === b.toUpperCase()) - Number(a === a.toUpperCase())).join('');
   window.PocketOddities.register(
     ["Pocket Mendel's Greenhouse", 'puzzle', '🌱',
       'Cross tiny garden plants by choosing the right allele from each parent to grow the target trait.',
-      'Each plant shows two alleles. Choose one allele from the seed parent and one from the pollen parent, then tap GROW SEED. Uppercase alleles are dominant; lowercase alleles are recessive. Complete all three breeding cards for 60 points. Three incorrect crosses end the greenhouse session.'],
+      'Each plant shows two alleles. Choose one allele from the seed parent and one from the pollen parent, then tap GROW SEED. Uppercase alleles are dominant, so PP or Pp both show the dominant trait; recessive traits need two lowercase alleles. Complete all three breeding cards for 60 points. Three incorrect crosses end the greenhouse session.'],
     api => {
       const { base, R, O, L, T } = api.art;
       const s = api.state;
@@ -42,7 +42,7 @@
           return;
         }
         const child = canonical(s.seedAllele + s.pollenAllele);
-        if (child === card.target) {
+        const matches = card.target.endsWith('_') ? child.includes(card.target[0]) : child === card.target;\n        if (matches) {
           api.addScore(20);
           api.beep(540 + s.round * 100);
           s.feedback = 'TARGET TRAIT GROWN · +20';
@@ -56,7 +56,7 @@
           syncControls();
         } else {
           s.misses++;
-          s.feedback = 'NOT THE TARGET GENOTYPE · ' + child;
+          s.feedback = 'NOT THE TARGET TRAIT · ' + child;
           api.beep(160);
           if (s.misses >= 3) api.finish(false, 'Three unsuccessful crosses. Review the parent alleles and try again.');
         }
@@ -98,7 +98,7 @@
           T('BREEDING CARD ' + Math.min(s.round + 1, 3) + ' / 3  ·  MISSES ' + s.misses + '/3', 180, 56, 10, '#b9e2c5');
           R(22, 78, 316, 75, '#28513f', 12);
           T(card.trait, 180, 101, 12, '#f4d58d');
-          T('TARGET: ' + card.name, 180, 128, 17, '#ffffff');
+          T('TARGET: ' + card.name + ' (' + card.target + ')', 180, 128, 15, '#ffffff');\n          T(card.hint, 180, 147, 8, '#d5e8ce');
           R(22, 170, 151, 142, '#e6d8ad', 12);
           R(187, 170, 151, 142, '#e6d8ad', 12);
           T('SEED PARENT', 97, 194, 11, '#274737');

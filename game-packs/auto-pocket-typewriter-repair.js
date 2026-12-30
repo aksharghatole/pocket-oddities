@@ -17,7 +17,7 @@
       'Bring a battered typewriter back to life by diagnosing its mechanical faults.',
       'Read each symptom, then choose the repair that fixes it. Complete three service calls for 60 points. Three wrong repairs end your shift.'],
     api => {
-      const s = api.state;
+      let s;
       function controls() {
         api.controls(choices.map(([label, action]) => [label, action, true]).concat([['RESTART', 'restart', true]]));
       }
@@ -43,7 +43,7 @@
         }
       }
       return {
-        init() { reset(); },
+        init() { s = api.state; reset(); },
         action(name) { act(name); },
         tap(x, y) {
           if (s.ended) return;

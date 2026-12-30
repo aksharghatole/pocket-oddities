@@ -49,7 +49,7 @@
         }
       }
       return {
-        init() { s = api.state; reset(); }
+        init() { s = api.state; reset(); },
         action: act,
         tap(x, y) {
           if (s.ended || x < 18 || x >= 342 || y < 316 || y >= 430) return;

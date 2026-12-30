@@ -6,7 +6,7 @@
     { name: 'PURPLE BLOOM', trait: 'FLOWER COLOUR', seed: 'Pp', pollen: 'Pp', target: 'Pp', hint: 'One parent passes purple; the other passes white.' },
     { name: 'SMOOTH SEED', trait: 'SEED TEXTURE', seed: 'Ss', pollen: 'Ss', target: 'SS', hint: 'Both parents must pass their dominant allele.' }
   ];
-  const canonical = pair => [...pair].sort((a, b) => (a === a.toUpperCase() ? -1 : 1) - (b === b.toUpperCase() ? -1 : 1)).join('');
+  const canonical = pair => [...pair].sort((a, b) => Number(b === b.toUpperCase()) - Number(a === a.toUpperCase())).join('');
   window.PocketOddities.register(
     ["Pocket Mendel's Greenhouse", 'puzzle', '🌱',
       'Cross tiny garden plants by choosing the right allele from each parent to grow the target trait.',
@@ -61,23 +61,24 @@
           if (s.misses >= 3) api.finish(false, 'Three unsuccessful crosses. Review the parent alleles and try again.');
         }
       }
+      function select(name) {
+        if (name === 'restart') { reset(); return; }
+        if (s.ended) return;
+        const card = rounds[s.round];
+        if (name === 'seed-dominant' && available(card.seed, card.seed[0].toUpperCase())) s.seedAllele = card.seed[0].toUpperCase();
+        else if (name === 'seed-recessive' && available(card.seed, card.seed[1].toLowerCase())) s.seedAllele = card.seed[1].toLowerCase();
+        else if (name === 'pollen-dominant' && available(card.pollen, card.pollen[0].toUpperCase())) s.pollenAllele = card.pollen[0].toUpperCase();
+        else if (name === 'pollen-recessive' && available(card.pollen, card.pollen[1].toLowerCase())) s.pollenAllele = card.pollen[1].toLowerCase();
+        else if (name === 'grow') grow();
+      }
       return {
         init() { reset(); },
-        action(name) {
-          if (name === 'restart') { reset(); return; }
-          if (s.ended) return;
-          const card = rounds[s.round];
-          if (name === 'seed-dominant' && available(card.seed, card.seed[0].toUpperCase())) s.seedAllele = card.seed[0].toUpperCase();
-          else if (name === 'seed-recessive' && available(card.seed, card.seed[1].toLowerCase())) s.seedAllele = card.seed[1].toLowerCase();
-          else if (name === 'pollen-dominant' && available(card.pollen, card.pollen[0].toUpperCase())) s.pollenAllele = card.pollen[0].toUpperCase();
-          else if (name === 'pollen-recessive' && available(card.pollen, card.pollen[1].toLowerCase())) s.pollenAllele = card.pollen[1].toLowerCase();
-          else if (name === 'grow') grow();
-        },
+        action(name) { select(name); },
         tap(x, y) {
           if (s.ended) return;
           if (y >= 250 && y < 320) {
-            if (x < 180) this.action(y < 285 ? 'seed-dominant' : 'seed-recessive');
-            else this.action(y < 285 ? 'pollen-dominant' : 'pollen-recessive');
+            if (x < 180) select(y < 285 ? 'seed-dominant' : 'seed-recessive');
+            else select(y < 285 ? 'pollen-dominant' : 'pollen-recessive');
           } else if (y >= 350) grow();
         },
         update(dt) {

@@ -3,7 +3,7 @@
   'use strict';
   const rounds = [
     { name: 'SHORT STEM', trait: 'HEIGHT', seed: 'Tt', pollen: 'Tt', target: 'tt', hint: 'Both parents must pass their recessive allele.' },
-    { name: 'PURPLE BLOOM', trait: 'FLOWER COLOUR', seed: 'Pp', pollen: 'pp', target: 'Pp', hint: 'Pass the dominant purple allele from the seed parent.' },
+    { name: 'PURPLE BLOOM', trait: 'FLOWER COLOUR', seed: 'Pp', pollen: 'Pp', target: 'Pp', hint: 'One parent passes purple; the other passes white.' },
     { name: 'SMOOTH SEED', trait: 'SEED TEXTURE', seed: 'Ss', pollen: 'Ss', target: 'SS', hint: 'Both parents must pass their dominant allele.' }
   ];
   const canonical = pair => [...pair].sort((a, b) => (a === a.toUpperCase() ? -1 : 1) - (b === b.toUpperCase() ? -1 : 1)).join('');
@@ -14,12 +14,24 @@
     api => {
       const { base, R, O, L, T } = api.art;
       const s = api.state;
+      function syncControls() {
+        const card = rounds[Math.min(s.round, rounds.length - 1)];
+        api.controls([
+          ['SEED: ' + card.seed[0].toUpperCase(), 'seed-dominant', true],
+          ['SEED: ' + card.seed[1].toLowerCase(), 'seed-recessive', true],
+          ['POLLEN: ' + card.pollen[0].toUpperCase(), 'pollen-dominant', true],
+          ['POLLEN: ' + card.pollen[1].toLowerCase(), 'pollen-recessive', true],
+          ['GROW SEED', 'grow', true],
+          ['RESTART', 'restart', true]
+        ]);
+      }
       function reset() {
         Object.assign(s, {
           score: 0, round: 0, seedAllele: '', pollenAllele: '',
           misses: 0, elapsed: 0, t: 110, ended: false,
           feedback: 'Choose one allele from each parent.'
         });
+        syncControls();
       }
       function available(parent, allele) { return parent.includes(allele); }
       function grow() {
@@ -41,6 +53,7 @@
             api.finish(true, 'Three healthy generations grown. Your greenhouse is thriving!');
             return;
           }
+          syncControls();
         } else {
           s.misses++;
           s.feedback = 'NOT THE TARGET GENOTYPE · ' + child;
@@ -49,17 +62,7 @@
         }
       }
       return {
-        init() {
-          reset();
-          api.controls([
-            ['SEED: ' + 'T', 'seed-dominant', true],
-            ['SEED: ' + 't', 'seed-recessive', true],
-            ['POLLEN: ' + 'T', 'pollen-dominant', true],
-            ['POLLEN: ' + 't', 'pollen-recessive', true],
-            ['GROW SEED', 'grow', true],
-            ['RESTART', 'restart', true]
-          ]);
-        },
+        init() { reset(); },
         action(name) {
           if (name === 'restart') { reset(); return; }
           if (s.ended) return;

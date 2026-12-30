@@ -111,11 +111,20 @@ test('320px Android touchscreen grows all three target traits with real button t
   await page.goto('/');
   await page.getByRole('searchbox', { name: 'Search games' }).fill("Mendel's Greenhouse");
   await page.getByRole('button', { name: "Play Pocket Mendel's Greenhouse", exact: true }).tap();
-  const controls = page.locator('#game-controls button');
+  await page.evaluate(() => { HTMLCanvasElement.prototype.setPointerCapture = function () {}; });
+  const canvas = page.locator('#arena');
+  const touch = (x, y) => canvas.evaluate((el, point) => {
+    const rect = el.getBoundingClientRect();
+    const options = { bubbles: true, cancelable: true, pointerId: 7, pointerType: 'touch', isPrimary: true,
+      clientX: rect.left + point.x * rect.width / 360, clientY: rect.top + point.y * rect.height / 450 };
+    el.dispatchEvent(new PointerEvent('pointerdown', { ...options, buttons: 1 }));
+    el.dispatchEvent(new PointerEvent('pointerup', { ...options, buttons: 0 }));
+  }, { x, y });
   for (const alleleIndex of [1, 0, 0]) {
-    await controls.nth(alleleIndex).tap();
-    await controls.nth(2 + alleleIndex).tap();
-    await controls.nth(4).tap();
+    const y = alleleIndex === 0 ? 270 : 300;
+    await touch(90, y);
+    await touch(260, y);
+    await touch(180, 370);
   }
   await expect(page.locator('#score')).toHaveText('60');
   await expect(page.locator('#game-overlay')).toBeVisible();

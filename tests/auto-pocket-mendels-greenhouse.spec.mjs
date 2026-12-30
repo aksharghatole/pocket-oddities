@@ -111,13 +111,11 @@ test('320px Android touchscreen grows all three target traits with real button t
   await page.goto('/');
   await page.getByRole('searchbox', { name: 'Search games' }).fill("Mendel's Greenhouse");
   await page.getByRole('button', { name: "Play Pocket Mendel's Greenhouse", exact: true }).tap();
-  const seedButtons = page.getByRole('button', { name: /^SEED:/i });
-  const pollenButtons = page.getByRole('button', { name: /^POLLEN:/i });
-  const grow = page.getByRole('button', { name: 'GROW SEED', exact: true });
+  const controls = page.locator('#game-controls button');
   for (const alleleIndex of [1, 0, 0]) {
-    await seedButtons.nth(alleleIndex).tap();
-    await pollenButtons.nth(alleleIndex).tap();
-    await grow.tap();
+    await controls.nth(alleleIndex).tap();
+    await controls.nth(2 + alleleIndex).tap();
+    await controls.nth(4).tap();
   }
   await expect(page.locator('#score')).toHaveText('60');
   await expect(page.locator('#game-overlay')).toBeVisible();

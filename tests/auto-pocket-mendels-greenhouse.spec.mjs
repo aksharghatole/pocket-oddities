@@ -34,44 +34,39 @@ test('registers Mendel greenhouse with six large touch controls', () => {
   expect(g.state.t).toBe(110);
   expect(() => g.game.draw()).not.toThrow();
 });
-
 test('crosses all three target genotypes for exactly 60 points', () => {
   const g = boot();
-  cross(g, 'seed-recessive', 'pollen-recessive'); // Tt × Tt -> tt
+  cross(g, 'seed-recessive', 'pollen-recessive');
   expect(g.state.round).toBe(1);
-  cross(g, 'seed-dominant', 'pollen-recessive'); // Pp × pp -> Pp
+  cross(g, 'seed-dominant', 'pollen-recessive');
   expect(g.state.round).toBe(2);
-  cross(g, 'seed-dominant', 'pollen-recessive'); // Ss × Ss -> Ss
+  cross(g, 'seed-dominant', 'pollen-recessive');
   expect(g.state.round).toBe(3);
   expect(g.state.score).toBe(60);
   expect(g.outcome()?.won).toBe(true);
 });
-
 test('rejects an incorrect genotype without advancing the breeding card', () => {
   const g = boot();
-  cross(g, 'seed-dominant', 'pollen-dominant'); // TT is not the short-stem target
+  cross(g, 'seed-dominant', 'pollen-dominant');
   expect(g.state.misses).toBe(1);
   expect(g.state.round).toBe(0);
   expect(g.state.score).toBe(0);
   expect(g.state.feedback).toContain('NOT THE TARGET TRAIT');
 });
-
 test('accepts both homozygous and heterozygous forms of dominant traits', () => {
   const g = boot();
-  cross(g, 'seed-recessive', 'pollen-recessive'); // tt
-  cross(g, 'seed-dominant', 'pollen-dominant'); // PP is still purple
-  cross(g, 'seed-dominant', 'pollen-dominant'); // SS is still smooth
+  cross(g, 'seed-recessive', 'pollen-recessive');
+  cross(g, 'seed-dominant', 'pollen-dominant');
+  cross(g, 'seed-dominant', 'pollen-dominant');
   expect(g.state.score).toBe(60);
   expect(g.outcome()?.won).toBe(true);
 });
-
 test('three incorrect crosses end the greenhouse session', () => {
   const g = boot();
   for (let i = 0; i < 3; i++) cross(g, 'seed-dominant', 'pollen-dominant');
   expect(g.state.misses).toBe(3);
   expect(g.outcome()?.won).toBe(false);
 });
-
 test('ignores unknown allele actions and updates labels for each breeding card', () => {
   const g = boot();
   g.game.action('seed-unknown');
@@ -83,7 +78,6 @@ test('ignores unknown allele actions and updates labels for each breeding card',
   cross(g, 'seed-dominant', 'pollen-recessive');
   expect(g.buttons.slice(0, 4).map(row => row[0])).toEqual(['SEED: S', 'SEED: s', 'POLLEN: S', 'POLLEN: s']);
 });
-
 test('canvas taps select each parent allele and grow the selected cross', () => {
   const g = boot();
   g.game.tap(90, 300);
@@ -94,7 +88,6 @@ test('canvas taps select each parent allele and grow the selected cross', () => 
   expect(g.state.round).toBe(1);
   expect(g.state.score).toBe(20);
 });
-
 test('restart resets score, misses, selected alleles and timer; timeout ends play', () => {
   const g = boot();
   cross(g, 'seed-recessive', 'pollen-recessive');
@@ -111,18 +104,17 @@ test('restart resets score, misses, selected alleles and timer; timeout ends pla
   h.game.timeout();
   expect(h.outcome()?.won).toBe(false);
 });
-
-test('320px Android touchscreen grows all three target traits with real taps', async ({ page }) => {
+test('320px Android touchscreen grows all three target traits with real button taps', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 680 });
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   await page.goto('/');
   await page.getByRole('searchbox', { name: 'Search games' }).fill("Mendel's Greenhouse");
   await page.getByRole('button', { name: "Play Pocket Mendel's Greenhouse", exact: true }).tap();
-  const canvas = page.locator('canvas');
-  const box = await canvas.boundingBox();
-  const tapAt = (x, y) => canvas.tap({ position: { x: x * box.width / 360, y: y * box.height / 450 } });
-  for (const [x, y] of [[90, 300], [260, 300], [180, 370], [90, 260], [260, 300], [180, 370], [90, 260], [260, 260], [180, 370]]) await tapAt(x, y);
+  const tap = async name => page.getByRole('button', { name, exact: true }).tap();
+  for (const [seed, pollen] of [['SEED: t', 'POLLEN: t'], ['SEED: P', 'POLLEN: P'], ['SEED: S', 'POLLEN: S']]) {
+    await tap(seed); await tap(pollen); await tap('GROW SEED');
+  }
   await expect(page.locator('#score')).toHaveText('60');
   await expect(page.locator('#game-overlay')).toBeVisible();
   expect(errors).toEqual([]);

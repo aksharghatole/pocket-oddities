@@ -65,7 +65,7 @@ test('320px Android touchscreen completes all three docking missions',async({pag
  await page.getByRole('button',{name:'Play Pocket Orbital Dockmaster',exact:true}).tap();
  await page.getByRole('button',{name:'PROGRADE +',exact:true}).tap();
  await page.getByRole('button',{name:'PROGRADE +',exact:true}).tap();
- await page.getByRole('button',{name:'RADIAL −',exact:true}).tap();
+ await page.getByRole('button',{name:'RADIAL +',exact:true}).tap();
  await page.getByRole('button',{name:'EXECUTE BURN',exact:true}).tap();
  await expect(page.locator('#score')).toHaveText('20');
  await page.getByRole('button',{name:'PROGRADE −',exact:true}).tap();

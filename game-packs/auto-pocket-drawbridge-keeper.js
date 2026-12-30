@@ -77,7 +77,7 @@
         }
       }
       return {
-        init() { s = api.state; reset(); }
+        init() { s = api.state; reset(); },
         action,
         tap(x, y) {
           // Large 3×3 canvas targets remain reliable on compact Android screens.

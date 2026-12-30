@@ -31,13 +31,9 @@ test('a missed gate advances the course but does not award a clean-course bonus'
 });
 test('three deliberately wrong lane choices end the session',()=>{
  const g=boot();
- for(let course=0;course<3;course++){
-  for(let gate=0;gate<3&&g.state.misses<3;gate++){
-   const target=courses[g.state.course][g.state.gate];
-   g.game.action(['left','centre','right'][(target+1)%3]);
-   g.game.action('pass');
-  }
- }
+ g.game.action('left');g.game.action('pass');   // target is centre
+ g.game.action('right');g.game.action('pass');  // target is left
+ g.game.action('centre');g.game.action('pass'); // target is right
  expect(g.state.misses).toBe(3);expect(g.outcome()?.won).toBe(false);
 });
 test('steering stays in the three lanes and restart restores a fresh mountain',()=>{

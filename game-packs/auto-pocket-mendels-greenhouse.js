@@ -42,7 +42,8 @@
           return;
         }
         const child = canonical(s.seedAllele + s.pollenAllele);
-        const matches = card.target.endsWith('_') ? child.includes(card.target[0]) : child === card.target;\n        if (matches) {
+        const matches = card.target.endsWith('_') ? child.includes(card.target[0]) : child === card.target;
+        if (matches) {
           api.addScore(20);
           api.beep(540 + s.round * 100);
           s.feedback = 'TARGET TRAIT GROWN · +20';

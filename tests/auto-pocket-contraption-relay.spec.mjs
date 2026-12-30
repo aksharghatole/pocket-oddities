@@ -84,7 +84,7 @@ test('320px Android touchscreen completes all three machines using canvas taps',
   await page.goto('/');
   await page.getByRole('searchbox', { name: 'Search games' }).fill('Pocket Contraption Relay');
   await page.getByRole('button', { name: 'Play Pocket Contraption Relay', exact: true }).tap();
-  await page.addInitScript(() => { HTMLCanvasElement.prototype.setPointerCapture = function () {}; });
+  await page.evaluate(() => { HTMLCanvasElement.prototype.setPointerCapture = function () {}; });
   const canvas = page.locator('#arena');
   const touch = (x, y) => canvas.evaluate((el, point) => {
     const rect = el.getBoundingClientRect();

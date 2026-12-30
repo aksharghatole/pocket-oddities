@@ -3,6 +3,11 @@ import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 
 const source=readFileSync(new URL('../game-packs/auto-pocket-mahjong-pairs.js',import.meta.url),'utf8');
+const layouts=[
+ [['竹','風','月','星','花'],['花','星','月','風','竹']],
+ [['竹','月','風','花','星'],['星','花','風','月','竹']],
+ [['竹','星','月','風','花'],['花','風','月','星','竹']]
+];
 function boot(){
   let factory,metadata,buttons=[],outcome=null;
   const state={score:0,ended:false};
@@ -82,10 +87,12 @@ test('320px Android touchscreen clears all three mahjong layouts',async({page})=
   const canvas=page.locator('canvas'),box=await canvas.boundingBox();
   const tap=async(x,y)=>canvas.tap({position:{x:x*box.width/360,y:y*box.height/450}});
   const pair=async(a,b)=>{await tap(a[0],a[1]);await tap(b[0],b[1]);};
-  const L=52,R=308,TL=210,BL=292,C=180;
-  await pair([L,TL],[R,BL]);await pair([R,TL],[L,BL]);await pair([L,TL],[R,BL]);await pair([R,TL],[L,BL]);await pair([C,TL],[C,BL]);
-  await pair([L,TL],[R,BL]);await pair([R,TL],[L,BL]);await pair([L+64,TL],[R-64,BL]);await pair([R-64,TL],[L+64,BL]);await pair([C,TL],[C,BL]);
-  await pair([L,TL],[R,BL]);await pair([R,TL],[L,BL]);await pair([L+64,TL],[R-64,BL]);await pair([R-64,TL],[L+64,BL]);await pair([C,TL],[C,BL]);
+  for(const [top,bottom] of layouts){
+    for(let col=0;col<top.length;col++){
+      const match=bottom.indexOf(top[col]);
+      await pair([52+64*col,210],[52+64*match,292]);
+    }
+  }
   await expect(page.locator('#score')).toHaveText('60');
   await expect(page.locator('#game-overlay')).toBeVisible();
 });

@@ -17,18 +17,22 @@ function boot() {
   vm.runInNewContext(source, { window: { PocketOddities: { register(meta, fn) { metadata = meta; factory = fn; } } } }, { timeout: 1000 });
   const game = factory(api);
   game.init();
-  return { game, state, metadata, get buttons() { return buttons; }, outcome: () => outcome };
+  return { game, state, metadata, buttons, outcome: () => outcome };
+}
+function tap(g, index) {
+  const col = index % 3, row = Math.floor(index / 3);
+  g.game.tap(18 + col * 108 + 54, 270 + row * 48 + 24);
 }
 function cross(g, weight, height) {
-  g.game.action('gates');
-  g.game.action('weight-' + weight);
-  g.game.action('height-' + height);
-  g.game.action('raise');
-  g.game.action('signal');
-  g.game.action('lower');
+  tap(g, 0);
+  tap(g, weight === 'light' ? 1 : 2);
+  tap(g, height === 'half' ? 3 : 4);
+  tap(g, 5);
+  tap(g, 6);
+  tap(g, 7);
 }
 
-test('registers the drawbridge game with touch controls and renders', () => {
+test('registers the drawbridge game with nine touch targets and renders', () => {
   const g = boot();
   expect(g.metadata.slice(0, 2)).toEqual(['Pocket Drawbridge Keeper', 'strategy']);
   expect(g.buttons.map(row => row[1])).toEqual(['gates','weight-light','weight-heavy','height-half','height-full','raise','signal','lower','restart']);
@@ -50,7 +54,7 @@ test('guides all three vessels through with correct counterweight and lift heigh
 
 test('rejects unsafe order and resets the current crossing', () => {
   const g = boot();
-  g.game.action('signal');
+  tap(g, 6);
   expect(g.state.misses).toBe(1);
   expect(g.state.gatesClosed).toBe(false);
   expect(g.state.spanRaised).toBe(false);
@@ -58,18 +62,14 @@ test('rejects unsafe order and resets the current crossing', () => {
 
 test('three unsafe operations end the watch', () => {
   const g = boot();
-  for (let i = 0; i < 3; i++) g.game.action('raise');
+  for (let i = 0; i < 3; i++) tap(g, 5);
   expect(g.state.misses).toBe(3);
   expect(g.outcome()?.won).toBe(false);
 });
 
 test('does not lower the bridge before the ship clears', () => {
   const g = boot();
-  g.game.action('gates');
-  g.game.action('weight-light');
-  g.game.action('height-half');
-  g.game.action('raise');
-  g.game.action('lower');
+  tap(g, 0); tap(g, 1); tap(g, 3); tap(g, 5); tap(g, 7);
   expect(g.state.misses).toBe(1);
   expect(g.state.round).toBe(0);
 });
@@ -77,7 +77,7 @@ test('does not lower the bridge before the ship clears', () => {
 test('restart resets crossing, score, failures and timer', () => {
   const g = boot();
   cross(g, 'light', 'half');
-  g.game.action('restart');
+  tap(g, 8);
   expect(g.state.round).toBe(0);
   expect(g.state.score).toBe(0);
   expect(g.state.misses).toBe(0);
@@ -95,21 +95,23 @@ test('timeout ends the canal watch', () => {
   expect(h.outcome()?.won).toBe(false);
 });
 
-test('320px Android touchscreen completes all crossings with actual button taps', async ({ page }) => {
+test('320px Android touchscreen completes all crossings through large canvas targets', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 680 });
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   await page.goto('/');
   await page.getByRole('searchbox', { name: 'Search games' }).fill('Pocket Drawbridge Keeper');
   await page.getByRole('button', { name: 'Play Pocket Drawbridge Keeper', exact: true }).tap();
-  const tap = async name => page.getByRole('button', { name, exact: true }).tap();
+  const canvas = page.locator('#arena');
+  const tapAt = async index => {
+    const col = index % 3, row = Math.floor(index / 3);
+    await canvas.tap({ position: { x: 18 + col * 108 + 54, y: 270 + row * 48 + 24 } });
+  };
   const cross = async (weight, height) => {
-    await tap('CLOSE ROAD GATES');
-    await tap(weight === 'light' ? 'LIGHT COUNTERWEIGHT' : 'HEAVY COUNTERWEIGHT');
-    await tap(height === 'half' ? 'HALF LIFT' : 'FULL LIFT');
-    await tap('RAISE SPAN');
-    await tap('SIGNAL SHIP');
-    await tap('LOWER SPAN');
+    await tapAt(0);
+    await tapAt(weight === 'light' ? 1 : 2);
+    await tapAt(height === 'half' ? 3 : 4);
+    await tapAt(5); await tapAt(6); await tapAt(7);
   };
   await cross('light', 'half');
   await cross('heavy', 'full');

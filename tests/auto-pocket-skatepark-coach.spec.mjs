@@ -25,12 +25,12 @@ function boot() {
 
 function land(g, trick) {
   const s = g.state;
-  for (let i = s.speed; i < trick.speed; i++) g.game.action('speed-up');
-  for (let i = s.speed; i > trick.speed; i--) g.game.action('speed-down');
-  for (let i = s.pop; i < trick.pop; i++) g.game.action('pop-up');
-  for (let i = s.pop; i > trick.pop; i--) g.game.action('pop-down');
-  for (let i = s.stance; i < trick.stance; i++) g.game.action('stance-right');
-  for (let i = s.stance; i > trick.stance; i--) g.game.action('stance-left');
+  while (s.speed < trick.speed) g.game.action('speed-up');
+  while (s.speed > trick.speed) g.game.action('speed-down');
+  while (s.pop < trick.pop) g.game.action('pop-up');
+  while (s.pop > trick.pop) g.game.action('pop-down');
+  while (s.stance < trick.stance) g.game.action('stance-right');
+  while (s.stance > trick.stance) g.game.action('stance-left');
   g.game.action('attempt');
 }
 
@@ -124,9 +124,9 @@ test('320px Android touchscreen completes all three skate tricks', async ({ page
   await tap('LAND THE TRICK');
   await expect(page.locator('#score')).toHaveText('40');
 
-  await tap('SPEED −'); await tap('SPEED −');
-  await tap('POP −'); await tap('POP −');
-  await tap('STANCE RIGHT'); await tap('STANCE RIGHT'); await tap('STANCE RIGHT');
+  await tap('SPEED −');
+  await tap('POP −');
+  await tap('STANCE RIGHT'); await tap('STANCE RIGHT');
   await tap('LAND THE TRICK');
   await expect(page.locator('#score')).toHaveText('60');
   await expect(page.locator('#overlay-title')).toHaveText('You did it!');

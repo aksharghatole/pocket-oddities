@@ -33,10 +33,11 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Verify JavaScript and library structure
+      - name: Verify JavaScript, library structure, and production build
         run: |
           npm test
           for file in games.js achievements.js sw.js game-packs/*.js; do node --check "$file"; done
+          npm run build:web
       - name: Install dependencies
         run: npm install --no-audit --no-fund
       - name: Install Chromium

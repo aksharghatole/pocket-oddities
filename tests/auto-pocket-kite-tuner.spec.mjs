@@ -69,7 +69,7 @@ test('320px Android touchscreen completes all three stable flights',async({page}
   await page.getByRole('button',{name:'LAUNCH KITE',exact:true}).tap();
   await expect(page.locator('#score')).toHaveText('20');
   await page.getByRole('button',{name:'BRIDLE +',exact:true}).tap();
-  await page.getByRole('button',{name:'TAIL −',exact:true}).tap();
+  // The next flight starts from the default tail setting (2); only the bridle changes.
   await page.getByRole('button',{name:'LAUNCH KITE',exact:true}).tap();
   await expect(page.locator('#score')).toHaveText('40');
   await page.getByRole('button',{name:'BRIDLE −',exact:true}).tap();

@@ -62,10 +62,10 @@ test('dive timeout ends an unfinished survey',()=>{
 test('compact Android touchscreen can complete a full dive with accessible controls',async({page})=>{
   await page.setViewportSize({width:360,height:740});
   await page.goto('/');
-  await page.getByRole('button',{name:'Play Pocket Deep-Sea ROV Pilot',exact:true}).click();
+  await page.getByRole('button',{name:'Play Pocket Deep-Sea ROV Pilot',exact:true}).tap();
   const controls=page.locator('#game-controls .control-btn');
   await expect(controls).toHaveCount(7);
-  const tap=async(label,n=1)=>{for(let i=0;i<n;i++)await controls.filter({hasText:label}).click();};
+  const tap=async(label,n=1)=>{for(let i=0;i<n;i++)await controls.filter({hasText:label}).tap();};
   await tap('LEFT',3);await tap('UP',4);await tap('PAY OUT',2);await tap('TAKE SAMPLE');
   await tap('RIGHT',9);await tap('DOWN',9);await tap('PAY OUT',3);await tap('TAKE SAMPLE');
   await tap('LEFT',6);await tap('UP',14);await tap('REEL IN',6);await tap('TAKE SAMPLE');

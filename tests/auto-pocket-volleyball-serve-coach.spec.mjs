@@ -6,20 +6,12 @@ test('compact Android touchscreen wins three volleyball serve points', async ({ 
   await page.getByRole('searchbox', { name: 'Search games' }).fill('Pocket Volleyball Serve Coach');
   await page.getByRole('button', { name: 'Play Pocket Volleyball Serve Coach', exact: true }).tap();
   await expect(page.locator('#game-title')).toHaveText('Pocket Volleyball Serve Coach');
-  const arena = page.locator('#arena');
-  const tap = async (x, y) => {
-    const box = await arena.boundingBox();
-    await arena.tap({ position: { x: x * box.width / 360, y: y * box.height / 450 } });
-  };
-  await tap(180, 410);
-  await tap(90, 340);
-  await tap(270, 340);
-  await tap(180, 410);
-  await tap(90, 340);
-  await tap(90, 340);
-  await tap(270, 340);
-  await tap(270, 340);
-  await tap(180, 410);
+  const controls = page.locator('#game-controls button');
+  await expect(controls).toHaveCount(4);
+  await controls.nth(2).tap();
+  await controls.nth(0).tap(); await controls.nth(1).tap(); await controls.nth(2).tap();
+  await controls.nth(0).tap(); await controls.nth(0).tap();
+  await controls.nth(1).tap(); await controls.nth(1).tap(); await controls.nth(2).tap();
   await expect(page.locator('#overlay-title')).toHaveText('You did it!');
   await expect(page.locator('#score')).toHaveText('60');
   await page.locator('#back-btn').tap();

@@ -20,6 +20,7 @@ function createGame(){
     beep(){}
   };
   result.metadata=metadata;result.game=factory(api);result.state=state;result.buttons=()=>buttons;
+  result.result=result;
   return result;
 }
 function press(game,name,count=1){for(let i=0;i<count;i++)game.game.action(name);}

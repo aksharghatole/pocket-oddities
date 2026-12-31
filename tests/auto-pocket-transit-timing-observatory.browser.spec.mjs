@@ -12,9 +12,7 @@ test('compact Android touchscreen calibrates three stellar transits', async ({ p
   await speedUp.tap();
   await record.tap();
   await speedDown.tap();
-  await speedDown.tap();
   await record.tap();
-  await speedUp.tap();
   await speedUp.tap();
   await speedUp.tap();
   await record.tap();

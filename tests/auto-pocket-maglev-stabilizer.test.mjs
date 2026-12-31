@@ -7,7 +7,7 @@ const source = readFileSync(new URL('../game-packs/auto-pocket-maglev-stabilizer
 function boot() {
   let metadata, factory, result, controls = [];
   vm.runInNewContext(source, { window: { PocketOddities: { register(m, f) { metadata = m; factory = f; } } } }, { timeout: 1000 });
-  const state = { score: 0, ended: false };
+  let state = null;
   const api = {
     get state() { return state; }, colors: {},
     art: Object.fromEntries(['base', 'R', 'O', 'L', 'T'].map(k => [k, () => {}])),

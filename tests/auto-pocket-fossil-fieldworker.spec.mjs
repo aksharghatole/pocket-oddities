@@ -16,6 +16,7 @@ test('three damaged layers end the dig and launcher restart works',async({page})
  await page.getByRole('searchbox',{name:'Search games'}).fill('Pocket Fossil Fieldworker');
  await page.getByRole('button',{name:'Play Pocket Fossil Fieldworker',exact:true}).tap();
  const clear=page.getByRole('button',{name:'CLEAR LAYER',exact:true});
+ await page.getByRole('button',{name:'MICRO PICK',exact:true}).tap();
  await clear.tap();await clear.tap();await clear.tap();
  await expect(page.locator('#overlay-message')).toContainText(/three layers were damaged/i);
  await page.getByRole('button',{name:/play again/i}).tap();

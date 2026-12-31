@@ -14,7 +14,7 @@
       'Study the defensive read. Cycle SERVE TYPE and TARGET ZONE, then SERVE. Match the serve and placement to the open space. Three successful serves win 60 points; three faults or the 100-second timer end the session.'],
     api => {
       const { base, R, O, L, T } = api.art;
-      const s = api.state;
+      let s;
       function reset() {
         Object.assign(s, { score: 0, elapsed: 0, t: 100, stage: 0, serveType: 0, zone: 0, faults: 0, ended: false, note: 'Read the defense and choose your serve.' });
         api.controls([
@@ -50,7 +50,7 @@
         s.note = 'Point won. Read the next formation.';
       }
       return {
-        init() { reset(); },
+        init() { s = api.state; reset(); },
         action: act,
         tap(x, y) {
           if (s.ended) return;

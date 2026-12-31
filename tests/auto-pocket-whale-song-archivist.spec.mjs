@@ -24,7 +24,7 @@ test('Whale Song Archivist registers three classifications and completes a perfe
   g.game.action('clicks');g.game.action('moan');g.game.action('song');
   expect(g.state.score).toBe(60);expect(g.outcome.won).toBe(true);
 });
-test('wrong classifications can be retried, three errors end the session, and restart clears state',()=>{
+test('Whale Song Archivist wrong classifications can be retried, three errors end the session, and restart clears state',()=>{
   const g=createGame();g.game.init();
   g.game.action('moan');expect(g.state.mistakes).toBe(1);
   g.game.action('unknown');expect(g.state.mistakes).toBe(1);
@@ -32,7 +32,7 @@ test('wrong classifications can be retried, three errors end the session, and re
   expect(g.outcome.won).toBe(false);
   g.game.action('restart');expect(g.state.round).toBe(0);expect(g.state.mistakes).toBe(0);expect(g.state.score).toBe(0);
 });
-test('compact Android browser playthrough uses real touch-friendly accessible controls',async({page})=>{
+test('Whale Song Archivist compact Android browser playthrough uses real touch-friendly accessible controls',async({page})=>{
   await page.setViewportSize({width:360,height:740});await page.goto('/');
   await page.getByRole('button',{name:'Play Pocket Whale Song Archivist',exact:true}).click();
   const buttons=page.locator('#game-controls .control-btn');

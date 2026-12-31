@@ -71,12 +71,9 @@ test('compact Android touchscreen completes all three pours',async({page})=>{
   const controls=page.locator('#game-controls .control-btn');
   await expect(controls).toHaveCount(6);
   const tap=async(label)=>controls.filter({hasText:label}).tap();
-  // Heart: default tilt, close pour, steady flow.
   await tap('HEIGHT −');await tap('POUR');
-  // Tulip: high tilt, mid height, pulse flow.
   await tap('TILT +');await tap('FLOW: STEADY');await tap('POUR');
-  // Rosetta: gentle tilt, high pour, steady flow.
   await tap('TILT −');await tap('TILT −');await tap('HEIGHT +');await tap('HEIGHT +');
-  await tap('FLOW: PULSE');await tap('POUR');
+  await tap('FLOW: STEADY');await tap('POUR');
   await expect(page.getByText(/Three signature pours served/i)).toBeVisible();
 });

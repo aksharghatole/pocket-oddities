@@ -9,16 +9,18 @@ function createGame() {
   let factory;
   const window = { PocketOddities: { register(meta, make) { metadata = meta; factory = make; } } };
   vm.runInNewContext(source, { window });
-  const state = { score: 0, elapsed: 0, level: 1, ended: false, t: 0 };
+  let state = null;
   let controls = [];
   const api = {
-    state, art: {}, colors: {},
+    get state() { return state; }, art: {}, colors: {},
     controls(value) { controls = value; },
     addScore(value = 1) { state.score += value; },
     beep() {},
     finish(won, message) { state.ended = true; state.win = won; state.message = message; }
   };
   const game = factory(api);
+  // Match the real launcher lifecycle: the factory is created before a run state exists.
+  state = { score: 0, elapsed: 0, level: 1, ended: false, t: 0 };
   game.init();
   return { metadata, game, state, get controls() { return controls; } };
 }

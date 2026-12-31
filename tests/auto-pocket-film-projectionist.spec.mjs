@@ -15,22 +15,13 @@ function createGame(){
   const state={score:0,ended:false,elapsed:0};
   const result={outcome:null,draws:[]};
   const api={
-    state,
-    colors:{mint:'#00ff00',yellow:'#ffff00',white:'#ffffff',muted:'#888888'},
-    art:{
-      base(){},R(...a){result.draws.push(['R',...a]);},
-      O(...a){result.draws.push(['O',...a]);},
-      L(...a){result.draws.push(['L',...a]);},
-      T(...a){result.draws.push(['T',...a]);}
-    },
-    controls(value){buttons=value??[];},
-    addScore(value=1){state.score+=value;},
-    finish(won,message){state.ended=true;result.outcome={won,message};},
-    beep(){}
+    state,colors:{mint:'#00ff00',yellow:'#ffff00',white:'#ffffff',muted:'#888888'},
+    art:{base(){},R(...a){result.draws.push(['R',...a]);},O(...a){result.draws.push(['O',...a]);},L(){},T(...a){result.draws.push(['T',...a]);}},
+    controls(value){buttons=value??[];},addScore(value=1){state.score+=value;},
+    finish(won,message){state.ended=true;result.outcome={won,message};},beep(){}
   };
   result.metadata=metadata;result.game=factory(api);result.state=state;
-  result.buttons=()=>buttons;result.result=result;
-  return result;
+  result.buttons=()=>buttons;result.result=result;return result;
 }
 
 test('registers six projector controls and threads all three reel formats',()=>{
@@ -42,6 +33,8 @@ test('registers six projector controls and threads all three reel formats',()=>{
   expect(g.result.outcome?.won).toBe(true);
   expect(g.state.score).toBe(60);
   expect(g.state.completed).toEqual([true,true,true]);
+  g.game.draw();
+  expect(g.result.draws.length).toBeGreaterThan(0);
 });
 
 test('three incorrect threading choices cancel the screening',()=>{
@@ -56,10 +49,21 @@ test('a mis-thread rewinds the current reel without losing completed reels',()=>
   routes[0].forEach(part=>g.game.action(part));
   expect(g.state.completed[0]).toBe(true);
   g.game.action('takeup');
-  expect(g.state.reel).toBe(1);
-  expect(g.state.step).toBe(0);
+  expect(g.state.reel).toBe(1);expect(g.state.step).toBe(0);
   expect(g.state.completed).toEqual([true,false,false]);
   expect(g.state.misses).toBe(1);
+});
+
+test('restart restores a clean projection shift after failure',()=>{
+  const g=createGame();g.game.init();
+  g.game.action('takeup');g.game.action('takeup');g.game.action('takeup');
+  expect(g.state.ended).toBe(true);
+  g.game.init();
+  expect(g.state.ended).toBe(false);expect(g.state.score).toBe(0);
+  expect(g.state.misses).toBe(0);expect(g.state.reel).toBe(0);
+  expect(g.state.completed).toEqual([false,false,false]);
+  routes.forEach(route=>route.forEach(part=>g.game.action(part)));
+  expect(g.result.outcome?.won).toBe(true);
 });
 
 test('timeout ends an unfinished screening and unknown actions are ignored',()=>{
@@ -71,8 +75,7 @@ test('timeout ends an unfinished screening and unknown actions are ignored',()=>
 });
 
 test('compact Android touchscreen threads all three reels',async({page})=>{
-  await page.setViewportSize({width:320,height:680});
-  await page.goto('/');
+  await page.setViewportSize({width:320,height:680});await page.goto('/');
   await page.getByRole('button',{name:'Play Pocket Film Projectionist',exact:true}).tap();
   const controls=page.locator('#game-controls .control-btn');
   await expect(controls).toHaveCount(6);

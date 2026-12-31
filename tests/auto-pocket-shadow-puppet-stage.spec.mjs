@@ -39,7 +39,8 @@ test('three missed casts end the show and block further input',()=>{
   r.game.action('puppet-fish');expect(r.state.puppet).toBe('heron');
 });
 test('restart resets progress, settings, misses and timer even after failure',()=>{
-  const r=boot();solve(r.game,'heron','left','high');r.game.action('cast');r.game.action('cast');r.game.action('restart');
+  const r=boot();solve(r.game,'heron','left','high');r.game.action('cast');r.game.action('cast');r.game.action('cast');
+  expect(r.state.ended).toBe(true);r.game.action('restart');
   expect(r.state.round).toBe(0);expect(r.state.score).toBe(0);expect(r.state.misses).toBe(0);
   expect(r.state.puppet).toBe('heron');expect(r.state.facing).toBe('left');expect(r.state.height).toBe('middle');
   expect(r.state.t).toBe(110);expect(r.state.ended).toBe(false);

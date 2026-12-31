@@ -50,3 +50,18 @@ test('plays three holes with real compact Android touch controls',async({page})=
  await expect(page.locator('#overlay-title')).toHaveText('You did it!');
  await expect(page.locator('#score')).toHaveText('60');
 });
+
+test('restarts a failed round and returns home from the active game',async({page})=>{
+ await page.goto('/');
+ await page.getByRole('searchbox',{name:'Search games'}).fill('Pocket Disc Golf Flight Lab');
+ await page.getByRole('button',{name:'Play Pocket Disc Golf Flight Lab',exact:true}).tap();
+ const press=async label=>page.getByRole('button',{name:label,exact:true}).tap();
+ for(let i=0;i<3;i++)await press('ANGLE RIGHT');
+ for(let i=0;i<3;i++)await press('THROW');
+ await expect(page.locator('#overlay-title')).toHaveText('Round over');
+ await page.locator('#restart-btn').tap();
+ await expect(page.locator('#game-overlay')).toBeHidden();
+ await expect(page.locator('#score')).toHaveText('0');
+ await page.locator('#back-btn').tap();
+ await expect(page.getByRole('searchbox',{name:'Search games'})).toBeVisible();
+});

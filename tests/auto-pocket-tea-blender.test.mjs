@@ -10,8 +10,9 @@ function boot(){
   game.init();return {game,state,metadata,result:()=>result};
 }
 function brew(r,assamDelta,darjDelta){
-  for(let i=0;i<Math.abs(assamDelta);i++)r.game.action(assamDelta>0?'assam-up':'assam-down');
-  for(let i=0;i<Math.abs(darjDelta);i++)r.game.action(darjDelta>0?'darjeeling-up':'darjeeling-down');
+  const steps=[[assamDelta,'assam'],[darjDelta,'darjeeling']];
+  if(assamDelta>0&&darjDelta<0)steps.reverse();
+  for(const [delta,key] of steps)for(let i=0;i<Math.abs(delta);i++)r.game.action(key+'-'+(delta>0?'up':'down'));
   r.game.action('brew');
 }
 test('registers tea puzzle and initializes a 100 percent blend',()=>{

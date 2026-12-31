@@ -91,8 +91,8 @@
           T('AIM: '+zones[s.zone], 268, 348, 10, '#f4d58e');
           R(28, 378, 304, 44, '#203d53', 10);
           T('SERVE', 180, 401, 14, '#ffffff');
-          T('POINTS '+s.stage+'/3 · '+Math.ceil(s.t)+'s', 180, 438, 10, '#b9d4e5');
-          T(s.note, 180, 450, 7, '#ffffff');
+          T('POINTS '+s.stage+'/3 · '+Math.ceil(s.t)+'s', 180, 430, 10, '#b9d4e5');
+          T(s.note, 180, 445, 7, '#ffffff');
         }
       };
     }

@@ -59,12 +59,12 @@
           if(value>bestValue){bestValue=value;best={index:i,...result};}
         }
         if(!best){pass(2);return;}
-        s.koForbidden=position(s.board);s.board=best.board;s.lastMove=best.index;s.moves++;s.passes=0;s.turn=1;
+        s.koForbidden=position(s.board);s.board=best.board;s.lastMove=best.index;s.moves++;s.captures[1]+=best.captured.length;s.passes=0;s.turn=1;
         if(best.captured.length)s.note='The bot captured '+best.captured.length+' stone'+(best.captured.length===1?'':'s')+'. Find a counterplay.';
         else s.note='The bot played white. Your turn.';
       }
       function reset(){
-        s.board=Array(N*N).fill(0);s.turn=1;s.passes=0;s.moves=0;s.captures=[0,0];s.lastMove=-1;s.koForbidden=null;s.elapsed=0;s.t=120;s.ended=false;s.note='Your turn · place a black stone.';
+        s.board=Array(N*N).fill(0);s.score=0;s.turn=1;s.passes=0;s.moves=0;s.captures=[0,0];s.lastMove=-1;s.koForbidden=null;s.elapsed=0;s.t=120;s.ended=false;s.note='Your turn · place a black stone.';
       }
       function place(index){
         if(s.ended||s.turn!==1||index<0||index>=N*N)return;
@@ -98,7 +98,7 @@
           s.board.forEach((v,i)=>{if(!v)return;const [x,y]=points[i];O(x+1,y+2,15,'#654b32');O(x,y,14,v===1?'#17201e':'#f7f2df');if(v===2)O(x-4,y-4,3,'#d5d0c2');});
           if(s.lastMove>=0){const [x,y]=points[s.lastMove];O(x,y,4,'#e5a83e');}
           R(24,411,312,31,'#29443a',8);T(s.note,180,431,10,'#f5efda');
-          T('TAP AN INTERSECTION  ·  TWO PASSES SCORE THE BOARD',180,459,8,'#b8cdb7');
+          T('TAP AN INTERSECTION  ·  TWO PASSES SCORE THE BOARD',180,447,8,'#b8cdb7');
         }
       };
     }

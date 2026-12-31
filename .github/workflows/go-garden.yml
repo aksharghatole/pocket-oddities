@@ -22,10 +22,10 @@ jobs:
       - name: Check game syntax
         run: node --check game-packs/auto-pocket-go-garden.js
       - name: Run Go Garden regression tests
-        run: node tests/auto-pocket-go-garden.spec.mjs
+        run: node tests/auto-pocket-go-garden.test.mjs
       - name: Build production web bundle
         run: npm run build:web
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
       - name: Exercise compact Android touchscreen game
-        run: npm run test:games -- tests/auto-pocket-go-garden.spec.mjs --project=android-compact
+        run: npm run test:games -- tests/auto-pocket-go-garden.browser.spec.mjs --project=android-compact

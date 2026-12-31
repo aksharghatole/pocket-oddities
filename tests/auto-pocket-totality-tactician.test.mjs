@@ -6,11 +6,11 @@ const source=readFileSync(new URL('../game-packs/auto-pocket-totality-tactician.
 function boot(){
  let metadata,factory,result,buttons=[];
  vm.runInNewContext(source,{window:{PocketOddities:{register(m,f){metadata=m;factory=f;}}}},{timeout:1000});
- const state={score:0,ended:false};
- const api={state,colors:{},art:Object.fromEntries(['base','R','O','T','L'].map(k=>[k,()=>{}])),
+ let state=null;
+ const api={get state(){return state;},colors:{},art:Object.fromEntries(['base','R','O','T','L'].map(k=>[k,()=>{}])),
  controls(rows){buttons=rows;},addScore(n=1){state.score+=n;},beep(){},
  finish(won,message){state.ended=true;result={won,message};}};
- const game=factory(api);game.init();
+ const game=factory(api);state={score:0,elapsed:0,level:1,ended:false,t:0};game.init();
  return{metadata,state,game,buttons:()=>buttons,result:()=>result};
 }
 test('registers the five-stage mobile eclipse equipment game',()=>{

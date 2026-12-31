@@ -27,9 +27,10 @@ test('correct tools and pressure recover all fossils for exactly 60 points',()=>
  assert.equal(r.state.score,60);assert.equal(r.result(),true);assert.equal(r.state.specimen,3);
 });
 test('three incorrect excavations end the game',()=>{
- const r=boot();r.game.action('clear');r.game.action('clear');r.game.action('clear');
+ const r=boot();r.game.action('tool-pick');r.game.action('pressure-light');
+ r.game.action('clear');r.game.action('clear');r.game.action('clear');
  assert.equal(r.state.misses,3);assert.equal(r.result(),false);
- const score=r.state.score;r.game.action('tool-pick');r.game.action('clear');assert.equal(r.state.score,score);
+ const score=r.state.score;r.game.action('tool-brush');r.game.action('clear');assert.equal(r.state.score,score);
 });
 test('tool and pressure selections remain independent',()=>{
  const r=boot();r.game.action('pressure-firm');assert.equal(r.state.pressure,'firm');assert.equal(r.state.tool,'brush');

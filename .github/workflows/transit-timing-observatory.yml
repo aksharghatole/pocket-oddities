@@ -1,0 +1,32 @@
+name: Validate Pocket Transit Timing Observatory
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'game-packs/auto-pocket-transit-timing-observatory.js'
+      - 'tests/auto-pocket-transit-timing-observatory*'
+      - '.github/workflows/transit-timing-observatory.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: transit-timing-observatory-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-audit --no-fund
+      - name: Library and gameplay regression
+        run: npm test && node --check game-packs/auto-pocket-transit-timing-observatory.js && node tests/auto-pocket-transit-timing-observatory.test.mjs
+      - name: Production web build
+        run: npm run build:web
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Android compact touchscreen playthrough
+        run: npx playwright test tests/auto-pocket-transit-timing-observatory.browser.spec.mjs --project android-compact

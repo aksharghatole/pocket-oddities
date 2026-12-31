@@ -39,6 +39,7 @@ test('registers six large controls and completes all three signature pours',()=>
   const g=createGame();g.game.init();
   expect(g.metadata[0]).toBe('Pocket Latte Artist');
   expect(g.buttons().map(b=>b[1])).toEqual(['tilt-down','tilt-up','height-down','height-up','flow','pour']);
+  expect(g.state.tilt).toBe(2);expect(g.state.height).toBe(2);expect(g.state.flow).toBe('steady');
   orders.forEach(order=>setTo(g,order));
   expect(g.result.outcome?.won).toBe(true);
   expect(g.state.score).toBe(60);

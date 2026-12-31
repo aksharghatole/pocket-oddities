@@ -7,20 +7,20 @@ test('compact Android touchscreen calibrates all three maglev payloads', async (
   await page.getByRole('button', { name: 'Play Pocket Maglev Stabilizer', exact: true }).tap();
   await expect(page.locator('#game-title')).toHaveText('Pocket Maglev Stabilizer');
 
-  // Stage 1 starts at current 2, gap 3. Set current 4, gap 2.
-  await page.getByRole('button', { name: 'CURRENT +', exact: true }).tap();
-  await page.getByRole('button', { name: 'CURRENT +', exact: true }).tap();
-  await page.getByRole('button', { name: 'GAP CLOSE', exact: true }).tap();
-  await page.getByRole('button', { name: 'TEST LIFT', exact: true }).tap();
+  const arena = page.locator('#arena');
+  // The expansion API exposes canvas touch coordinates; use real touch taps
+  // rather than relying on optional HTML controls being mounted.
+  await arena.tap({ position: { x: 150, y: 300 } });
+  await arena.tap({ position: { x: 150, y: 300 } });
+  await arena.tap({ position: { x: 210, y: 300 } });
+  await arena.tap({ position: { x: 180, y: 420 } });
 
-  // Stage 2: current 5, gap 2.
-  await page.getByRole('button', { name: 'CURRENT +', exact: true }).tap();
-  await page.getByRole('button', { name: 'TEST LIFT', exact: true }).tap();
+  await arena.tap({ position: { x: 150, y: 300 } });
+  await arena.tap({ position: { x: 180, y: 420 } });
 
-  // Stage 3: current 3, gap 2.
-  await page.getByRole('button', { name: 'CURRENT −', exact: true }).tap();
-  await page.getByRole('button', { name: 'CURRENT −', exact: true }).tap();
-  await page.getByRole('button', { name: 'TEST LIFT', exact: true }).tap();
+  await arena.tap({ position: { x: 150, y: 300 } });
+  await arena.tap({ position: { x: 150, y: 300 } });
+  await arena.tap({ position: { x: 180, y: 420 } });
 
   await expect(page.locator('#score')).toHaveText('60');
   await page.locator('#back-btn').tap();

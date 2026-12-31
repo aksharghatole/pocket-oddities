@@ -3,7 +3,7 @@ on:
   pull_request:
     branches: [main]
   push:
-    branches: [main]
+    branches: [main, feature/auto-pocket-shadow-puppet-stage-20261231-run11]
 permissions:
   contents: read
 jobs:

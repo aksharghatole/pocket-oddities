@@ -18,7 +18,7 @@ assert.equal(metadata[0],'Pocket Fencing Maestro');
 {
  const g=boot();g.game.action('parry-low');
  assert.equal(g.state.hitsAgainst,1);assert.equal(g.state.phase,'read');
- g.game.action('parry-high');g.game.action('riposte');
+ g.game.action('parry-low');g.game.action('riposte');
  assert.equal(g.state.touches,1);
 }
 {

@@ -25,7 +25,7 @@ test('registers a mobile maglev calibration game with six controls', () => {
   const r = boot();
   r.game.draw();
   assert.equal(r.metadata[0], 'Pocket Maglev Stabilizer');
-  assert.deepEqual(r.controls().map(x => x[1]), ['current-down', 'current-up', 'gap-close', 'gap-open', 'test', 'restart']);
+  assert.equal(r.controls().map(x => x[1]).join(','), 'current-down,current-up,gap-close,gap-open,test,restart');
   assert.equal(r.state.t, 110);
 });
 

@@ -54,5 +54,9 @@ test('Kiln Keeper supports a compact Android touchscreen firing session',async({
   const soak=page.getByRole('button',{name:'SOAK 1 MIN',exact:true});
   for(let i=0;i<3;i++)await stoke.tap();
   await soak.tap();await soak.tap();
-  await expect(page.getByText(/Next load: Blue-glazed bowl/i)).toBeVisible();
+  for(let i=0;i<7;i++)await stoke.tap();
+  await soak.tap();await soak.tap();
+  for(let i=0;i<10;i++)await stoke.tap();
+  await soak.tap();await soak.tap();await soak.tap();
+  await expect(page.locator('#overlay-title')).toHaveText('You did it!');
 });

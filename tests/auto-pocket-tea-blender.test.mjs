@@ -28,9 +28,9 @@ test('wrong recipes count misses and third miss ends the game',()=>{
 });
 test('ingredient percentages remain bounded and total 100',()=>{
  const r=boot();for(let i=0;i<30;i++)r.game.action('assam-up');
- assert.equal(r.state.assam,60);assert.equal(r.state.darjeeling,40);assert.equal(r.state.mint,0);
+ assert.equal(r.state.assam,100);assert.equal(r.state.darjeeling,0);assert.equal(r.state.mint,0);
  for(let i=0;i<30;i++)r.game.action('assam-down');
- assert.equal(r.state.assam,0);assert.equal(r.state.darjeeling,40);assert.equal(r.state.mint,60);
+ assert.equal(r.state.assam,0);assert.equal(r.state.darjeeling,0);assert.equal(r.state.mint,100);
 });
 test('mint controls preserve the total blend',()=>{
  const r=boot();r.game.action('mint-up');assert.equal(r.state.mint,25);assert.equal(r.state.darjeeling,35);

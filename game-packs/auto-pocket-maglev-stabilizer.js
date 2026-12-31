@@ -12,7 +12,7 @@
       'Adjust COIL CURRENT and MAGNET GAP, then tap TEST LIFT. The live lift index is current × 2 − gap. Match the target exactly for each payload. Three successful lifts win 60 points; three failed tests or the 110-second timer end the shift.'],
     api => {
       const { base, R, O, L, T } = api.art;
-      const s = api.state;
+      let s;
       function reset() {
         Object.assign(s, { score: 0, elapsed: 0, t: 110, stage: 0, current: 2, gap: 3, misses: 0, ended: false, note: 'Tune the field, then test the lift.' });
         api.controls([
@@ -53,7 +53,7 @@
         }
       }
       return {
-        init() { reset(); },
+        init() { s = api.state; reset(); },
         action: act,
         tap(x, y) {
           if (y >= 270 && y < 405) {

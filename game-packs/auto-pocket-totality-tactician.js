@@ -14,7 +14,7 @@
       'This is an equipment-timing puzzle, not a guide for looking at the Sun. Use only properly rated solar viewing equipment. Keep its certified solar filter fitted whenever any bright photosphere is visible. Remove an equipment filter only during complete totality, and replace it before sunlight returns. Choose FILTER ON or FILTER OFF, then CONFIRM each stage. Five safe decisions win 100 points; three mistakes or timeout end the run.'],
     api => {
       const { base, R, O, T, L } = api.art;
-      const s = api.state;
+      let s;
       function controls() {
         api.controls([
           ['FILTER ON', 'filter-on', true],
@@ -56,7 +56,7 @@
         s.note = phases[s.phase].hint;
       }
       return {
-        init() { reset(); },
+        init() { s = api.state; reset(); },
         action: act,
         tap(x, y) {
           if (s.ended) return;

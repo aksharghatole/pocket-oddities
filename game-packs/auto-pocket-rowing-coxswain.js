@@ -34,11 +34,11 @@
         const g=gates[m.gate];
         if(m.rate===g.rate&&m.lane===g.lane){
           api.addScore(20);api.beep(520+m.gate*90);m.note='Clean catch — '+g.name+' cleared.';m.gate++;
-          if(m.gate===gates.length){m.ended=true;api.finish(true,'Three clean gates. The crew crossed the finish line in rhythm.');}
+          if(m.gate===gates.length){api.finish(true,'Three clean gates. The crew crossed the finish line in rhythm.');}
         }else{
           m.misses++;m.note='The shell lost its line. Recheck cadence and steering.';
           api.beep(150);
-          if(m.misses>=3){m.ended=true;api.finish(false,'Three rough calls. The crew missed the course.');}
+          if(m.misses>=3){api.finish(false,'Three rough calls. The crew missed the course.');}
         }
       }
       return {

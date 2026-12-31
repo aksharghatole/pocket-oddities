@@ -29,7 +29,7 @@ function tune(game, current, target) {
 test('registers a unique observatory game with four thumb controls', () => {
   const g = setup();
   assert.equal(g.metadata[0], 'Pocket Transit Timing Observatory');
-  assert.deepEqual(g.api.buttons.map(x => x[1]), ['slower','faster','record','restart']);
+  assert.deepEqual(Array.from(g.api.buttons, x => x[1]), ['slower','faster','record','restart']);
   assert.equal(g.state.speed, 2);
 });
 test('calibrates all three stellar transits for 60 points', () => {

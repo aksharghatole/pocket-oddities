@@ -9,8 +9,8 @@ test('compact Android touchscreen brews all three tea recipes',async({page})=>{
  for(let i=0;i<2;i++)await page.getByRole('button',{name:'ASSAM −',exact:true}).tap();
  for(let i=0;i<2;i++)await page.getByRole('button',{name:'DARJEELING +',exact:true}).tap();
  await page.getByRole('button',{name:'BREW THIS BLEND',exact:true}).tap();
- for(let i=0;i<5;i++)await page.getByRole('button',{name:'ASSAM +',exact:true}).tap();
  for(let i=0;i<4;i++)await page.getByRole('button',{name:'DARJEELING −',exact:true}).tap();
+ for(let i=0;i<5;i++)await page.getByRole('button',{name:'ASSAM +',exact:true}).tap();
  await page.getByRole('button',{name:'BREW THIS BLEND',exact:true}).tap();
  await expect(page.locator('#score')).toHaveText('60');
 });

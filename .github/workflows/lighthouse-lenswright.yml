@@ -19,6 +19,8 @@ jobs:
         run: npm install --no-audit --no-fund
       - name: Run library regression checks
         run: npm test
+      - name: Run Lighthouse Lenswright unit regression
+        run: node --test tests/auto-pocket-lighthouse-lenswright.test.mjs
       - name: Check game syntax
         run: node --check game-packs/auto-pocket-lighthouse-lenswright.js
       - name: Build production web bundle

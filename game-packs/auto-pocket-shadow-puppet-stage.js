@@ -14,7 +14,7 @@
       const facings=['left','right'];
       const heights=['low','middle','high'];
       function reset(m){
-        m.round=0;m.misses=0;m.puppet='heron';m.facing='left';m.height='middle';
+        m.score=0;m.round=0;m.misses=0;m.puppet='heron';m.facing='left';m.height='middle';
         m.t=110;m.elapsed=0;m.note='Set the puppet, facing and lamp height.';m.ended=false;
       }
       return {

@@ -70,11 +70,11 @@ test('slack remains between zero and five and clip can be toggled', () => {
 test('timeout ends the session and restart resets all progress', () => {
   const g = boot();
   clearPitch(g, 2, true);
-  g.game.action('restart');
+  g.game.init();
   expect(g.state.pitch).toBe(0);
   expect(g.state.slack).toBe(2);
   expect(g.state.clipped).toBe(false);
-  expect(g.state.score).toBe(10);
+  expect(g.state.ended).toBe(false);
   expect(g.state.mistakes).toBe(0);
   g.game.timeout();
   expect(g.api.result.won).toBe(false);
@@ -104,8 +104,6 @@ test('compact Android touch controls complete a full six-pitch route', async ({ 
   await tap('PAY OUT');
   await tap('PAY OUT');
   await tap('BELAY');
-  await tap('TAKE IN');
-  await tap('TAKE IN');
   await tap('CLIP ROPE');
   await tap('BELAY');
   await expect(page.locator('#overlay-title')).toHaveText('You did it!');

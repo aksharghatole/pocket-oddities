@@ -9,7 +9,7 @@ function boot() {
   vm.runInNewContext(source, { window: { PocketOddities: { register(m, f) { metadata = m; factory = f; } } } }, { timeout: 1000 });
   const state = { score: 0, ended: false };
   const api = {
-    state, colors: {},
+    get state() { return state; }, colors: {},
     art: Object.fromEntries(['base', 'R', 'O', 'L', 'T'].map(k => [k, () => {}])),
     controls(rows) { controls = rows; },
     addScore(n = 1) { state.score += n; },
@@ -17,6 +17,8 @@ function boot() {
     finish(won, message) { state.ended = true; result = { won, message }; }
   };
   const game = factory(api);
+  // Match the real launcher lifecycle: the factory is created before a run state exists.
+  state = { score: 0, elapsed: 0, level: 1, ended: false, t: 0 };
   game.init();
   return { metadata, state, game, controls: () => controls, result: () => result };
 }

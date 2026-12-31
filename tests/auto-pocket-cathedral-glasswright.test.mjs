@@ -13,7 +13,6 @@ assert.equal(metadata[0],'Pocket Cathedral Glasswright');
 {
  const g=boot();
  for(let round=0;round<3;round++){
-  const pattern=[...[0,1,2,1,2,3,2,3,0],...[3,2,1,0,1,2,3,0,1],...[1,3,0,2,0,3,1,2,3]][round*9];
   const patterns=[[0,1,2,1,2,3,2,3,0],[3,2,1,0,1,2,3,0,1],[1,3,0,2,0,3,1,2,3]][round];
   for(let i=0;i<9;i++){g.game.action('glass-'+patterns[i]);g.game.tap(91+(i%3)*60,255+Math.floor(i/3)*55);}
  }

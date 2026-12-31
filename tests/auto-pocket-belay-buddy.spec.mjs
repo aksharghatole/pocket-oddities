@@ -96,7 +96,6 @@ test('compact Android touch controls complete a full six-pitch route', async ({ 
   await tap('PAY OUT');
   await tap('BELAY');
   await tap('TAKE IN');
-  await tap('TAKE IN');
   await tap('CLIP ROPE');
   await tap('BELAY');
   await tap('CLIP ROPE');

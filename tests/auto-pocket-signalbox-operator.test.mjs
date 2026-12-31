@@ -61,10 +61,8 @@ test('rejects a mismatched turnout and signal without advancing', () => {
 
 test('three unsafe route settings suspend the shift', () => {
   const { game, state } = createGame();
-  for (let i = 0; i < 3; i++) {
-    game.action('signal-next');
-    game.action('dispatch');
-  }
+  game.action('points-next');
+  for (let i = 0; i < 3; i++) game.action('dispatch');
   assert.equal(state.ended, true);
   assert.equal(state.win, false);
   assert.equal(state.faults, 3);

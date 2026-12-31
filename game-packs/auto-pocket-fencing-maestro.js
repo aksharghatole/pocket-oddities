@@ -40,7 +40,7 @@
             api.beep(520);return;
           }
           if(name==='riposte'&&s.phase==='riposte'){
-            s.touches++;s.score+=20;api.addScore(20);s.last='TOUCH · +20';s.exchange++;
+            s.touches++;api.addScore(20);s.last='TOUCH · +20';s.exchange++;
             api.beep(760);next();
           }
         },

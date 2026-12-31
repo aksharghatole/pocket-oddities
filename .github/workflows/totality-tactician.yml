@@ -19,6 +19,8 @@ jobs:
         run: npm install --no-audit --no-fund
       - name: Run library regression checks
         run: npm test
+      - name: Run focused game regression tests
+        run: node --test tests/auto-pocket-totality-tactician.test.mjs
       - name: Check game syntax
         run: node --check game-packs/auto-pocket-totality-tactician.js
       - name: Build production web bundle

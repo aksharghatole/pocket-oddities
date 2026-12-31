@@ -4,7 +4,7 @@ import vm from 'node:vm';
 
 const source=readFileSync(new URL('../game-packs/auto-pocket-quiet-block-surveyor.js',import.meta.url),'utf8');
 function boot(){
-  let metadata,result,buttons=[];
+  let metadata,factory,result,buttons=[];
   vm.runInNewContext(source,{window:{PocketOddities:{register(m,f){metadata=m;factory=f;}}}},{timeout:1000});
   const state={score:0,ended:false};
   const api={state,colors:{yellow:'#ff0',mint:'#0f0',white:'#fff',muted:'#aaa'},

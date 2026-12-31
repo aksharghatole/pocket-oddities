@@ -40,7 +40,6 @@
         } else if (name === 'record') {
           const star = stars[s.round];
           if (s.speed === star.target) {
-            s.score += 20;
             api.addScore(20);
             s.last = 'LOCKED';
             s.round += 1;

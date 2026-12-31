@@ -74,6 +74,6 @@ test('compact Android touchscreen completes all three pours',async({page})=>{
   await tap('HEIGHT −');await tap('POUR');
   await tap('TILT +');await tap('FLOW: STEADY');await tap('POUR');
   await tap('TILT −');await tap('TILT −');await tap('HEIGHT +');await tap('HEIGHT +');
-  await tap('FLOW: STEADY');await tap('POUR');
+  await tap('POUR');
   await expect(page.getByText(/Three signature pours served/i)).toBeVisible();
 });

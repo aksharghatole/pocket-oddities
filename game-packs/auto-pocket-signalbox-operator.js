@@ -93,8 +93,8 @@
           T('SIGNAL: '+labels[s.signal], 268, 365, 11, '#f4d38a');
           R(27, 390, 306, 39, '#20394e', 9);
           T('DISPATCH TRAIN', 180, 411, 13, '#ffffff');
-          T('SAFE DISPATCHES '+s.stage+'/3 · '+Math.ceil(s.t)+'s', 180, 440, 10, '#bcd2e2');
-          T(s.note, 180, 451, 7, '#ffffff');
+          T('SAFE DISPATCHES '+s.stage+'/3 · '+Math.ceil(s.t)+'s', 180, 430, 10, '#bcd2e2');
+          T(s.note, 180, 445, 7, '#ffffff');
         }
       };
     }

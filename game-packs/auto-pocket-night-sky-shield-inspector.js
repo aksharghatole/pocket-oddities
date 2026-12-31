@@ -42,7 +42,9 @@
         timeout(){api.finish(false,'The inspection shift ended before all streets were safe.');},
         draw(){
           const m=api.state,target=targets[m.round],angle=m.facing*Math.PI/2-Math.PI/2;
-          base('Night-Sky Shield Inspector','KEEP LIGHT ON THE ROAD');
+          base('#101e32');
+          T('NIGHT-SKY SHIELD INSPECTOR',180,28,16,'#f4d98b');
+          T('KEEP LIGHT ON THE ROAD',180,47,10,'#c9d9ec');
           R(20,78,320,132,'#172b43');
           T('STREET '+(m.round+1)+' / 3',180,96,12,'#f4d98b');
           T(target.road,180,118,11,'#c9d9ec');
@@ -60,7 +62,7 @@
           R(75,375,210,28,m.cutoff?'#2d8b78':'#8b6446');
           T(m.cutoff?'FULL CUTOFF SHIELD':'PARTIAL CUTOFF SHIELD',180,394,10,'#fff4dc');
           T('MISTAKES '+m.mistakes+' / 3',180,425,11,m.mistakes?'#ff9c91':'#b9d4e8');
-          T(m.note,180,57,10,'#e6eef8');
+          T(m.note,180,64,9,'#e6eef8');
         }
       };
     }

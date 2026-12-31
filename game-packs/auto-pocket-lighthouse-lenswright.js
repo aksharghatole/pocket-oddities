@@ -11,7 +11,7 @@
       const point=(angle,r)=>({x:180+Math.sin(angle*Math.PI/180)*r,y:226-Math.cos(angle*Math.PI/180)*r});
       function restart(){
         const m=api.state;
-        m.t=100;m.elapsed=0;m.round=0;m.heading=0;m.misses=0;m.guided=0;
+        m.t=100;m.elapsed=0;m.round=0;m.heading=0;m.misses=0;m.guided=0;m.ended=false;m.score=0;
         m.note='Match the ship bearing, then signal.';
         api.controls([['↶ LEFT','left'],['RIGHT ↷','right'],['SIGNAL SHIP','signal'],['RESTART','restart']]);
       }

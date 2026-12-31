@@ -38,3 +38,8 @@ test('timeout ends the game without scoring',()=>{
 test('tap zones map to all five controls',()=>{
   const r=boot();r.game.tap(100,400);assert.equal(r.state.height,20);r.game.tap(250,400);assert.equal(r.state.lure,2);
 });
+
+test('reinitialization restores the first flight after a failure',()=>{
+  const r=boot();r.game.action('release');r.game.action('release');r.game.action('release');assert.equal(r.result(),false);
+  r.game.init();assert.equal(r.state.flight,0);assert.equal(r.state.height,15);assert.equal(r.state.lure,1);assert.equal(r.state.misses,0);assert.equal(r.state.ended,false);
+});

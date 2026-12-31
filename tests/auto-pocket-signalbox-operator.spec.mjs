@@ -9,17 +9,17 @@ test('compact Android touchscreen routes all three trains safely', async ({ page
 
   const arena = page.locator('#arena');
   // Express uses the default main route.
-  await arena.tap({ position: { x: 180, y: 410 } });
+  await arena.tap({ position: { x: 180, y: 365 } });
   // Freight uses the siding: advance both interlocking selectors once.
   await arena.tap({ position: { x: 90, y: 340 } });
   await arena.tap({ position: { x: 270, y: 340 } });
-  await arena.tap({ position: { x: 180, y: 410 } });
+  await arena.tap({ position: { x: 180, y: 365 } });
   // Shunter uses the depot loop: advance both selectors twice.
   await arena.tap({ position: { x: 90, y: 340 } });
   await arena.tap({ position: { x: 90, y: 340 } });
   await arena.tap({ position: { x: 270, y: 340 } });
   await arena.tap({ position: { x: 270, y: 340 } });
-  await arena.tap({ position: { x: 180, y: 410 } });
+  await arena.tap({ position: { x: 180, y: 365 } });
 
   await expect(page.locator('#overlay-title')).toHaveText('You did it!');
   await expect(page.locator('#score')).toHaveText('60');

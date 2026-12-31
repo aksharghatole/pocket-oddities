@@ -11,7 +11,7 @@ test('Lighthouse Lenswright guides all ships with compact Android touch controls
  await page.getByRole('button',{name:'SIGNAL SHIP'}).tap();
  for(let i=0;i<3;i++)await page.getByRole('button',{name:/RIGHT/}).tap();
  await page.getByRole('button',{name:'SIGNAL SHIP'}).tap();
- for(let i=0;i<7;i++)await page.getByRole('button',{name:/RIGHT/}).tap();
+ for(let i=0;i<3;i++)await page.getByRole('button',{name:/RIGHT/}).tap();
  await page.getByRole('button',{name:'SIGNAL SHIP'}).tap();
  await expect(page.locator('#overlay-title')).toHaveText('You did it!');
  await expect(page.locator('#score')).toHaveText('60');

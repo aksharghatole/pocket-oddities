@@ -23,7 +23,7 @@ jobs:
           node-version: '22'
       - run: npm install --no-audit --no-fund
       - name: Library and syntax regression
-        run: npm test && node --check game-packs/auto-pocket-night-sky-shield-inspector.js
+        run: npm test && node --check game-packs/auto-pocket-night-sky-shield-inspector.js && node tests/auto-pocket-night-sky-shield-inspector.test.mjs
       - name: Production web build
         run: npm run build:web
       - name: Install Chromium

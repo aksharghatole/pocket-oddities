@@ -1,4 +1,5 @@
-import {test,expect} from '@playwright/test';
+import {test} from 'node:test';
+import {expect} from '@playwright/test';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 const source=readFileSync(new URL('../game-packs/auto-pocket-totality-tactician.js',import.meta.url),'utf8');
@@ -20,11 +21,11 @@ test('registers the five-stage mobile eclipse equipment game',()=>{
 });
 test('safe filter sequence completes for 100 points',()=>{
  const r=boot();
- r.game.action('confirm'); // partial, filter on
- r.game.action('confirm'); // diamond ring, filter on
- r.game.action('filter-off');r.game.action('confirm'); // totality
- r.game.action('filter-on');r.game.action('confirm'); // ring returns
- r.game.action('confirm'); // partial
+ r.game.action('confirm');
+ r.game.action('confirm');
+ r.game.action('filter-off');r.game.action('confirm');
+ r.game.action('filter-on');r.game.action('confirm');
+ r.game.action('confirm');
  expect(r.state.score).toBe(100);expect(r.result().won).toBe(true);
 });
 test('wrong filter decision adds a fault without advancing',()=>{

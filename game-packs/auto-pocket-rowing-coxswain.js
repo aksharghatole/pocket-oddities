@@ -52,7 +52,7 @@
           else if(x<288)act('steer-right');
           else act('pull');
         },
-        timeout(){const m=api.state;if(!m.ended){m.ended=true;api.finish(false,'The river window closed before the final gate.');}},
+        timeout(){const m=api.state;if(!m.ended){api.finish(false,'The river window closed before the final gate.');}},
         draw(){
           const m=api.state,g=gates[Math.min(m.gate,gates.length-1)];
           base('#102d3a');

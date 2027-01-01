@@ -9,7 +9,7 @@ test('320px Android touchscreen balances all three bicycle wheels',async({page})
  // Rear: spoke 2 +1, spoke 5 -1.
  await tap(1);await tap(3);await tap(1,3);await tap(2);await tap(4);
  // Gravel: spoke 1 -1, spoke 3 +1.
- await tap(0);await tap(2);await tap(1,2);await tap(3);await tap(4);
+ await tap(2);await tap(1,2);await tap(3);await tap(4);
  await expect(page.locator('#overlay-title')).toHaveText('You did it!');
  await expect(page.locator('#score')).toHaveText('60');
 });

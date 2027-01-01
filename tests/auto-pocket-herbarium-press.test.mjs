@@ -25,7 +25,7 @@ function complete(g,p){
 test('registers nine controls and preserves all three specimens for 60 points',()=>{
   const g=createGame();g.game.init();
   assert.equal(g.metadata[0],'Pocket Herbarium Press');
-  assert.deepEqual(g.buttons().map(b=>b[1]),['blotter-up','blotter-down','weight-up','weight-down','dry-up','dry-down','press','dry','inspect']);
+  assert.deepEqual(Array.from(g.buttons(),b=>b[1]),['blotter-up','blotter-down','weight-up','weight-down','dry-up','dry-down','press','dry','inspect']);
   assert.equal(g.state.t,120);
   specimens.forEach(p=>complete(g,p));
   assert.equal(g.result.outcome?.won,true);assert.equal(g.state.score,60);assert.equal(g.state.specimen,3);
@@ -50,4 +50,15 @@ test('restart clears progress, mistakes and settings',()=>{
   const g=createGame();g.game.init();complete(g,specimens[0]);g.game.init();
   assert.equal(g.state.score,0);assert.equal(g.state.specimen,0);assert.equal(g.state.mistakes,0);
   assert.equal(g.state.blotter,0);assert.equal(g.state.weight,1);assert.equal(g.state.dryTime,1);
+});
+test('settings cannot be changed after the specimen has dried',()=>{
+  const g=createGame();g.game.init();complete(g,specimens[0]);
+  // A new sheet starts clean; prepare it, dry it, then attempt to alter a setting.
+  const p=specimens[1];
+  for(let i=0;i<p.blotter;i++)g.game.action('blotter-up');
+  for(let i=1;i<p.weight;i++)g.game.action('weight-up');
+  g.game.action('press');
+  for(let i=1;i<p.dry;i++)g.game.action('dry-up');
+  g.game.action('dry');g.game.action('dry-up');
+  assert.equal(g.state.mistakes,1);assert.equal(g.state.dried,false);
 });

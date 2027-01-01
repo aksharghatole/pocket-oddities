@@ -33,7 +33,7 @@
         if(s.ended||s.specimen>=specimens.length)return;
         const p=specimens[s.specimen];
         if(name==='blotter-up'||name==='blotter-down'||name==='weight-up'||name==='weight-down'||name==='dry-up'||name==='dry-down'){
-          if(s.pressed&&name!=='dry-up'&&name!=='dry-down'){spoil(s,'Do not change the stack after pressing');return;}
+          if(s.dried||(s.pressed&&name!=='dry-up'&&name!=='dry-down')){spoil(s,'The specimen is already fixed in its current stage');return;}
           if(name.startsWith('blotter-'))s.blotter=api.helpers.clamp(s.blotter+(name==='blotter-up'?1:-1),0,4);
           if(name.startsWith('weight-'))s.weight=api.helpers.clamp(s.weight+(name==='weight-up'?1:-1),1,4);
           if(name.startsWith('dry-'))s.dryTime=api.helpers.clamp(s.dryTime+(name==='dry-up'?1:-1),1,4);
@@ -57,7 +57,6 @@
       return {
         init(){reset(api.state);api.controls(controls);},
         action,
-        update(dt){const s=api.state;if(s.ended)return;s.t=Math.max(0,s.t-dt);if(s.t===0)api.finish(false,'The specimen-drying window has passed.');},
         timeout(){const s=api.state;if(!s.ended)api.finish(false,'The specimen-drying window has passed.');},
         draw(){
           const s=api.state,p=specimens[Math.min(s.specimen,specimens.length-1)];

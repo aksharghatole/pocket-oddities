@@ -44,12 +44,13 @@ test('compact Android touchscreen completes three real specimens',async({page})=
   for(const p of specimens)await specimen(p.blotter,p.weight,p.dry);
   await expect(page.getByText(/Three botanical specimens preserved/i)).toBeVisible();
 });
-test('three damaged sheets produce a loss and restart returns to the first sheet',async({page})=>{
+test('three damaged sheets produce a loss and restart returns to a clean score',async({page})=>{
   await page.setViewportSize({width:360,height:740});await page.goto('/');
   await page.getByRole('button',{name:'Play Pocket Herbarium Press',exact:true}).tap();
   const controls=page.locator('#game-controls .control-btn');
   await controls.nth(6).tap();await controls.nth(6).tap();await controls.nth(6).tap();
   await expect(page.getByText(/Three specimens were damaged/i)).toBeVisible();
   await page.locator('#restart-btn').tap();
-  await expect(page.getByText(/SPECIMEN 1 \/ 3/i)).toBeVisible();
+  await expect(page.locator('#game-overlay')).toBeHidden();
+  await expect(page.locator('#score')).toHaveText('0');
 });

@@ -15,7 +15,7 @@
       'Calibrate a metronome and keep four beats steady across three musical styles.',
       'Set the dial to the exact BPM shown for each piece using TEMPO −4 and TEMPO +4. Tap BEAT four times at even intervals: the first tap starts the bar, then keep each gap within the timing window. Complete the waltz (72 BPM), march (96 BPM) and finale (120 BPM) for 60 points. Three missed beats or the 110-second timer ends the rehearsal.'],
     api => {
-      const { base, R, O, L, T } = api.art;
+      const { base, R, O, T } = api.art;
       let s;
 
       function controls() {
@@ -120,12 +120,8 @@
             act('restart');
           }
         },
-        update(dt) {
-          if (s.ended) return;
-          s.elapsed += Math.max(0, Number(dt) || 0);
-          s.t = Math.max(0, 110 - s.elapsed);
-          if (s.t <= 0) api.finish(false, 'The rehearsal timer ran out before the finale.');
-        },
+        // The shared arcade frame already advances api.state.elapsed and api.state.t.
+        // Do not advance them again here: that would double the perceived beat interval.
         timeout() {
           if (!s.ended) api.finish(false, 'The rehearsal timer ran out before the finale.');
         },
@@ -157,7 +153,7 @@
           T('+4 BPM', 180, 412, 10, '#ffffff');
           T('TAP', 287, 412, 11, '#ffffff');
           T('SCORE ' + s.score + '  ·  TIME ' + Math.ceil(s.t) + 's', 180, 438, 10, '#f5d58a');
-          T(s.note, 180, 452, 7, '#c6d7e8');
+          T(s.note, 180, 447, 7, '#c6d7e8');
         }
       };
     }

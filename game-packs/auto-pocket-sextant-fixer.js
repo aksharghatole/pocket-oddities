@@ -13,7 +13,7 @@
     api => {
       const {base,R,T}=api.art;
       function setup(s,i){
-        const v=sights[i];s.round=i;s.correction=v.correction+4;s.angle=v.angle-4;
+        const v=sights[i];s.round=i;s.correction=v.correction+4;s.angle=v.reading-4;
         s.note='Use the horizon clue to correct the almanac sight.';
       }
       function miss(s,message){

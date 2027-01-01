@@ -37,7 +37,9 @@ test('rejects an incorrect peak, premature soak and unsafe unloading',()=>{
 test('temperature stays bounded and restart clears a failed firing',()=>{
   const g=createGame();g.game.init();
   for(let i=0;i<100;i++)g.game.action('hot');
-  expect(g.state.temp).toBeLessThanOrEqual(1320);
+  expect(g.state.temp).toBe(1320);
+  for(let i=0;i<100;i++)g.game.action('cold');
+  expect(g.state.temp).toBe(700);
   g.game.action('soak');g.game.action('soak');
   g.game.action('restart');
   expect(g.state.ended).toBe(false);expect(g.state.temp).toBe(960);

@@ -42,5 +42,5 @@ test('timer expires and completed sessions ignore further actions',()=>{
   const g=create();g.game.init();g.game.update(121);
   assert.equal(g.result.outcome.won,false);
   g.game.action('restart');for(const [l,r] of rooms){assign(g,'left',l);assign(g,'right',r);g.game.action('test');}
-  g.game.action('restart');assert.equal(g.state.score,60);
+  assert.equal(g.state.score,60);g.game.action('test');assert.equal(g.state.score,60);
 });

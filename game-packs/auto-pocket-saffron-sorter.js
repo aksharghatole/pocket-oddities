@@ -35,7 +35,7 @@
         if(s.ended||s.index>=items.length||!Object.hasOwn(bins,items[s.index].kind))return;
         const item=items[s.index];
         if(name===bins[item.kind]){
-          s.sorted[name]++;s.score+=5;api.addScore(5);
+          s.sorted[name]++;api.addScore(5);
           s.note='Correct. Keep the harvest moving.';
           api.beep(560);
         }else{

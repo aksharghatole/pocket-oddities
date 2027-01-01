@@ -1,0 +1,41 @@
+name: Validate Pocket Crossword Courier
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'game-packs/auto-pocket-crossword-courier.js'
+      - 'tests/auto-pocket-crossword-courier.test.mjs'
+      - 'tests/auto-pocket-crossword-courier.spec.mjs'
+      - '.github/workflows/crossword-courier.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'game-packs/auto-pocket-crossword-courier.js'
+      - 'tests/auto-pocket-crossword-courier.test.mjs'
+      - 'tests/auto-pocket-crossword-courier.spec.mjs'
+      - '.github/workflows/crossword-courier.yml'
+permissions:
+  contents: read
+jobs:
+  web-and-touch:
+    name: Library tests, crossword regression, production build and Android touch
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Run library regression checks
+        run: npm test
+      - name: Run crossword regression checks
+        run: node tests/auto-pocket-crossword-courier.test.mjs
+      - name: Check game syntax
+        run: node --check game-packs/auto-pocket-crossword-courier.js
+      - name: Build production web bundle
+        run: npm run build:web
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Exercise compact Android touchscreen game
+        run: npm run test:games -- tests/auto-pocket-crossword-courier.spec.mjs --project=android-compact

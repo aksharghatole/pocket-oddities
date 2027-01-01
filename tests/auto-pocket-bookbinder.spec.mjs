@@ -40,6 +40,6 @@ test('compact Android touchscreen handles a spoiled binding and restart',async({
   await expect(page.getByText(/Three bindings were spoiled/i)).toBeVisible();
   await page.getByRole('button',{name:/Play again/i}).tap();
   await expect(controls).toHaveCount(9);
-  await controls.nth(3).tap();await controls.nth(6).tap();await controls.nth(5).tap();await controls.nth(7).tap();await controls.nth(8).tap();
+  await controls.nth(3).tap();await controls.nth(5).tap();await controls.nth(6).tap();await controls.nth(7).tap();await controls.nth(8).tap();
   await expect(page.getByText(/FIELD GUIDE/i)).toBeVisible();
 });

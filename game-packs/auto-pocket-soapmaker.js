@@ -31,16 +31,16 @@
           const p=orders[m.order];
           if(m.oil===p.oil&&m.lye===p.lye&&m.temp===p.temp){
             api.addScore(20);m.last='GOOD TRACE · BATCH SAVED';m.order++;
-            if(m.order===orders.length){m.ended=true;api.finish(true,'Three clean batches! Your soap studio earned 60 points.');return;}
+            if(m.order===orders.length){api.finish(true,'Three clean batches! Your soap studio earned 60 points.');return;}
             m.oil=0;m.lye=0;m.temp=0;m.note='Next order: '+orders[m.order].name;
           }else{
             m.mistakes++;m.last='FALSE TRACE · CHECK THE ORDER';
             m.note='That batch separated. Adjust the dials and try again.';
             api.beep(170);
-            if(m.mistakes>=3){m.ended=true;api.finish(false,'Three batches separated. Recheck the recipe card and try again.');}
+            if(m.mistakes>=3){api.finish(false,'Three batches separated. Recheck the recipe card and try again.');}
           }
         },
-        timeout(){const m=api.state;if(!m.ended){m.ended=true;api.finish(false,'The studio timer ran out before the orders were finished.');}},
+        timeout(){const m=api.state;if(!m.ended){api.finish(false,'The studio timer ran out before the orders were finished.');}},
         draw(){
           const m=api.state,p=orders[Math.min(m.order,orders.length-1)];
           base('#202b32');

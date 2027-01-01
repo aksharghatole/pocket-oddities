@@ -65,7 +65,9 @@ test('rejects an interval outside the timing window', () => {
 });
 test('accepts realistic touchscreen tap latency within the forgiving timing window', () => {
   const g = boot();
-  tempo(g.game, 88, 120);
+  tempo(g.game, 88, 72); bar(g.game, g.state, 72);
+  tempo(g.game, 72, 96); bar(g.game, g.state, 96);
+  tempo(g.game, 96, 120);
   g.game.action('beat');
   g.state.elapsed += 0.68; // 120 BPM expects 0.5s; Android tap latency can add a little drift.
   g.game.action('beat');

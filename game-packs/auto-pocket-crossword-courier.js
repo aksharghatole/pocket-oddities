@@ -39,12 +39,12 @@
           if(name==='reset'){reset(m);m.note='Letters reset. Read the clues and try again.';return;}
           if(name!=='check')return;
           const correct=cells.every((cell,i)=>cell.choices[m.picks[i]]===cell.answer);
-          if(correct){api.addScore(70);m.ended=true;api.finish(true,'All three clues interlock. The crossword reached its destination!');return;}
+          if(correct){api.addScore(70);api.finish(true,'All three clues interlock. The crossword reached its destination!');return;}
           m.mistakes++;m.note='The crossings do not agree. Check the three clues again.';
           api.beep(180);
-          if(m.mistakes>=3){m.ended=true;api.finish(false,'Three incorrect grids. The crossword was returned to the sender.');}
+          if(m.mistakes>=3){api.finish(false,'Three incorrect grids. The crossword was returned to the sender.');}
         },
-        timeout(){const m=api.state;if(!m.ended){m.ended=true;api.finish(false,'The delivery window closed before the crossword was solved.');}},
+        timeout(){const m=api.state;if(!m.ended){api.finish(false,'The delivery window closed before the crossword was solved.');}},
         draw(){
           const m=api.state;base('#142337');
           T('CROSSWORD COURIER',180,30,21,U.yellow);

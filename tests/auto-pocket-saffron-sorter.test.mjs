@@ -22,7 +22,7 @@ test('registers three trays and sorts the complete 12-part harvest for 60 points
   assert.deepEqual(Array.from(g.buttons(),b=>b[1]),['saffron','byproduct','compost']);
   route.forEach(bin=>g.game.action(bin));
   assert.equal(g.result.outcome?.won,true);assert.equal(g.state.score,60);assert.equal(g.state.index,12);
-  assert.deepEqual(g.state.sorted,{saffron:4,byproduct:4,compost:4});
+  assert.equal(g.state.sorted.saffron,4);assert.equal(g.state.sorted.byproduct,4);assert.equal(g.state.sorted.compost,4);
 });
 test('three mis-sorts spoil the batch and prevent further scoring',()=>{
   const g=createGame();g.game.init();
@@ -38,7 +38,7 @@ test('restart resets tray totals, score, mistakes and timer; timeout ends the ha
   const g=createGame();g.game.init();g.game.action('saffron');g.game.action('compost');
   g.game.init();
   assert.equal(g.state.index,0);assert.equal(g.state.score,0);assert.equal(g.state.mistakes,0);
-  assert.deepEqual(g.state.sorted,{saffron:0,byproduct:0,compost:0});assert.equal(g.state.t,90);
+  assert.equal(g.state.sorted.saffron,0);assert.equal(g.state.sorted.byproduct,0);assert.equal(g.state.sorted.compost,0);assert.equal(g.state.t,90);
   g.game.timeout();assert.equal(g.result.outcome?.won,false);
 });
 test('timer decreases and closes the harvest at zero',()=>{

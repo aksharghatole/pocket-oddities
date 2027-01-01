@@ -2,9 +2,9 @@
 (() => {
   'use strict';
   const sights=[
-    {star:'SIRIUS',almanac:1880,error:12,reading:1880+12,correction:-12,angle:1888,clue:'Horizon mirror: image sits 12′ HIGH'},
-    {star:'VEGA',almanac:2890,error:-8,reading:2890-8,correction:8,angle:2886,clue:'Horizon mirror: image sits 8′ LOW'},
-    {star:'ARCTURUS',almanac:1680,error:10,reading:1680+10,correction:-10,angle:1686,clue:'Horizon mirror: image sits 10′ HIGH'}
+    {star:'SIRIUS',almanac:1880,error:12,reading:1880+12,correction:-12,clue:'Horizon mirror: image sits 12′ HIGH'},
+    {star:'VEGA',almanac:2890,error:-8,reading:2890-8,correction:8,clue:'Horizon mirror: image sits 8′ LOW'},
+    {star:'ARCTURUS',almanac:1680,error:10,reading:1680+10,correction:-10,clue:'Horizon mirror: image sits 10′ HIGH'}
   ];
   const clamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
   const format=n=>Math.floor(n/60)+'°'+String(n%60).padStart(2,'0')+'′';
@@ -37,7 +37,7 @@
         if(name==='angle-up'){s.angle=clamp(s.angle+2,0,3600);s.note='Sextant reading '+format(s.angle)+'.';return;}
         if(name==='lock'){
           const v=sights[s.round];
-          if(s.correction!==v.correction||s.angle!==v.angle){miss(s,'Fix does not match the horizon correction and almanac');return;}
+          if(s.correction!==v.correction||s.angle!==v.reading){miss(s,'Fix does not match the horizon correction and almanac');return;}
           s.completed[s.round]=true;api.addScore(20);api.beep?.(480+s.round*80);
           if(s.round===sights.length-1){api.finish(true,'Three clean celestial fixes. Your position is plotted!');return;}
           setup(s,s.round+1);return;

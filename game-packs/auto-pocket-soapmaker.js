@@ -6,8 +6,8 @@
     api => {
       const {base,R,O,T}=api.art, U=api.colors;
       const orders=[
-        {name:'GENTLE OAT BAR',oil:2,lye:0,temp:0,oilName:'Olive-rich',lyeName:'29% · mild',tempName:'38°C · cool'},
-        {name:'HARDWARE SCRUB BAR',oil:1,lye:2,temp:2,oilName:'Balanced',lyeName:'33% · firm',tempName:'42°C · warm'},
+        {name:'GENTLE OAT BAR',oil:1,lye:0,temp:0,oilName:'Olive-rich',lyeName:'29% · mild',tempName:'38°C · cool'},
+        {name:'HARDWARE SCRUB BAR',oil:2,lye:2,temp:2,oilName:'Balanced',lyeName:'33% · firm',tempName:'42°C · warm'},
         {name:'SHEA COMFORT BAR',oil:0,lye:1,temp:1,oilName:'Shea-rich',lyeName:'31% · creamy',tempName:'40°C · steady'}
       ];
       const oils=['Shea-rich','Olive-rich','Balanced'];

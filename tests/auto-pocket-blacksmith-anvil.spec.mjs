@@ -16,9 +16,9 @@ test('320px Android touchscreen forges and quenches all three blades',async({pag
     // Three strikes cool 780°C steel to 675°C, already in the quench window.
     await tap(7);
   };
-  await forge([[0,true],[1,false],[2,true]]);
-  await forge([[2,false],[1,true],[0,false]]);
-  await forge([[0,false],[1,true],[2,false]]);
+  await forge([[0,'firm'],[1,'firm'],[2,'light']]);
+  await forge([[2,'light'],[1,'firm'],[0,'firm']]);
+  await forge([[0,'light'],[1,'firm'],[2,'firm']]);
   await expect(page.locator('#overlay-title')).toHaveText('You did it!');
   await expect(page.locator('#score')).toHaveText('60');
 });

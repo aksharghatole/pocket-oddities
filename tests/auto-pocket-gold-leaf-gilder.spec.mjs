@@ -36,7 +36,7 @@ test('rejects incorrect bole or water preparation and three spoiled leaves end t
 test('burnishing requires a laid leaf and exact pressure',()=>{
   const g=createGame();g.game.init();
   g.game.action('bole-up');g.game.action('bole-up');g.game.action('water-up');
-  g.game.action('lay');g.game.action('pressure-up');g.game.action('burnish');
+  g.game.action('pressure-up');g.game.action('pressure-up');g.game.action('lay');g.game.action('burnish');
   expect(g.state.mistakes).toBe(1);expect(g.state.laid).toBe(false);
 });
 test('controls stay bounded and timeout ends the restoration',()=>{

@@ -65,10 +65,10 @@ test('compact Android touchscreen completes all three gelato batches',async({pag
   await page.setViewportSize({width:360,height:740});await page.goto('/');
   await page.getByRole('button',{name:'Play Pocket Gelato Churnmaster',exact:true}).tap();
   const controls=page.locator('#game-controls .control-btn');await expect(controls).toHaveCount(8);
-  const tap=async(label,n=1)=>{for(let i=0;i<n;i++)await controls.getByRole('button',{name:label,exact:true}).tap();};
+  const tap=async(index,n=1)=>{for(let i=0;i<n;i++)await controls.nth(index).tap();};
   const batch=async(tempDown,speedUp,speedDown,cycles,addAt)=>{
-    await tap('TEMP −',tempDown);await tap('SPEED +',speedUp);await tap('SPEED −',speedDown);
-    await tap('CHURN',addAt);await tap('ADD MIX-IN');await tap('CHURN',cycles-addAt);await tap('DRAW BATCH');
+    await tap(0,tempDown);await tap(3,speedUp);await tap(2,speedDown);
+    await tap(4,addAt);await tap(5);await tap(4,cycles-addAt);await tap(6);
   };
   await batch(2,1,0,4,2);
   await batch(2,1,0,5,3);

@@ -51,6 +51,11 @@
       function init(){
         Object.assign(s,{score:0,elapsed:0,t:120,ended:false,level:1,piece:0,temp:960,soaked:0,phase:'HEAT',faults:0,completed:[false,false,false],note:''});
         setPiece(0);
+        api.controls([
+          ['HEAT +10°C','hot',true],['HEAT -10°C','cold',true],
+          ['SOAK 1 MIN','soak',true],['COOL 100°C','cool',true],
+          ['FIRE PIECE','fire',true],['RESTART KILN','restart',false]
+        ]);
       }
       return {
         init,

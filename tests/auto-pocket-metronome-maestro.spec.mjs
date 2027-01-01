@@ -10,17 +10,17 @@ test('320px Android touchscreen completes all three metronome bars', async ({pag
   // Waltz: 72 BPM (four 4-BPM steps down from the default 88).
   for (let i = 0; i < 4; i++) await controls.nth(0).tap();
   await controls.nth(2).tap();
-  for (let i = 0; i < 3; i++) { await page.waitForTimeout(650); await controls.nth(2).tap(); }
+  for (let i = 0; i < 3; i++) { await page.waitForTimeout(850); await controls.nth(2).tap(); }
 
   // March: 96 BPM.
   for (let i = 0; i < 6; i++) await controls.nth(1).tap();
   await controls.nth(2).tap();
-  for (let i = 0; i < 3; i++) { await page.waitForTimeout(450); await controls.nth(2).tap(); }
+  for (let i = 0; i < 3; i++) { await page.waitForTimeout(650); await controls.nth(2).tap(); }
 
   // Finale: 120 BPM.
   for (let i = 0; i < 6; i++) await controls.nth(1).tap();
   await controls.nth(2).tap();
-  for (let i = 0; i < 3; i++) { await page.waitForTimeout(350); await controls.nth(2).tap(); }
+  for (let i = 0; i < 3; i++) { await page.waitForTimeout(500); await controls.nth(2).tap(); }
 
   await expect(page.locator('#overlay-title')).toHaveText('You did it!');
   await expect(page.locator('#score')).toHaveText('60');

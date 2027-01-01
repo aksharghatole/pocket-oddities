@@ -1,7 +1,6 @@
 import {test,expect} from '@playwright/test';
 test('320px Android touchscreen solves three sextant fixes',async({page})=>{
  await page.setViewportSize({width:320,height:680});await page.goto('/');
- await page.getByRole('searchbox',{name:'Search games'}).fill('Pocket Sextant Fixer');
  await page.getByRole('button',{name:'Play Pocket Sextant Fixer',exact:true}).tap();
  const c=page.locator('#game-controls .control-btn');await expect(c).toHaveCount(6);
  const move=async(index,count)=>{for(let i=0;i<count;i++)await c.nth(index).tap();};
@@ -16,7 +15,6 @@ test('320px Android touchscreen solves three sextant fixes',async({page})=>{
 });
 test('Android touch can restart an inaccurate watch',async({page})=>{
  await page.setViewportSize({width:320,height:680});await page.goto('/');
- await page.getByRole('searchbox',{name:'Search games'}).fill('Pocket Sextant Fixer');
  await page.getByRole('button',{name:'Play Pocket Sextant Fixer',exact:true}).tap();
  const c=page.locator('#game-controls .control-btn');await c.nth(4).tap();await c.nth(5).tap();
  await expect(page.locator('#game-controls')).toContainText('RESTART WATCH');

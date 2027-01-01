@@ -6,22 +6,16 @@ test('320px Android touchscreen completes all three metronome bars', async ({pag
   await page.getByRole('button', {name: 'Play Pocket Metronome Maestro', exact: true}).tap();
   const controls = page.locator('#game-controls .control-btn');
   await expect(controls).toHaveCount(4);
-
-  // Waltz: 72 BPM (four 4-BPM steps down from the default 88).
+  // Set each tempo before starting its bar; leave generous time for touch dispatch.
   for (let i = 0; i < 4; i++) await controls.nth(0).tap();
   await controls.nth(2).tap();
-  for (let i = 0; i < 3; i++) { await page.waitForTimeout(850); await controls.nth(2).tap(); }
-
-  // March: 96 BPM.
+  for (let i = 0; i < 3; i++) { await page.waitForTimeout(750); await controls.nth(2).tap(); }
   for (let i = 0; i < 6; i++) await controls.nth(1).tap();
   await controls.nth(2).tap();
-  for (let i = 0; i < 3; i++) { await page.waitForTimeout(650); await controls.nth(2).tap(); }
-
-  // Finale: 120 BPM.
+  for (let i = 0; i < 3; i++) { await page.waitForTimeout(600); await controls.nth(2).tap(); }
   for (let i = 0; i < 6; i++) await controls.nth(1).tap();
   await controls.nth(2).tap();
-  for (let i = 0; i < 3; i++) { await page.waitForTimeout(500); await controls.nth(2).tap(); }
-
+  for (let i = 0; i < 3; i++) { await page.waitForTimeout(450); await controls.nth(2).tap(); }
   await expect(page.locator('#overlay-title')).toHaveText('You did it!');
   await expect(page.locator('#score')).toHaveText('60');
 });

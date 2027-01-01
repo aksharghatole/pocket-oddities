@@ -19,7 +19,7 @@ test('Android touchscreen restart restores the first bow after a failed draw',as
   const c=page.locator('#game-controls .control-btn');await expect(c).toHaveCount(6);
   await c.nth(4).tap();await c.nth(4).tap();await c.nth(4).tap();
   await expect(page.locator('#overlay-title')).toHaveText('Round over');
-  await page.getByRole('button',{name:/Restart/}).tap();
+  await page.getByRole('button',{name:/Play again/}).tap();
   await expect(page.locator('#overlay-title')).toBeHidden();
   await expect(c).toHaveCount(6);
 });

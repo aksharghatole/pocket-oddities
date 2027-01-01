@@ -29,8 +29,9 @@
         if (s && !s.ended) api.finish(won, message);
       }
       function action(name) {
-        if (!s || s.ended) return;
+        if (!s) return;
         if (name === 'restart') { reset(); return; }
+        if (s.ended) return;
         if (name.startsWith('string-')) {
           const i = Number(name.slice(7));
           if (Number.isInteger(i) && i >= 0 && i < 6) {

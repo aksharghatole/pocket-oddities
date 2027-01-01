@@ -32,7 +32,7 @@ test('registers an Android-first anvil game with nine large controls',()=>{
 });
 test('correct strike plans and safe quenching forge all three blades for 60 points',()=>{
   const g=boot();plans.forEach(p=>forge(g,p));
-  assert.equal(g.state.score,60);assert.deepEqual(g.state.completed,[true,true,true]);assert.equal(g.outcome()?.won,true);
+  assert.equal(g.state.score,60);assert.equal(Array.from(g.state.completed).join(','),'true,true,true');assert.equal(g.outcome()?.won,true);
 });
 test('wrong zone and force count as mistakes without advancing the strike plan',()=>{
   const g=boot();g.game.action('heel');g.game.action('hammer');

@@ -13,7 +13,7 @@ function setup(){
 assert.equal(metadata[0],'Pocket Crossword Courier');
 assert.equal(metadata[1],'puzzle');
 {
- const g=setup();g.game.draw();assert.equal(g.state.t,90);assert.deepEqual(g.api.buttons.map(x=>x[1]),['check','reset']);
+ const g=setup();g.game.draw();assert.equal(g.state.t,90);assert.equal(g.api.buttons.length,2);assert.equal(g.api.buttons[0][1],'check');assert.equal(g.api.buttons[1][1],'reset');
  const points=[[113,196],[157,196],[201,196],[157,240],[157,284],[201,284],[245,284]];
  for(const [x,y] of points)g.game.tap(x,y);
  g.game.action('check');assert.equal(g.result.won,true);assert.equal(g.state.score,70);

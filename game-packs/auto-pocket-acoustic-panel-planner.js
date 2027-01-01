@@ -24,7 +24,7 @@
       function action(name){
         const s=api.state;if(name==='restart'){reset(s);return;}if(s.ended)return;
         if(name==='wall-left'||name==='wall-right'){s.wall=name.slice(5);s.note='Selected '+s.wall.toUpperCase()+' wall.';return;}
-        if(name.startsWith('material-')){s.material=name.slice(9);s.note=s.material.toUpperCase()+' selected for '+s.wall+' wall.';return;}
+        if(name.startsWith('material-')){s.material=name.slice(9);s[s.wall]=s.material;s.note=s.material.toUpperCase()+' assigned to '+s.wall+' wall.';return;}
         if(name!=='test')return;
         const room=rooms[s.room];
         if(!s.left||!s.right){s.note='Assign a material to both walls before the clap test.';return;}

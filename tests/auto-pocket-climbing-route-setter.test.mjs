@@ -11,11 +11,7 @@ function setup(){
  const game=factory(api);game.init();return{state,api,game,get result(){return result;}};
 }
 function build(g,route){
- for(const [hold,limb] of route){
-  g.game.action('hold-'+hold);
-  g.game.action(limb==='H'?'hand':'foot');
-  g.game.action('place');
- }
+ for(const [hold,limb] of route){g.game.action('hold-'+hold);g.game.action(limb==='H'?'hand':'foot');g.game.action('place');}
 }
 const routes=[[[0,'H'],[2,'F'],[1,'H'],[3,'F']],[[2,'H'],[0,'F'],[3,'H'],[1,'F']],[[1,'H'],[3,'F'],[0,'H'],[2,'F']]];
 assert.equal(metadata[0],'Pocket Climbing Route Setter');
@@ -28,7 +24,7 @@ assert.equal(metadata[1],'strategy');
 {
  const g=setup();g.game.action('place');assert.equal(g.state.placed.length,1);
  g.game.action('undo');assert.equal(g.state.placed.length,0);
- g.game.action('test');g.game.action('test');g.game.action('test');
+ for(let i=0;i<3;i++){build(g,[[0,'H'],[0,'H'],[0,'H'],[0,'H']]);g.game.action('test');}
  assert.equal(g.result.won,false);assert.equal(g.state.mistakes,3);
 }
 {

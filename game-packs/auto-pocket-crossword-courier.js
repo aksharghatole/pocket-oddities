@@ -59,7 +59,6 @@
             R(x+3,y+3,size-6,size-6,'#314b60',5);
             T(String(i+1),x+7,y+8,8,U.mint);
             T(cell.choices[m.picks[i]],x+size/2,y+size/2+3,23,U.white);
-            if(i===m.selected)Omitted();
           });
           R(24,326,312,64,'#263b50',12);
           T('TAP A SQUARE TO CHANGE ITS LETTER',180,346,11,U.mint);

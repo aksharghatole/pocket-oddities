@@ -54,12 +54,14 @@ test('320px Android touchscreen completes all three ceramic firings',async({page
   await page.setViewportSize({width:320,height:680});await page.goto('/');
   await page.getByRole('searchbox',{name:'Search games'}).fill('Pocket Kiln Keeper');
   await page.getByRole('button',{name:'Play Pocket Kiln Keeper',exact:true}).tap();
-  const tap=async(name)=>page.getByRole('button',{name,exact:true}).tap();
+  const controls=page.locator('#game-controls .control-btn');
+  await expect(controls).toHaveCount(6);
+  const tap=async(index)=>controls.nth(index).tap();
   for(const r of recipes){
-    await tap('HEAT +10°C');await tap('HEAT +10°C');
-    for(let i=0;i<r.soak;i++)await tap('SOAK 1 MIN');
-    let temp=r.peak;while(temp>r.safe){await tap('COOL 100°C');temp-=100;}
-    await tap('FIRE PIECE');
+    await tap(0);await tap(0);
+    for(let i=0;i<r.soak;i++)await tap(2);
+    let temp=r.peak;while(temp>r.safe){await tap(3);temp-=100;}
+    await tap(4);
   }
   await expect(page.locator('#overlay-title')).toHaveText('You did it!');
   await expect(page.locator('#score')).toHaveText('60');

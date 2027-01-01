@@ -2,7 +2,7 @@
 (() => {
   'use strict';
   window.PocketOddities.register(
-    ['Pocket Bookbinder','craft','📚','Bind three small books by choosing the right sewing structure, thread tension and spine adhesive.','Choose the binding style and thread tension, sew the signatures, apply the correct glue coats, then case in the cover. Complete three books for 60 points. Three spoiled bindings or the 120-second workshop timer ends the shift.'],
+    ['Pocket Bookbinder','puzzle','📚','Bind three small books by choosing the right sewing structure, thread tension and spine adhesive.','Choose the binding style and thread tension, sew the signatures, apply the correct glue coats, then case in the cover. Complete three books for 60 points. Three spoiled bindings or the 120-second workshop timer ends the shift.'],
     api => {
       const {base,R,T,L}=api.art;
       const books=[

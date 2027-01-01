@@ -43,7 +43,8 @@ test('gluing requires sewing and casing requires a glued spine',()=>{
 });
 test('wrong adhesive amount spoils the current binding',()=>{
   const g=createGame();g.game.init();
-  g.game.action('tension-up');g.game.action('sew');g.game.action('glue-up');g.game.action('glue-up');g.game.action('glue');
+  g.game.action('tension-up');g.game.action('glue-up');g.game.action('glue-up');
+  g.game.action('sew');g.game.action('glue');
   assert.equal(g.state.mistakes,1);assert.equal(g.state.sewn,false);
 });
 test('style wraps and tension and glue settings remain bounded',()=>{

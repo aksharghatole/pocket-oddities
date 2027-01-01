@@ -1,141 +1,84 @@
-/* Pocket Canal Lockmaster — move a boat through three locks by matching chamber water levels before opening gates. */
+/* Pocket Canal Lockmaster — operate a water lock safely to move three boats. */
 (() => {
   'use strict';
+  const stages=[
+    {name:"MILLER'S SKIFF",from:'LOWER',to:'UPPER',source:1,dest:5},
+    {name:'FERRY BOAT',from:'UPPER',to:'LOWER',source:5,dest:1},
+    {name:'CANAL BARGE',from:'LOWER',to:'UPPER',source:1,dest:5}
+  ];
+  const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
   window.PocketOddities.register(
-    ['Pocket Canal Lockmaster','strategy','🛶','Pilot a cargo boat through three canal locks by balancing chamber water and operating gates in the safe order.','Open the entry gate at the matching water level, move the boat into the chamber, close the gate, raise or lower the water to the exit level, then open the exit gate and move through. Never open a gate while levels differ. Three unsafe actions end the shift.'],
-    api => {
-      const {base,R,O,L,T}=api.art;
-      const locks=[
-        {entry:1,exit:3,name:'MILL RISE'},
-        {entry:3,exit:0,name:'LOW MARSH'},
-        {entry:0,exit:4,name:'HIGH AQUEDUCT'}
-      ];
-      function reset(s){
-        Object.assign(s,{score:0,stage:0,chamber:locks[0].entry,boat:'dock',gate:null,errors:0,elapsed:0,remaining:120,ended:false,note:'Open the entry gate to begin.'});
+    ['Pocket Canal Lockmaster','strategy','🛶','Operate a historic canal lock and move three boats between different water levels.','Open the correct source gate to bring each boat into the chamber. Close the gates, raise or lower the chamber water one level at a time, then open the destination gate and move the boat out. Never open a gate when the water levels differ. Three unsafe operations or the 120-second deadline ends the shift.'],
+    api=>{
+      const {base,R,T}=api.art;
+      function setup(s,index){
+        const v=stages[index];s.stage=index;s.water=v.source;s.boatIn=false;s.lowerOpen=false;s.upperOpen=false;
+        s.note='Match the chamber to the '+v.from+' canal, then open that gate.';
       }
-      function end(s,won,message){
-        if(s.ended)return;
-        api.finish(won,message);
+      function miss(s,message){
+        s.misses++;s.note=message+' · '+s.misses+'/3 errors';api.beep?.(150);
+        if(s.misses>=3)api.finish(false,'Three unsafe lock operations. The harbour master has stopped the shift.');
       }
-      function mistake(s,message){
-        if(s.ended)return;
-        s.errors++;
-        s.note=message+'  '+s.errors+'/3';
-        api.beep(165);
-        if(s.errors>=3)end(s,false,'Three unsafe lock operations. The harbor master has stopped the shift.');
+      function init(){
+        const s=api.state;Object.assign(s,{score:0,elapsed:0,t:120,ended:false,level:1,stage:0,misses:0,water:1,boatIn:false,lowerOpen:false,upperOpen:false,note:''});
+        setup(s,0);
+        api.controls([
+          ['FILL CHAMBER +1','fill',true],['DRAIN CHAMBER −1','drain',true],
+          ['OPEN LOWER GATE','lower',true],['OPEN UPPER GATE','upper',true],
+          ['MOVE BOAT','move',true],['CLOSE BOTH GATES','close',true]
+        ]);
       }
-      function act(name){
-        const s=api.state,lock=locks[s.stage];
-        if(name==='restart'){reset(s);return;}
-        if(s.ended)return;
-        if(name==='open-entry'){
-          if(s.boat!=='dock'||s.gate||s.chamber!==lock.entry){
-            mistake(s,'Entry gate unsafe: match the entry level first.');return;
-          }
-          s.gate='entry';s.note='Entry gate open. Move the boat into the chamber.';api.beep(420);return;
+      function action(name){
+        const s=api.state;if(name==='restart'){init();return;}if(s.ended)return;
+        const v=stages[s.stage];
+        if(name==='close'){s.lowerOpen=false;s.upperOpen=false;s.note='Both gates are closed.';return;}
+        if(name==='fill'||name==='drain'){
+          if(s.lowerOpen||s.upperOpen){miss(s,'Close both gates before changing the chamber level');return;}
+          const next=s.water+(name==='fill'?1:-1);
+          if(next<1||next>5){s.note='Water level is already at the safe limit.';return;}
+          s.water=next;s.note='Chamber water level: '+s.water+'/5.';return;
         }
-        if(name==='open-exit'){
-          if(s.boat!=='chamber'||s.gate||s.chamber!==lock.exit){
-            mistake(s,'Exit gate unsafe: close gates and match the exit level.');return;
-          }
-          s.gate='exit';s.note='Exit gate open. Move the boat out.';api.beep(500);return;
-        }
-        if(name==='close-gate'){
-          if(!s.gate)return;
-          s.gate=null;s.note='Gate sealed. Water controls are safe to use.';api.beep(300);return;
-        }
-        if(name==='raise'||name==='lower'){
-          if(s.boat!=='chamber'||s.gate){
-            mistake(s,'Water controls require the boat inside and both gates closed.');return;
-          }
-          const next=s.chamber+(name==='raise'?1:-1);
-          if(next<0||next>4){mistake(s,'The chamber cannot move beyond the canal limits.');return;}
-          s.chamber=next;
-          s.note='Chamber level '+next+'/4. Target exit: '+lock.exit+'.';
-          api.beep(name==='raise'?520:260);return;
+        if(name==='lower'||name==='upper'){
+          const side=name==='lower'?'LOWER':'UPPER';
+          const expected=s.boatIn?v.to:v.from;
+          const required=s.boatIn?v.dest:v.source;
+          if(side!==expected){miss(s,'That gate is not the boat’s next safe passage');return;}
+          if(s.water!==required){miss(s,'Water levels must match before opening the '+side+' gate');return;}
+          if(name==='lower'){s.lowerOpen=true;s.upperOpen=false;}else{s.upperOpen=true;s.lowerOpen=false;}
+          s.note=side+' gate open — water levels equal. '+(s.boatIn?'Move the boat out.':'Bring the boat into the chamber.');return;
         }
         if(name==='move'){
-          if(s.boat==='dock'&&s.gate==='entry'){
-            s.boat='chamber';s.gate=null;s.note='Boat secured inside. Adjust the water with gates closed.';api.addScore(2);return;
+          const expected=s.boatIn?v.to:v.from;
+          const correctOpen=(expected==='LOWER'&&s.lowerOpen)||(expected==='UPPER'&&s.upperOpen);
+          if(!correctOpen){miss(s,'Open the correct level-matched gate before moving the boat');return;}
+          if(!s.boatIn){
+            s.boatIn=true;s.lowerOpen=false;s.upperOpen=false;s.note='Boat secured in chamber. Close gates and match the destination level.';return;
           }
-          if(s.boat==='chamber'&&s.gate==='exit'){
-            s.boat='dock';s.gate=null;api.addScore(18);
-            if(s.stage===locks.length-1){
-              end(s,true,'All three locks cleared. The cargo has reached the open sea!');
-              return;
-            }
-            s.stage++;s.chamber=locks[s.stage].entry;
-            s.note=locks[s.stage].name+': entry level '+locks[s.stage].entry+'. Prepare the next lock.';
-            return;
-          }
-          mistake(s,'Open the correct gate before moving the boat.');
+          s.boatIn=false;s.lowerOpen=false;s.upperOpen=false;api.addScore(20);api.beep?.(520+s.stage*70);
+          if(s.stage===stages.length-1){api.finish(true,'All three boats passed safely. The canal is flowing!');return;}
+          setup(s,s.stage+1);
         }
       }
       return {
-        init(){
-          reset(api.state);
-          api.controls([
-            ['OPEN ENTRY','open-entry',true],
-            ['OPEN EXIT','open-exit',true],
-            ['RAISE WATER','raise'],
-            ['LOWER WATER','lower'],
-            ['CLOSE GATE','close-gate'],
-            ['MOVE BOAT','move',true],
-            ['RESTART','restart']
-          ]);
-        },
-        action:act,
-        tap(x,y){
-          if(y<345)return;
-          if(y<395){
-            if(x<120)act('open-entry');
-            else if(x<240)act('open-exit');
-            else act('close-gate');
-          }else{
-            if(x<120)act('lower');
-            else if(x<240)act('move');
-            else act('raise');
-          }
-        },
-        update(dt){
-          const s=api.state;
-          if(s.ended)return;
-          s.remaining=Math.max(0,s.remaining-Math.max(0,dt));
-          if(s.remaining<=0)end(s,false,'The canal shift ended before the cargo reached the sea.');
-        },
-        timeout(){end(api.state,false,'The canal shift ended before the cargo reached the sea.');},
+        init,action,
+        update(dt){const s=api.state;if(s.ended)return;s.elapsed+=Math.max(0,Number(dt)||0);s.t=Math.max(0,120-s.elapsed);if(s.t<=0)api.finish(false,'The canal shift ended before all boats passed.');},
+        timeout(){if(!api.state.ended)api.finish(false,'The canal shift ended before all boats passed.');},
         draw(){
-          const s=api.state,lock=locks[s.stage];
-          base('#102b39');
-          R(0,0,360,450,'#102b39');
-          T('CANAL LOCKMASTER',180,28,20,'#f1d18b');
-          T('LOCK '+(s.stage+1)+'/3 · '+lock.name+' · '+Math.ceil(s.remaining)+'s',180,55,10,'#c9e4df');
-          T('ENTRY '+lock.entry+'  →  EXIT '+lock.exit+'  ·  ERRORS '+s.errors+'/3',180,77,11,'#9ed8c7');
-          R(24,105,312,216,'#1b4554',15);
-          R(38,124,284,177,'#315f6a',10);
-          R(145,128,70,169,'#142d3d',8);
-          R(151,134,58,157,'#287d91',4);
-          const waterY=282-s.chamber*31;
-          R(153,waterY,54,282-waterY,'#56b7ca',4);
-          for(let i=0;i<5;i++){
-            const y=282-i*31;
-            L(143,y,217,y,'#d9e8d477',1);
-            T(String(i),129,y,9,'#d9e8d4');
-          }
-          R(38,194,107,8,s.gate==='entry'?'#f3c66f':'#8faeb0',3);
-          R(215,194,107,8,s.gate==='exit'?'#f3c66f':'#8faeb0',3);
-          T('ENTRY',88,181,9,'#d9e8d4');
-          T('EXIT',272,181,9,'#d9e8d4');
-          const boatX=s.boat==='chamber'?180: s.stage%2===0?85:275;
-          R(boatX-22, s.boat==='chamber'?waterY-19:218,44,15,'#e8b86e',5);
-          T('▲',boatX,s.boat==='chamber'?waterY-11:225,10,'#263c45');
-          T('CHAMBER LEVEL '+s.chamber+'/4',180,316,11,'#d7efea');
-          R(24,347,312,76,'#1b4554',10);
-          const gateLabel=s.gate?'OPEN '+s.gate.toUpperCase():'BOTH GATES CLOSED';
-          T(gateLabel,180,361,10,s.gate?'#f3c66f':'#9ed8c7');
-          T('ENTRY       EXIT       CLOSE',180,383,9,'#f5e8c7');
-          T('LOWER          MOVE          RAISE',180,408,9,'#f5e8c7');
-          T(s.note,180,438,9,'#d9e8d4');
+          const s=api.state,v=stages[s.stage];
+          base('#102b35');R(18,78,324,280,'#1b4650',16);
+          T('POCKET CANAL LOCKMASTER',180,34,17,'#f1e5b9');
+          T('LOCK '+(s.stage+1)+' / 3  ·  '+v.name,180,64,11,'#9ee2d3');
+          R(44,110,272,174,'#285f70',12);
+          R(52,128,256,138,'#317f91',8);
+          R(145,122,70,184,'#b99a68',5);
+          R(153,130,54,168,'#d0b17b',3);
+          R(156,188-(s.water*11),48,s.water*11+34,'#55b7c7',3);
+          T('WATER '+s.water+'/5',180,306,14,'#ffffff');
+          T('SOURCE '+v.from+'  →  DESTINATION '+v.to,180,334,10,'#f4dca1');
+          T(s.boatIn?'BOAT IN CHAMBER':'BOAT WAITING',180,363,12,s.boatIn?'#ffe39b':'#a8d6dc');
+          T('LOWER '+(s.lowerOpen?'OPEN':'CLOSED')+' · UPPER '+(s.upperOpen?'OPEN':'CLOSED'),180,389,9,'#d5e7e8');
+          T('SCORE '+s.score+'/60 · ERRORS '+s.misses+'/3 · '+Math.ceil(s.t)+'s',180,411,10,'#ffe39b');
+          T(s.note,180,437,8,'#e1eeee');
         }
       };
     }

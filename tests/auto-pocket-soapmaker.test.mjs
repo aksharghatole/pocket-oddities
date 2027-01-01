@@ -10,7 +10,7 @@ function start(){
  const api={state,colors:{yellow:'#ff0',mint:'#0f0',white:'#fff',muted:'#aaa'},art:{base(){},R(){},O(){},T(){}},controls(v){api.buttons=v;},beep(){},addScore(n=1){state.score+=n;},finish(won,message){if(state.ended)return;state.ended=true;outcome={won,message};}};
  const game=factory(api);game.init();return{game,state,api,get outcome(){return outcome;}};
 }
-const recipes=[{oil:2,lye:0,temp:0},{oil:1,lye:2,temp:2},{oil:0,lye:1,temp:1}];
+const recipes=[{oil:1,lye:0,temp:0},{oil:2,lye:2,temp:2},{oil:0,lye:1,temp:1}];
 function setTo(g,key,target){while(g.state[key]!==target)g.game.action(key);}
 assert.equal(metadata[0],'Pocket Soapmaker');assert.equal(metadata[1],'strategy');
 {

@@ -5,7 +5,7 @@ test('compact Android touchscreen completes all three soap orders',async({page})
  const controls=page.locator('#game-controls .control-btn');await expect(controls).toHaveCount(4);
  const tap=async(i,n=1)=>{for(let k=0;k<n;k++)await controls.nth(i).tap();};
  const order=async(o,l,t)=>{await tap(0,o);await tap(1,l);await tap(2,t);await tap(3);};
- await order(2,0,0);await order(1,2,2);await order(0,1,1);
+ await order(1,0,0);await order(2,2,2);await order(0,1,1);
  await expect(page.locator('#overlay-message').filter({hasText:/Three clean batches/i})).toBeVisible();
 });
 test('touch failure path ends after three separated batches and permits restart',async({page})=>{

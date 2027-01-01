@@ -6,12 +6,12 @@ import vm from 'node:vm';
 const source = readFileSync(new URL('../game-packs/auto-pocket-metronome-maestro.js', import.meta.url), 'utf8');
 function boot() {
   let factory, metadata, buttons = [];
-  const state = { score: 0, ended: false };
+  const state = { score: 0, ended: false, elapsed: 0, t: 110 };
   const window = { PocketOddities: { register(m, f) { metadata = m; factory = f; } } };
   vm.runInNewContext(source, { window }, { timeout: 1000 });
   const api = {
     state,
-    art: { base() {}, R() {}, O() {}, L() {}, T() {} },
+    art: { base() {}, R() {}, O() {}, T() {} },
     controls(value) { buttons = value; },
     beep() {},
     addScore(value = 1) { state.score += value; },
@@ -25,10 +25,10 @@ function tempo(game, from, to) {
   const action = to > from ? 'tempo-up' : 'tempo-down';
   for (let bpm = from; bpm !== to; bpm += to > from ? 4 : -4) game.action(action);
 }
-function bar(game, bpm) {
+function bar(game, state, bpm) {
   game.action('beat');
   for (let i = 1; i < 4; i++) {
-    game.update(60 / bpm);
+    state.elapsed += 60 / bpm; // The arcade frame owns elapsed-time advancement.
     game.action('beat');
   }
 }
@@ -41,9 +41,9 @@ test('registers one rhythm game with four touch controls and a 110-second clock'
 });
 test('plays all three tempos and awards exactly sixty points', () => {
   const g = boot();
-  tempo(g.game, 88, 72); bar(g.game, 72);
-  tempo(g.game, 72, 96); bar(g.game, 96);
-  tempo(g.game, 96, 120); bar(g.game, 120);
+  tempo(g.game, 88, 72); bar(g.game, g.state, 72);
+  tempo(g.game, 72, 96); bar(g.game, g.state, 96);
+  tempo(g.game, 96, 120); bar(g.game, g.state, 120);
   assert.equal(g.state.score, 60);
   assert.equal(g.state.ended, true);
   assert.equal(g.state.outcome.won, true);
@@ -58,7 +58,7 @@ test('rejects an interval outside the timing window', () => {
   const g = boot();
   tempo(g.game, 88, 72);
   g.game.action('beat');
-  g.game.update(0.1);
+  g.state.elapsed += 0.1;
   g.game.action('beat');
   assert.equal(g.state.misses, 1);
   assert.equal(g.state.beats, 0);
@@ -78,7 +78,7 @@ test('tempo dial is bounded from 60 to 160 BPM', () => {
 });
 test('restart clears score, tempo, round, misses and beat progress', () => {
   const g = boot();
-  tempo(g.game, 88, 72); bar(g.game, 72);
+  tempo(g.game, 88, 72); bar(g.game, g.state, 72);
   g.game.action('restart');
   assert.equal(g.state.score, 0);
   assert.equal(g.state.round, 0);

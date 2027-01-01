@@ -7,7 +7,7 @@
     { name: 'FINALE SPRINT', bpm: 120, feel: 'A quick closing rhythm' }
   ];
   const step = 4;
-  const tolerance = 0.28;
+  const tolerance = 0.4;
   const barLength = 4;
 
   window.PocketOddities.register(

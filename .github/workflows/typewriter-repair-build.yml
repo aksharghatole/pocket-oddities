@@ -1,0 +1,22 @@
+name: Validate Pocket Typewriter Repair web build
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'game-packs/auto-pocket-typewriter-repair.js'
+      - 'tests/auto-pocket-typewriter-repair.spec.mjs'
+      - '.github/workflows/typewriter-repair-build.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  web-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm test
+      - run: node --check game-packs/auto-pocket-typewriter-repair.js
+      - run: npm run build:web

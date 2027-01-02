@@ -56,7 +56,7 @@ test('restart restores the first recipe and resets score and timer',()=>{
 test('timeout ends an unfinished cellar shift',()=>{
  const g=setup();g.game.update(101);expect(g.out.value?.won).toBe(false);
 });
-test('Android-sized touchscreen completes all three recipes',async({page})=>{
+test('Android-sized touchscreen completes all three recipes',{timeout:90000},async({page})=>{
  await page.setViewportSize({width:360,height:740});await page.goto('/');
  await page.getByRole('searchbox',{name:'Search games'}).fill('Pocket Fermentation Cellar');
  await page.getByRole('button',{name:'Play Pocket Fermentation Cellar',exact:true}).tap();
@@ -71,6 +71,9 @@ test('Android-sized touchscreen completes all three recipes',async({page})=>{
   await page.waitForTimeout(2600);
   await page.getByRole('button',{name:'TEMP −1°',exact:true}).tap();
   await page.waitForTimeout(2600);
+  await page.getByRole('button',{name:'TEMP +1°',exact:true}).tap();
+  await page.waitForTimeout(400);
   if(i<2)await expect(page.locator('#game-title')).toHaveText('Pocket Fermentation Cellar');
  }
+ await expect(page.locator('#score')).toHaveText('60');
 });

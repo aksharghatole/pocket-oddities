@@ -1,0 +1,33 @@
+name: Validate Pocket Wafer Yield Inspector
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'game-packs/auto-pocket-wafer-yield-inspector.js'
+      - 'tests/auto-pocket-wafer-yield-inspector.test.mjs'
+      - 'tests/auto-pocket-wafer-yield-inspector.spec.mjs'
+      - '.github/workflows/wafer-yield-inspector.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'game-packs/auto-pocket-wafer-yield-inspector.js'
+      - 'tests/auto-pocket-wafer-yield-inspector.test.mjs'
+      - 'tests/auto-pocket-wafer-yield-inspector.spec.mjs'
+      - '.github/workflows/wafer-yield-inspector.yml'
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-audit --no-fund
+      - run: npm test
+      - run: node tests/auto-pocket-wafer-yield-inspector.test.mjs
+      - run: node --check game-packs/auto-pocket-wafer-yield-inspector.js
+      - run: npm run build:web
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:games -- tests/auto-pocket-wafer-yield-inspector.spec.mjs --project=android-compact

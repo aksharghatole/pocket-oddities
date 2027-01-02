@@ -14,8 +14,8 @@ extensionFiles.push(...readAutoPacks(root).map(pack=>pack.name));
 const expansions=[];
 for(const file of extensionFiles){
   const content=readFileSync(new URL('game-packs/'+file,root),'utf8');
-  const names=content.matchAll(/PocketOddities\.register\(\s*\[\s*(['"])(.*?)\1/g);
-  for(const m of names)expansions.push(m[2]);
+  const names=content.matchAll(/PocketOddities\.register\(\s*\[\s*(['"])((?:\\.|(?!\1)[\s\S])*)\1/g);
+  for(const m of names)expansions.push(vm.runInNewContext(m[1]+m[2]+m[1],{}, {timeout:1000}));
 }
 const titles=[...builtIn,...expansions];
 if(titles.length<21)throw new Error('Catalog unexpectedly has fewer than 21 games');

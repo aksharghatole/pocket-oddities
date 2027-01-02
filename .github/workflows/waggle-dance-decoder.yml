@@ -1,0 +1,33 @@
+name: Validate Pocket Waggle Dance Decoder
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'game-packs/auto-pocket-waggle-dance-decoder.js'
+      - 'tests/auto-pocket-waggle-dance-decoder.test.mjs'
+      - 'tests/auto-pocket-waggle-dance-decoder.spec.mjs'
+      - '.github/workflows/waggle-dance-decoder.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'game-packs/auto-pocket-waggle-dance-decoder.js'
+      - 'tests/auto-pocket-waggle-dance-decoder.test.mjs'
+      - 'tests/auto-pocket-waggle-dance-decoder.spec.mjs'
+      - '.github/workflows/waggle-dance-decoder.yml'
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-audit --no-fund
+      - run: npm test
+      - run: node tests/auto-pocket-waggle-dance-decoder.test.mjs
+      - run: node --check game-packs/auto-pocket-waggle-dance-decoder.js
+      - run: npm run build:web
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:games -- tests/auto-pocket-waggle-dance-decoder.spec.mjs --project=android-compact

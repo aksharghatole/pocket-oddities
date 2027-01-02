@@ -27,7 +27,7 @@ assert.equal(metadata[1],'strategy');
  assert.equal(g.state.mistakes,3);assert.equal(g.outcome.won,false);
 }
 {
- const g=setup();g.game.action('express');g.game.action('local');g.game.action('route');
+ const g=setup();g.game.action('express');g.game.action('route');
  assert.equal(g.state.score,0);assert.equal(g.state.mistakes,1);
  g.game.timeout();assert.equal(g.outcome.won,false);
 }

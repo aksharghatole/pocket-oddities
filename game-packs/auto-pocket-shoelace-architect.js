@@ -32,7 +32,7 @@
             m.finishChoice=name;
             const order=orders[m.round];
             if(m.path.every((v,i)=>v===order.steps[i])&&name===order.finish){
-              m.score+=20;api.addScore(20);m.round++;m.step=0;m.path=[];m.finishChoice='';
+              api.addScore(20);m.round++;m.step=0;m.path=[];m.finishChoice='';
               if(m.round===orders.length){api.finish(true,'Three shoes laced cleanly. The workshop is ready!');return;}
               m.note='Perfect fit. Next customer: '+orders[m.round].name+'.';
             }else{

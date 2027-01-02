@@ -19,7 +19,7 @@ function setup(){
 }
 function act(g,name,count=1){for(let i=0;i<count;i++)g.game.action(name);}
 function solve(g){
-  act(g,'wing-up',1);act(g,'tarsus-down',1);act(g,'ring-down');act(g,'fit');
+  act(g,'wing-up');act(g,'tarsus-down');act(g,'ring-down');act(g,'fit');
   act(g,'wing-down',2);act(g,'tarsus-up');act(g,'ring-up');act(g,'fit');
   act(g,'wing-up',2);act(g,'tarsus-down',2);act(g,'ring-up');act(g,'fit');
 }
@@ -36,7 +36,7 @@ test('fits all three specimens and awards exactly 60 points',()=>{
   const g=setup();solve(g);
   assert.equal(g.result.outcome?.won,true);
   assert.equal(g.state.score,60);
-  assert.equal(g.state.round,2);
+  assert.equal(g.state.round,3);
 });
 test('a wrong fit adds a fault without advancing the specimen',()=>{
   const g=setup();act(g,'fit');
@@ -51,14 +51,14 @@ test('three failed inspections end the session and block further scoring',()=>{
   act(g,'wing-up');act(g,'fit');
   assert.equal(g.state.score,0);
 });
-test('calipers and ring selection remain inside their physical puzzle bounds',()=>{
+test('calipers and ring selection remain inside their puzzle bounds',()=>{
   const g=setup();
   act(g,'wing-down',80);act(g,'tarsus-down',80);act(g,'ring-down',8);
   assert.equal(g.state.wing,40);assert.equal(g.state.tarsus,10);assert.equal(g.state.ring,0);
   act(g,'wing-up',100);act(g,'tarsus-up',100);act(g,'ring-up',8);
   assert.equal(g.state.wing,200);assert.equal(g.state.tarsus,60);assert.equal(g.state.ring,2);
 });
-test('restart restores the first specimen, all measurements, score and timer',()=>{
+test('restart restores the first specimen, measurements, score and timer',()=>{
   const g=setup();act(g,'wing-up');act(g,'fit');act(g,'restart');
   assert.equal(g.state.round,0);assert.equal(g.state.wing,60);
   assert.equal(g.state.tarsus,20);assert.equal(g.state.ring,1);

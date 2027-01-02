@@ -7,7 +7,7 @@ const window={PocketOddities:{register(m,f){metadata=m;factory=f;}}};
 vm.runInNewContext(source,{window},{timeout:1000});
 function start(){
   const state={score:0,ended:false};let outcome,buttons=[];
-  const api={state,art:Object.fromEntries(['base','R','O','L','T'].map(k=>[k,()=>{}])),
+  const api={state,colors:{yellow:'#ffe18d',mint:'#8af0c8',white:'#ffffff',muted:'#9aa8bd'},art:Object.fromEntries(['base','R','O','L','T'].map(k=>[k,()=>{}])),
     controls(v){buttons=v;},beep(){},addScore(n=1){state.score+=n;},
     finish(won,message){if(state.ended)return;state.ended=true;outcome={won,message};}};
   const game=factory(api);game.init();

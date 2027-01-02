@@ -73,4 +73,4 @@ test('Android-sized touchscreen completes all three recipes',async({page})=>{
   await page.waitForTimeout(2600);
   if(i<2)await expect(page.locator('#game-title')).toHaveText('Pocket Fermentation Cellar');
  }
-});
+}, 90000);

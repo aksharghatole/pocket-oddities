@@ -42,5 +42,5 @@ test('undo restores the previous feeder assignment and restart clears progress',
 });
 test('timer expires and actions after finish are ignored',()=>{
   const r=create();r.game.update(0.1);r.state.timeLeft=0.05;r.game.update(0.1);
-  assert.equal(r.api.result.won,false);const before=r.state.assignments.slice();r.game.tap(95,145);assert.deepEqual(Array.from(r.state.assignments),before);
+  assert.equal(r.api.result.won,false);const before=r.state.assignments.slice();r.game.tap(95,145);assert.deepEqual(Array.from(r.state.assignments),Array.from(before));
 });

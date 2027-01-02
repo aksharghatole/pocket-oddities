@@ -16,7 +16,7 @@ assert.equal(metadata[0],'Pocket Waggle Dance Decoder');
 assert.equal(metadata[1],'puzzle');
 {
  const g=setup();assert.equal(g.state.t,110);assert.equal(g.api.buttons.length,4);
- assert.deepEqual(g.api.buttons.map(b=>b[1]),['direction-prev','direction-next','range','send']);
+ assert.equal(Array.from(g.api.buttons,b=>b[1]).join(','),'direction-prev,direction-next,range,send');
  // Clover: 45° sun + 90° waggle = SE, near.
  for(let i=0;i<3;i++)g.game.action('direction-next');g.game.action('send');
  // Heather: 180° sun - 90° waggle = E, far.

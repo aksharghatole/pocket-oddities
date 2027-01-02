@@ -1,0 +1,22 @@
+name: Validate Pocket Drumline Captain web build
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'game-packs/auto-pocket-drumline-captain.js'
+      - 'tests/auto-pocket-drumline-captain.spec.mjs'
+      - '.github/workflows/drumline-captain-build.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  web-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm test
+      - run: node --check game-packs/auto-pocket-drumline-captain.js
+      - run: npm run build:web

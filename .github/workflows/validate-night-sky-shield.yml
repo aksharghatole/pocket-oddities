@@ -1,0 +1,32 @@
+name: Validate Pocket Night-Sky Shield Inspector
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'game-packs/auto-pocket-night-sky-shield-inspector.js'
+      - 'tests/auto-pocket-night-sky-shield-inspector*'
+      - '.github/workflows/validate-night-sky-shield.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: night-sky-shield-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-audit --no-fund
+      - name: Library and syntax regression
+        run: npm test && node --check game-packs/auto-pocket-night-sky-shield-inspector.js && node tests/auto-pocket-night-sky-shield-inspector.test.mjs
+      - name: Production web build
+        run: npm run build:web
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Android compact touch playthrough
+        run: npx playwright test tests/auto-pocket-night-sky-shield-inspector.browser.spec.mjs --project android-compact

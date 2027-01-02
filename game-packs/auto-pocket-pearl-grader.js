@@ -1,0 +1,21 @@
+/* Pocket Pearl Grader — classify cultured pearls by luster, surface quality and roundness. */
+(() => {
+  'use strict';
+  const lots=[
+    {name:'AKOYA STUD',pearls:[{v:[5,5,5],grade:'LUXE'},{v:[4,3,4],grade:'SELECT'},{v:[2,2,3],grade:'COMMON'}]},
+    {name:'SOUTH SEA STRAND',pearls:[{v:[5,4,5],grade:'LUXE'},{v:[3,4,3],grade:'SELECT'},{v:[2,3,2],grade:'COMMON'}]},
+    {name:'TAHITIAN MIX',pearls:[{v:[4,5,4],grade:'LUXE'},{v:[3,3,4],grade:'SELECT'},{v:[1,2,2],grade:'COMMON'}]}
+  ];
+  const labels=['LUSTER','SURFACE','ROUNDNESS'];
+  const gradeFor=v=>{const n=v.reduce((a,b)=>a+b,0);return n>=13?'LUXE':n>=9?'SELECT':'COMMON';};
+  window.PocketOddities.register(
+    ['Pocket Pearl Grader','puzzle','🦪','Grade three pearl lots by reading luster, surface quality and roundness, then sort each specimen into its correct trade tier.','Use PREV / NEXT to inspect each pearl. Read its three quality scores (1–5), then choose LUXE, SELECT or COMMON. Total 13–15 is LUXE, 9–12 is SELECT and 3–8 is COMMON. Grade all nine pearls in three lots before the 120-second timer ends. Three incorrect grades close the appraisal desk.'],
+    api=>{
+      const {base,R,O,T}=api.art;
+      function init(){const s=api.state;Object.assign(s,{score:0,elapsed:0,t:120,ended:false,level:1,lot:0,selected:0,misses:0,graded:lots.map(l=>l.pearls.map(()=>false)),note:'Inspect the first pearl and choose its trade tier.'});api.controls([['PREV PEARL','prev',true],['NEXT PEARL','next',true],['LUXE','LUXE',true],['SELECT','SELECT',true],['COMMON','COMMON',true],['RESET LOT','reset',true]]);}
+      function action(name){const s=api.state;if(s.ended||s.lot>=lots.length)return;const lot=lots[s.lot];if(name==='prev'){s.selected=(s.selected+lot.pearls.length-1)%lot.pearls.length;return;}if(name==='next'){s.selected=(s.selected+1)%lot.pearls.length;return;}if(name==='reset'){s.graded[s.lot]=lot.pearls.map(()=>false);s.note='Current lot cleared. Re-grade each specimen.';return;}if(!['LUXE','SELECT','COMMON'].includes(name))return;const p=lot.pearls[s.selected];if(s.graded[s.lot][s.selected]){s.note='This pearl is already graded. Move to another specimen.';return;}if(name!==p.grade){s.misses++;s.note='Incorrect tier. Read all three quality scores again · '+s.misses+'/3 errors.';api.beep?.(150);if(s.misses>=3)api.finish(false,'Three grading errors. The appraisal desk is closed.');return;}s.graded[s.lot][s.selected]=true;api.beep?.(520);s.score+=Math.floor(20/3);if(s.graded[s.lot].every(Boolean)){s.score=s.lot===2?60:(s.lot+1)*20;s.lot++;s.selected=0;s.level=s.lot+1;if(s.lot===lots.length){api.finish(true,'All nine pearls correctly graded. A flawless appraisal!');return;}s.note=lots[s.lot].name+' — inspect the next lot.';}else{s.selected=(s.selected+1)%lot.pearls.length;while(s.graded[s.lot][s.selected])s.selected=(s.selected+1)%lot.pearls.length;s.note='Correct tier. Inspect the next pearl.';}}
+      return {init,action,update(dt){const s=api.state;if(s.ended)return;s.elapsed+=Math.max(0,Number(dt)||0);s.t=Math.max(0,120-s.elapsed);if(s.t<=0)api.finish(false,'The appraisal window closed before grading was complete.');},timeout(){if(!api.state.ended)api.finish(false,'The appraisal window closed before grading was complete.');},draw(){const s=api.state,lot=lots[Math.min(s.lot,lots.length-1)],p=lot.pearls[s.selected]||lot.pearls[0];base('#172b39');R(18,76,324,294,'#284656',16);T('POCKET PEARL GRADER',180,34,19,'#f4e8c8');T('LOT '+Math.min(s.lot+1,3)+' / 3 · '+lot.name,180,62,11,'#b8e4dc');O(180,156,54,'#dce8e9');O(180,156,43,'#f9f5e9');O(166,143,12,'#ffffff');T('SPECIMEN '+(s.selected+1)+' / 3',180,229,12,'#f4e8c8');for(let i=0;i<3;i++){T(labels[i]+'  '+p.v[i]+'/5',180,258+i*23,12,i===0?'#f5d58b':'#d8e9e8');R(110,268+i*23,140,6,'#425d6a',3);R(110,268+i*23,140*p.v[i]/5,6,'#e4c77d',3);}T('GRADED '+s.graded[s.lot]?.filter(Boolean).length+'/3 · ERRORS '+s.misses+'/3',180,351,10,'#f5d58b');T('SCORE '+s.score+'/60 · '+Math.ceil(s.t)+'s',180,390,12,'#f4e8c8');T(s.note,180,416,9,'#d8e9e8');T('LUXE ≥13 · SELECT 9–12 · COMMON ≤8',180,438,9,'#b8e4dc');}};
+    }
+  );
+  window.PocketOdditiesPearlGrade=gradeFor;
+})();

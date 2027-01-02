@@ -30,7 +30,7 @@ assert.equal(metadata[1],'puzzle');
 }
 {
   const g=start();g.game.action('sync');assert.equal(g.state.mistakes,0);
-  for(let i=0;i<3;i++){g.game.action('preview');g.game.action('offset-up');g.game.action('sync');}
+  for(let i=0;i<3;i++){g.game.action('offset-up');g.game.action('preview');g.game.action('sync');}
   assert.equal(g.state.mistakes,3);assert.equal(g.outcome.won,false);
 }
 {

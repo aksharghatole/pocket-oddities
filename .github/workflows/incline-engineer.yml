@@ -1,0 +1,41 @@
+name: Validate Pocket Incline Engineer
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'game-packs/auto-pocket-incline-engineer.js'
+      - 'tests/auto-pocket-incline-engineer.test.mjs'
+      - 'tests/auto-pocket-incline-engineer.spec.mjs'
+      - '.github/workflows/incline-engineer.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'game-packs/auto-pocket-incline-engineer.js'
+      - 'tests/auto-pocket-incline-engineer.test.mjs'
+      - 'tests/auto-pocket-incline-engineer.spec.mjs'
+      - '.github/workflows/incline-engineer.yml'
+permissions:
+  contents: read
+jobs:
+  web-and-touch:
+    name: Library, physics regression, production build and Android touch
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Run library checks
+        run: npm test
+      - name: Run deterministic physics regression
+        run: node --test tests/auto-pocket-incline-engineer.test.mjs
+      - name: Check game syntax
+        run: node --check game-packs/auto-pocket-incline-engineer.js
+      - name: Build production web bundle
+        run: npm run build:web
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Exercise compact Android touchscreen
+        run: npm run test:games -- tests/auto-pocket-incline-engineer.spec.mjs --project=android-compact

@@ -4,13 +4,14 @@ const recipes=[
  {silica:1,flux:3,alumina:1,temp:3},
  {silica:3,flux:2,alumina:3,temp:1}
 ];
+const labels={silica:'SILICA',flux:'FLUX',alumina:'ALUMINA',temp:'KILN TEMP'};
 test('compact Android touchscreen completes all three glaze cards',async({page})=>{
  await page.setViewportSize({width:360,height:740});await page.goto('/');
  await page.locator('#game-search').fill('Pocket Glaze Chemist');
  await page.getByRole('button',{name:'Play Pocket Glaze Chemist',exact:true}).tap();
  for(const recipe of recipes){
   for(const [dial,target] of Object.entries(recipe))
-   for(let i=0;i<target;i++)await page.getByRole('button',{name:dial.toUpperCase()+' +',exact:true}).tap();
+   for(let i=0;i<target;i++)await page.getByRole('button',{name:labels[dial]+' +',exact:true}).tap();
   await page.getByRole('button',{name:'FIRE GLAZE',exact:true}).tap();
  }
  await expect(page.locator('#overlay-message')).toContainText('Three glaze tests matched');

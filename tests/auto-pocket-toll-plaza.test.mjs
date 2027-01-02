@@ -23,7 +23,7 @@ assert.equal(metadata[1],'strategy');
 }
 {
  const g=setup();
- for(let i=0;i<3;i++){g.game.action('tall');g.game.action('route');}
+ ['tall','local','express'].forEach(gate=>{g.game.action(gate);g.game.action('route');});
  assert.equal(g.state.mistakes,3);assert.equal(g.outcome.won,false);
 }
 {

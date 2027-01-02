@@ -1,0 +1,33 @@
+name: Validate Pocket Glaze Chemist
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'game-packs/auto-pocket-glaze-chemist.js'
+      - 'tests/auto-pocket-glaze-chemist.test.mjs'
+      - 'tests/auto-pocket-glaze-chemist.spec.mjs'
+      - '.github/workflows/glaze-chemist.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'game-packs/auto-pocket-glaze-chemist.js'
+      - 'tests/auto-pocket-glaze-chemist.test.mjs'
+      - 'tests/auto-pocket-glaze-chemist.spec.mjs'
+      - '.github/workflows/glaze-chemist.yml'
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-audit --no-fund
+      - run: npm test
+      - run: node tests/auto-pocket-glaze-chemist.test.mjs
+      - run: node --check game-packs/auto-pocket-glaze-chemist.js
+      - run: npm run build:web
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:games -- tests/auto-pocket-glaze-chemist.spec.mjs --project=android-compact

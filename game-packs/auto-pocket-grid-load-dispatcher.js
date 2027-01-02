@@ -103,6 +103,7 @@
           T('GRID LOAD DISPATCH',180,29,20,U.yellow);
           T('DISTRICT '+(m.round+1)+'/3  ·  MISSES '+m.mistakes+'/3',180,54,11,U.white);
           T(round.name,180,79,12,U.mint);
+          T('TIME '+Math.ceil(m.timeLeft)+'s',180,96,9,U.yellow);
           round.loads.forEach(([name,kw],i)=>{
             const col=i%2,row=Math.floor(i/2),x=col?190:20,y=111+row*70;
             const assigned=m.assignments[i],active=m.selected===i;

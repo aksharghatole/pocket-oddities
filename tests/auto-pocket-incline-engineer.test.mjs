@@ -16,7 +16,7 @@ const tune=(r,a,g)=>{while(r.state.angle<a)r.game.action('angle-up');while(r.sta
 
 test('registers one game and six accessible touch controls',()=>{
  const r=create();assert.equal(r.metadata[0],'Pocket Incline Engineer');
- assert.deepEqual(r.api.buttons.map(b=>b[1]),['angle-down','angle-up','grip-down','grip-up','test','restart']);
+ assert.deepEqual(Array.from(r.api.buttons,b=>b[1]),['angle-down','angle-up','grip-down','grip-up','test','restart']);
 });
 test('all three cargo profiles can be calibrated for a safe stop',()=>{
  const r=create();for(const [a,g] of [[12,2],[18,4],[22,1]]){tune(r,a,g);r.game.action('test');}

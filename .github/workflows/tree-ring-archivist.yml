@@ -1,0 +1,29 @@
+name: Validate Pocket Tree-Ring Archivist
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  web-and-touch:
+    name: Library tests, production build and Android touch regression
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Run library regression checks
+        run: npm test
+      - name: Check game syntax
+        run: node --check game-packs/auto-pocket-tree-ring-archivist.js
+      - name: Build production web bundle
+        run: npm run build:web
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Exercise compact Android touchscreen game
+        run: npm run test:games -- tests/auto-pocket-tree-ring-archivist.spec.mjs --project=android-compact

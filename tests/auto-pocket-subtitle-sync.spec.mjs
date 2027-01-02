@@ -14,6 +14,6 @@ test('compact Android touchscreen rejects three incorrect caption syncs',async({
   await page.setViewportSize({width:360,height:740});await page.goto('/');
   await page.getByRole('button',{name:'Play Pocket Subtitle Sync',exact:true}).tap();
   const controls=page.locator('#game-controls .control-btn');
-  for(let i=0;i<3;i++){await controls.nth(4).tap();await controls.nth(1).tap();await controls.nth(5).tap();}
+  for(let i=0;i<3;i++){await controls.nth(1).tap();await controls.nth(4).tap();await controls.nth(5).tap();}
   await expect(page.getByText(/Three captions missed their dialogue/i)).toBeVisible();
 });

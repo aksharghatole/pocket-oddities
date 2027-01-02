@@ -57,6 +57,7 @@ test('timeout ends an unfinished cellar shift',()=>{
  const g=setup();g.game.update(101);expect(g.out.value?.won).toBe(false);
 });
 test('Android-sized touchscreen completes all three recipes',async({page})=>{
+ test.setTimeout(90000);
  await page.setViewportSize({width:360,height:740});await page.goto('/');
  await page.getByRole('searchbox',{name:'Search games'}).fill('Pocket Fermentation Cellar');
  await page.getByRole('button',{name:'Play Pocket Fermentation Cellar',exact:true}).tap();

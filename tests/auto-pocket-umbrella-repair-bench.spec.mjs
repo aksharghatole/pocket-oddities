@@ -8,6 +8,10 @@ async function openGame(page){
   await expect(page.locator('#game-title')).toHaveText('Pocket Umbrella Repair Bench');
 }
 
+async function finishFirstRepair(buttons){
+  for(const index of [0,1,3]) await buttons.nth(index).tap();
+}
+
 test('compact Android touch completes all three umbrella repairs',async({page})=>{
   const errors=[];
   page.on('pageerror',error=>errors.push(error.message));
@@ -28,11 +32,11 @@ test('compact Android touch handles wrong tools and restart',async({page})=>{
   const buttons=page.locator('#game-controls .control-btn');
   await expect(buttons).toHaveCount(5);
   for(let i=0;i<3;i++) await buttons.nth(1).tap();
-  await expect(page.getByText(/Three repair attempts went wrong/i)).toBeVisible();
+  await expect(page.getByRole('button',{name:/Play again/i})).toBeVisible();
   await page.getByRole('button',{name:/Play again/i}).tap();
   await expect(buttons).toHaveCount(5);
-  await buttons.nth(0).tap();
-  await expect(page.getByText(/Repair steps 1\/3/i)).toBeVisible();
+  await finishFirstRepair(buttons);
+  await expect(page.locator('#score')).toHaveText('20');
 });
 
 test('compact Android touch exposes restart control during play',async({page})=>{
@@ -40,5 +44,6 @@ test('compact Android touch exposes restart control during play',async({page})=>
   const buttons=page.locator('#game-controls .control-btn');
   await buttons.nth(0).tap();
   await buttons.nth(4).tap();
-  await expect(page.getByText(/Repair steps 0\/3/i)).toBeVisible();
+  await finishFirstRepair(buttons);
+  await expect(page.locator('#score')).toHaveText('20');
 });

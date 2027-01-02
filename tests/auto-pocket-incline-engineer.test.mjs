@@ -35,7 +35,7 @@ test('three missed stopping distances end the shift',()=>{
 test('restart restores the first delivery and initial calibration',()=>{
  const r=create();tune(r,12,2);r.game.action('test');r.game.action('restart');
  assert.equal(r.state.job,0);assert.equal(r.state.angle,15);assert.equal(r.state.grip,3);
- assert.equal(r.state.score,20);assert.equal(r.state.misses,0);
+ assert.equal(r.state.score,0);assert.equal(r.state.misses,0);
 });
 test('timer expires and post-finish actions are ignored',()=>{
  const r=create();r.game.update(0.1);r.state.timeLeft=0.05;r.game.update(0.1);

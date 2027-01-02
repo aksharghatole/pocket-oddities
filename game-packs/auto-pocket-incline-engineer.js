@@ -14,7 +14,7 @@
       const distance=(m,j)=>150+(m.angle-j.angle)*12-(m.grip-j.grip)*18;
       function reset(m){
         m.job=0;m.angle=15;m.grip=3;m.misses=0;m.timeLeft=110;
-        m.elapsed=0;m.note='Tune the ramp, then test the stopping distance.';
+        m.elapsed=0;m.score=0;m.note='Tune the ramp, then test the stopping distance.';
         m.done=false;m.lastDistance=distance(m,jobs[0]);
       }
       function finish(m,won,message){m.done=true;api.finish(won,message);}

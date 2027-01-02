@@ -1,0 +1,39 @@
+name: Validate Pocket Chocolate Temperer
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'game-packs/auto-pocket-chocolate-temperer.js'
+      - 'tests/auto-pocket-chocolate-temperer.test.mjs'
+      - 'tests/auto-pocket-chocolate-temperer.spec.mjs'
+      - '.github/workflows/chocolate-temperer.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'game-packs/auto-pocket-chocolate-temperer.js'
+      - 'tests/auto-pocket-chocolate-temperer.test.mjs'
+      - 'tests/auto-pocket-chocolate-temperer.spec.mjs'
+      - '.github/workflows/chocolate-temperer.yml'
+permissions:
+  contents: read
+jobs:
+  web-and-touch:
+    name: Library tests, production build and Android touch regression
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Run library regression checks
+        run: npm test
+      - name: Check game syntax
+        run: node --check game-packs/auto-pocket-chocolate-temperer.js
+      - name: Build production web bundle
+        run: npm run build:web
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Exercise compact Android touchscreen game
+        run: npm run test:games -- tests/auto-pocket-chocolate-temperer.spec.mjs --project=android-compact

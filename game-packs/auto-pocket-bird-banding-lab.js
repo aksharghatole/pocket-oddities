@@ -29,6 +29,7 @@
         if(s.wing===b.wing&&s.tarsus===b.tarsus&&s.ring===b.ring){
           api.addScore(20);api.beep(590+s.round*75);
           if(s.round===birds.length-1){
+            s.round=birds.length;
             finish(true,'All three fictional specimen records are fitted and checked. The banding bench is clear!');
             return;
           }

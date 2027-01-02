@@ -1,0 +1,41 @@
+name: Validate Pocket Umbrella Repair Bench
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'game-packs/auto-pocket-umbrella-repair-bench.js'
+      - 'tests/auto-pocket-umbrella-repair-bench.test.mjs'
+      - 'tests/auto-pocket-umbrella-repair-bench.spec.mjs'
+      - '.github/workflows/umbrella-repair-bench.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'game-packs/auto-pocket-umbrella-repair-bench.js'
+      - 'tests/auto-pocket-umbrella-repair-bench.test.mjs'
+      - 'tests/auto-pocket-umbrella-repair-bench.spec.mjs'
+      - '.github/workflows/umbrella-repair-bench.yml'
+permissions:
+  contents: read
+jobs:
+  web-and-touch:
+    name: Library tests, umbrella regression, production build and Android touch
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Run library regression checks
+        run: npm test
+      - name: Run umbrella repair regression checks
+        run: node --test tests/auto-pocket-umbrella-repair-bench.test.mjs
+      - name: Check game syntax
+        run: node --check game-packs/auto-pocket-umbrella-repair-bench.js
+      - name: Build production web bundle
+        run: npm run build:web
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Exercise compact Android touchscreen
+        run: npm run test:games -- tests/auto-pocket-umbrella-repair-bench.spec.mjs --project=android-compact
